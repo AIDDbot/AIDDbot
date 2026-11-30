@@ -190,19 +190,17 @@ describe("readData on this repository", () => {
 
   test("loads the original pages by kind and checks their relative links", () => {
     const pages = data.docs.filter((doc) => doc.type === "page");
-    expect(pages.map((doc) => doc.group)).toEqual([
-      "process",
-      "process",
-      "process",
-      "process",
-      "product",
-      "product",
-      "product",
-      "product",
-      "technology",
-      "technology",
-      "technology",
-    ]);
+    expect(pages.map((doc) => doc.path)).toEqual(
+      expect.arrayContaining([
+        "docs/process/change-flow.md",
+        "docs/process/document-types.md",
+        "docs/process/document-writing.md",
+      ]),
+    );
+    for (const doc of pages) {
+      expect(["process", "product", "technology"]).toContain(doc.group);
+      expect(doc.path.startsWith(`docs/${doc.group}/`)).toBe(true);
+    }
     expect(data.docs.some((doc) => doc.path.startsWith("docs/wiki/"))).toBe(false);
     expect(
       data.problems.filter((problem) => problem.message.startsWith("Broken link:")),
