@@ -1,8 +1,8 @@
 LAST SESSION
-Drafted s0011 on main: split docs/process/documentation-catalog.md into three pages, one per question (how a change moves, which documents exist, how each is written), and the explorer adapts. Agreed the five principles of how a change moves. The rest of the Solution is a rough draft.
+Accepted s0011: five principles for each of the three pages (how a change moves, which documents exist, how each is written). Code, tests, and check reports leave the catalog. The writing style moves to the third page. The scope names the two new rules, and the branch starts with the implementation.
 
 NEXT SESSION
-s0011 order: 1) principles of the other two questions, high level, no detail; 2) review the draft Solution, fix the Out of scope line (routine level and journal MUST are new rules), and state that the branch starts with the implementation; 3) person approves; 4) Codex implements on its own branch. Blast radius stays for later.
+Codex implements s0011 on its own branch. The pull request holds the US2R1 classification table for a person to approve before any removal. Blast radius stays for later.
 
 BLOCKERS
 None.
