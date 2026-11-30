@@ -2,7 +2,7 @@ LAST SESSION
 Drafted s0011 on main: split docs/process/documentation-catalog.md into three pages, one per question (how a change moves, which documents exist, how each is written), and the explorer adapts. Agreed the five principles of how a change moves. The rest of the Solution is a rough draft.
 
 NEXT SESSION
-Find the few principles of the other two questions, at the same high level, without detail. Then review the draft Solution and fix the Out of scope line: the change now adds rules (routine level, journal MUST). Blast radius as an impact axis stays for later.
+s0011 order: 1) principles of the other two questions, high level, no detail; 2) review the draft Solution, fix the Out of scope line (routine level and journal MUST are new rules), and state that the branch starts with the implementation; 3) person approves; 4) Codex implements on its own branch. Blast radius stays for later.
 
 BLOCKERS
 None.
