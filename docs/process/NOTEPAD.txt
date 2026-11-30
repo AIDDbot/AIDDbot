@@ -2,7 +2,7 @@ LAST SESSION
 Reviewed the roles of the project brain. The brain holds all the documentation a project needs, so nobody reads it whole. The wiki is the agent road map. People change the brain through agents (small fixes by hand allowed) and understand it in the explorer. New milestone M4 makes the explorer generic for any project.
 
 NEXT SESSION
-Close M0 and start M1 with the spec template and the Analysis skill (finding F8). Brainstorm the wiki ingest, processing, and query system (Pending in docs/process/knowledge-wiki.md). Then resume M0: milestone completion rules and P1-P6 in docs/product/intent.md.
+Finish M0 quickly: milestone completion rules and P1-P6 in docs/product/intent.md, the skill map, and the findings review. Then start M1 with the spec template and the Analysis skill (finding F8). Before the M1 wiki skills, brainstorm the ingest, processing, and query system (Pending in docs/process/knowledge-wiki.md).
 
 BLOCKERS
 None.
