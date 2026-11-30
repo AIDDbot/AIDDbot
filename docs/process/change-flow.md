@@ -1,6 +1,6 @@
 ---
 id: change-flow
-type: page
+type: topic
 title: AIDDbot Change Flow
 status: draft
 created: 2026-11-30
@@ -31,11 +31,11 @@ Development is the [lifecycle phase](../product/lifecycle.md#lifecycle-phases) t
 
 | # | Step | Work | Uses | Produces |
 | --- | --- | --- | --- | --- |
-| 1 | Analysis | Use the wiki to find original sources. Write the Problem and requirements of the [spec](document-writing.md#spec). For a medium or large feature or fix, write one feature file per user story with declarative [scenarios](../product/glossary.md#scenario). Resolve open questions with a person. Update the roadmap when a milestone or its order changes. | `roadmap`, `glossary`, `page`, `wiki-page`, `domain-model`, `adr`, `agents` | `spec`, `feature-file`, `roadmap` |
-| 2 | Design | Write the Solution. Add a data model when the change touches data. Write an [ADR](document-writing.md#adr) for a significant, hard-to-reverse decision. A person approves the spec and its scenarios. Analysis and Design can share a session. | `spec`, `feature-file`, `page`, `wiki-page`, `domain-model`, `design-system` | `spec`, `adr` |
+| 1 | Analysis | Use the wiki to find original sources. Write the Problem and requirements of the [spec](document-writing.md#spec). For a medium or large feature or fix, write one feature file per user story with declarative [scenarios](../product/glossary.md#scenario). Resolve open questions with a person. Update the roadmap when a milestone or its order changes. | `roadmap`, `glossary`, `topic`, `wiki-page`, `domain-model`, `adr`, `agents` | `spec`, `feature-file`, `roadmap` |
+| 2 | Design | Write the Solution. Add a data model when the change touches data. Write an [ADR](document-writing.md#adr) for a significant, hard-to-reverse decision. A person approves the spec and its scenarios. Analysis and Design can share a session. | `spec`, `feature-file`, `topic`, `wiki-page`, `domain-model`, `design-system` | `spec`, `adr` |
 | 3 | Implementation | Implement the change, unit tests, and docs. A separate agent writes end-to-end tests from the feature files. Run the [quality checks](#quality-checks) and repeat until they pass. | `spec`, `feature-file`, `agents` | Updated docs |
 | 4 | Verification | Run the end-to-end tests when they apply. Record pass or fail by scenario and requirement. Review the check results and the diff against the [review gates](#review-gates). Tick each requirement that passes. Write a review report for failures or findings and return to Implementation when changes are needed. | `spec`, `agents` | `spec`, `review-report` |
-| 5 | Close | Freeze the spec and harvest the knowledge. [Close a change](#close-a-change) | `spec`, `review-report` | `glossary`, `domain-model`, `page`, `wiki-page`, `changelog` |
+| 5 | Close | Freeze the spec and harvest the knowledge. [Close a change](#close-a-change) | `spec`, `review-report` | `glossary`, `domain-model`, `topic`, `wiki-page`, `changelog` |
 
 ## Impact levels
 

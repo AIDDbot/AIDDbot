@@ -1,6 +1,6 @@
 ---
 id: intent
-type: page
+type: topic
 title: AIDDbot Project Intent
 status: draft
 created: 2026-11-24

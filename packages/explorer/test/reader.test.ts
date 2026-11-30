@@ -118,7 +118,7 @@ describe("readData on this repository", () => {
       "notepad",
       "roadmap",
       "adr",
-      "page",
+      "topic",
       "domain-model",
       "design-system",
       "spec",
@@ -134,7 +134,7 @@ describe("readData on this repository", () => {
     expect(ids("Uses")).toEqual([
       "roadmap",
       "glossary",
-      "page",
+      "topic",
       "wiki-page",
       "domain-model",
       "adr",
@@ -149,7 +149,7 @@ describe("readData on this repository", () => {
       data.chapters.types.map((t) => [t.id, t.owner?.id]),
     );
     expect(owners).toMatchObject({
-      page: undefined,
+      topic: undefined,
       "wiki-page": "close",
       spec: "analysis",
       "feature-file": "analysis",
@@ -184,7 +184,7 @@ describe("readData on this repository", () => {
   });
 
   test("loads the original pages by kind and checks their relative links", () => {
-    const pages = data.docs.filter((doc) => doc.type === "page");
+    const pages = data.docs.filter((doc) => doc.type === "topic");
     expect(pages.map((doc) => doc.path)).toEqual(
       expect.arrayContaining([
         "docs/process/change-flow.md",

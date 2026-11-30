@@ -1,6 +1,6 @@
 ---
 id: explorer-development
-type: page
+type: topic
 title: AIDDbot Explorer Development
 status: draft
 created: 2026-11-25
@@ -104,7 +104,7 @@ Rules:
 - **Errors.** A missing heading or table, a renamed or missing column, or an unknown document ID or element name stops the build. The error names the file and the problem.
 - **Smaller problems.** A missing or invalid `META`, a broken relative link, or an unknown `links` value does not stop the build. The build lists each one with its file. The document shows a warning.
 
-A change to these headings or columns needs a change to the builder in the same commit. [Page rules](../process/knowledge-wiki.md#page-rules)
+A change to these headings or columns needs a change to the builder in the same commit. [Wiki page rules](../process/knowledge-wiki.md#wiki-page-rules)
 
 ## Content scope
 
@@ -118,7 +118,7 @@ A change to these headings or columns needs a change to the builder in the same 
 | Journal | `docs/product/journal/**/*.md` |
 | ADRs | `docs/technology/adr/*.md` |
 
-- The brain map groups each type by its [kind](../process/document-types.md#kind). The `page` type is in Process. The folder of a page shows the kind of its subject. Specs, their change documents, and journal entries are in Product.
+- The brain map groups each type by its [kind](../process/document-types.md#kind). The `topic` type is in Process. The folder of a topic shows the kind of its subject. Specs, their change documents, and journal entries are in Product.
 - The [session journal](../process/document-writing.md#session-journal) appears as the `journal` document type with one document per entry.
 - [Architecture decision records](../process/document-writing.md#adr) appear as documents of type `adr`.
 - The explorer does not read `docs/wiki/`. The wiki is the agent map of the brain, and the explorer is the map for people. A link to `docs/wiki/index.md` shows as outside the explorer.

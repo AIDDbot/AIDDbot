@@ -39,7 +39,7 @@ Teams can learn the AIDDbot method, find its foundational knowledge, and inspect
 At least one M0 change uses a spec written by hand, to test the spec format. [Spec-first](AGENTS.md#way-of-working)
 
 - [x] Review each foundational document. List the gaps, overlaps, and contradictions. Fix them in their reference documents.
-- [x] Build the first AIDDbot wiki with pages for the foundational documents and an index. Follow the [page rules](docs/process/knowledge-wiki.md#page-rules).
+- [x] Build the first AIDDbot wiki with pages for the foundational documents and an index. Follow the [wiki page rules](docs/process/knowledge-wiki.md#wiki-page-rules).
 - [x] Update `AGENTS.md` and the links in every document.
 - [x] Check how anchor links work in [Obsidian](docs/process/knowledge-wiki.md#obsidian). Decide if the pages keep them or link to whole pages.
 - [x] Define the [lifecycle phases](docs/product/lifecycle.md#lifecycle-phases), their project loop and change loop, and the structure and business terms of the [glossary](docs/product/glossary.md).

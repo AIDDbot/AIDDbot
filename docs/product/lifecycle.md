@@ -1,6 +1,6 @@
 ---
 id: lifecycle
-type: page
+type: topic
 title: AIDDbot Lifecycle
 status: draft
 created: 2026-11-30
@@ -43,7 +43,7 @@ These two loops are the [work management](glossary.md#work-management) pillar. T
 - **From Close to Release.** Close writes an entry in the `Unreleased` section of the `changelog`. Many changes close before one release. Release reads the `changelog` and makes the version.
 - **Problem, solution, verification.** Analysis works on the [problem](glossary.md#problem). Design and Implementation build the [solution](glossary.md#solution). Verification gives the [verification](glossary.md#verification).
 - **Feedback.** Maintenance starts new changes in Development: incidents, technical debt, and findings.
-- **Explorer.** The [knowledge explorer](glossary.md#knowledge-explorer) reads this table. Keep its anchor and its columns. The row that links to the change flow is the phase that holds the steps. [Page rules](../process/knowledge-wiki.md#page-rules)
+- **Explorer.** The [knowledge explorer](glossary.md#knowledge-explorer) reads this table. Keep its anchor and its columns. The row that links to the change flow is the phase that holds the steps. [Wiki page rules](../process/knowledge-wiki.md#wiki-page-rules)
 - **Skills.** The first skills cover Foundation, the steps of one change, and the [knowledge loop](../process/knowledge-wiki.md#knowledge-loop). Release and Maintenance skills come later. See the [roadmap](../../ROADMAP.md).
 
 The phases follow current AI SDLC methods: most start with a foundation step and loop back from operation to development. [AWS AI-DLC](https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle), [AI-SDLC (arXiv)](https://arxiv.org/html/2609.24348v1), [Böckeler on SDD tools](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html)

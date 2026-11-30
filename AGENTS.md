@@ -12,7 +12,7 @@ At the end of the session, write the [journal entry](docs/process/document-writi
 
 ## Reference documents
 
-Each topic has one original reference document in the project brain. Read it before you change that topic. Only agents write the wiki map and summaries, using the [page rules](docs/process/knowledge-wiki.md#page-rules).
+Each topic has one original reference document in the project brain. Read it before you change that topic. Only agents write the wiki map and summaries, using the [wiki page rules](docs/process/knowledge-wiki.md#wiki-page-rules).
 
 | Topic | Reference document |
 | --- | --- |
@@ -25,7 +25,7 @@ Each topic has one original reference document in the project brain. Read it bef
 | Project set, document types, scope, level, kind, paths | [document types](docs/process/document-types.md) |
 | Writing style, spec, ADRs, metadata, handoff, journal, standards | [document writing](docs/process/document-writing.md) |
 | Terms | [glossary](docs/product/glossary.md) |
-| Knowledge management pillar, knowledge loop, wiki model, page rules, sources | [knowledge wiki](docs/process/knowledge-wiki.md) |
+| Knowledge management pillar, knowledge loop, wiki model, wiki page rules, sources | [knowledge wiki](docs/process/knowledge-wiki.md) |
 | CLI command form, script contract, candidate commands | [AIDDbot CLI](docs/process/aiddbot-cli.md) |
 | Bun runtime, CLI development and packaging | [CLI development](docs/technology/cli-development.md) |
 | Knowledge explorer, brain contract of the explorer tables | [explorer development](docs/technology/explorer-development.md) |

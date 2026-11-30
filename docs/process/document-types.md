@@ -1,6 +1,6 @@
 ---
 id: document-types
-type: page
+type: topic
 title: AIDDbot Document Types
 status: draft
 created: 2026-11-30
@@ -54,7 +54,7 @@ The kind is the subject of a document.
 - [Product](../product/glossary.md#product-documentation): what the team builds and why.
 - [Technology](../product/glossary.md#technology): how the team builds the product.
 
-Wiki pages have no kind (`—`), because the wiki is not part of the brain. A page goes in the folder of its subject; the catalog lists it under Process. Keep the spec and all its change documents under Product, including specs that change AIDDbot's own process. The [scaffolding layout](../technology/scaffolding.md#layout) shows the folders.
+Wiki pages have no kind (`—`), because the wiki is not part of the brain. A topic goes in the folder of its subject; the catalog lists it under Process. Keep the spec and all its change documents under Product, including specs that change AIDDbot's own process. The [scaffolding layout](../technology/scaffolding.md#layout) shows the folders.
 
 ## Document catalog
 
@@ -71,7 +71,7 @@ The `Path` column gives the file of each type. The [document IDs](document-writi
 | `wiki-page` | `PROJECT` | `essential` | — | `docs/wiki/<topic>.md` | An index or summary that agents write from the project brain and code. The `essential` level has only the index. Add other pages when agents need them. [Knowledge wiki](knowledge-wiki.md) |
 | `roadmap` | `PROJECT` | `standard` | Product | `ROADMAP.md` | Milestones in build order with observable outcomes and tasks. A completed milestone can link to its release. |
 | `adr` | `PROJECT` | `standard` | Technology | `docs/technology/adr/a<NNNN>-<short-slug>.md` | Architecture decision record. Context, options, outcome, and consequences of one significant, hard-to-reverse decision. [ADR](document-writing.md#adr) |
-| `page` | `PROJECT` | `standard` | Process | `docs/<kind>/<topic>.md` | One topic. People own it. Agents and skills can help write it. |
+| `topic` | `PROJECT` | `standard` | Process | `docs/<kind>/<topic>.md` | One subject of the project, as an original source. People own it. Agents and skills can help write it. A wiki page only maps or summarizes it. |
 | `domain-model` | `PROJECT` | `complete` | Product | `docs/product/domain-model.md` | Bounded contexts, aggregates, entities, and relations. Use the glossary terms. If the project has business data. |
 | `design-system` | `PROJECT` | `complete` | Technology | `DESIGN.md` | Colors, fonts, and diagram rules, in the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/0.4.0/docs/spec.md). If the project has a user interface or visual outputs. |
 | `spec` | `CHANGE` | `essential` | Product | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>.spec.md` | Problem, solution, and verification of one change. [Spec](document-writing.md#spec) |

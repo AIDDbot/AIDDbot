@@ -1,6 +1,6 @@
 ---
 id: scaffolding
-type: page
+type: topic
 title: AIDDbot Scaffolding
 status: draft
 created: 2026-11-24

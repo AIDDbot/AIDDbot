@@ -166,7 +166,7 @@ export function readSource(
   const folderType =
     group === "journal" ? "journal" : group === "adrs" ? "adr" : undefined;
   const type =
-    folderType ?? declaredType ?? fixedType ?? (group === "specs" ? "spec" : "page");
+    folderType ?? declaredType ?? fixedType ?? (group === "specs" ? "spec" : "topic");
   if (declaredType && declaredType !== type) {
     warnings.push(`META type \`${declaredType}\` must be \`${type}\` in ${group}`);
   }

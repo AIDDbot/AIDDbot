@@ -1,6 +1,6 @@
 ---
 id: building-blocks
-type: page
+type: topic
 title: AIDDbot Building Blocks
 status: draft
 created: 2026-11-30
@@ -31,7 +31,7 @@ links:
 
 - **Relations** names other blocks, lifecycle phases, change steps, and document IDs in backticks.
 - AIDDbot documents and diagrams follow the colors, fonts, and Mermaid rules in [DESIGN.md](../../DESIGN.md).
-- The [knowledge explorer](glossary.md#knowledge-explorer) reads this table. Keep its anchor and its columns. [Page rules](../process/knowledge-wiki.md#page-rules)
+- The [knowledge explorer](glossary.md#knowledge-explorer) reads this table. Keep its anchor and its columns. [Wiki page rules](../process/knowledge-wiki.md#wiki-page-rules)
 
 ### Document templates
 

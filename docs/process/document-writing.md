@@ -1,6 +1,6 @@
 ---
 id: document-writing
-type: page
+type: topic
 title: AIDDbot Document Writing
 status: draft
 created: 2026-11-30
@@ -69,7 +69,7 @@ The [document catalog](document-types.md#document-catalog) gives the path of eac
 | `review-report` | `s<NNNN>-review`. |
 | `feature-file` | Its `Feature` tag, such as `@s0001-US1`. |
 | `adr` | `a<NNNN>`, one four-digit sequence. |
-| `page` | The file name without `.md`. |
+| `topic` | The file name without `.md`. |
 | `wiki-page` | The file name without `.md`. |
 | `roadmap` | `roadmap`. One current roadmap per project. |
 | `notepad` | No ID. One per project. |
@@ -83,9 +83,9 @@ Join the lowercase words of a slug with hyphens. Keep all change documents in th
 
 | Status | Meaning | Set in | Used by |
 | --- | --- | --- | --- |
-| `draft` | The document is in progress. It can change. | Foundation, Analysis | `spec`, `review-report`, `glossary`, `page`, `wiki-page`, `roadmap`, `journal`, `design-system`, `domain-model` |
+| `draft` | The document is in progress. It can change. | Foundation, Analysis | `spec`, `review-report`, `glossary`, `topic`, `wiki-page`, `roadmap`, `journal`, `design-system`, `domain-model` |
 | `proposed` | A decision waits for human approval. | Design | `adr` |
-| `accepted` | A person approved it. A living document is updated in place. | Design | `spec`, `review-report`, `adr`, `glossary`, `page`, `wiki-page`, `roadmap`, `design-system`, `domain-model` |
+| `accepted` | A person approved it. A living document is updated in place. | Design | `spec`, `review-report`, `adr`, `glossary`, `topic`, `wiki-page`, `roadmap`, `design-system`, `domain-model` |
 | `done` | The change closed. The document is frozen. | Close | `spec`, `review-report` |
 | `superseded` | A newer document replaces it. | Design | `adr`, `roadmap` |
 | `deprecated` | It no longer applies and has no replacement. | Design | `adr` |

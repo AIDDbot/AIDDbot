@@ -1,6 +1,6 @@
 ---
 id: knowledge-wiki
-type: page
+type: topic
 title: AIDDbot Knowledge Wiki
 status: draft
 created: 2026-11-24
@@ -41,7 +41,7 @@ This page holds the [knowledge management](../product/glossary.md#knowledge-mana
 
 See the [repository layout](../technology/scaffolding.md#layout) for fixed paths.
 
-## Page rules
+## Wiki page rules
 
 - **Metadata.** Every wiki page starts with [`META`](document-writing.md#metadata-meta). Its `id` is the file name without `.md`.
 - **Synthesis.** Start with a short summary. Link claims to their sources. Mark a claim with no confirmed source as `(unverified)`.
