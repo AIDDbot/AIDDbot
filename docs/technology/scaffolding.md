@@ -1,6 +1,5 @@
 ---
 id: scaffolding
-type: topic
 title: AIDDbot Scaffolding
 status: draft
 created: 2026-11-24
@@ -38,7 +37,7 @@ aidd-bot/
 │   │   └── specs/                  # One folder per change and its documents
 │   ├── technology/                 # How we build AIDDbot
 │   │   └── adr/                    # Architecture decision records
-│   └── wiki/                       # Agent map of the project brain (index.md)
+│   └── wiki/                       # Shared project brain index and wiki views
 ├── templates/                      # Shared document templates
 ├── skills/
 │   └── <skill-name>/SKILL.md       # Shared skill source
@@ -74,7 +73,7 @@ The [session journal rule](../process/document-writing.md#session-journal) ships
 | `packages/cli/` | The first CLI command is written. | M2 |
 | `packages/explorer/` | The knowledge explorer is built: [`s0002`](../product/specs/s0002-web-knowledge-explorer/s0002.spec.md). | M0 |
 | `docs/technology/adr/` | The first [ADRs](../process/document-writing.md#adr) are written in [`s0010`](../product/specs/s0010-short-intent-and-adrs/s0010.spec.md). | M0 |
-| `docs/wiki/` | The AIDDbot wiki provides the agent map of the brain. | M0 |
+| `docs/wiki/` | The AIDDbot wiki holds the shared brain index and agent-maintained views. | M0 |
 | `docs/process/` | Process pages move here in [`s0007`](../product/specs/s0007-separate-brain-and-wiki/s0007.spec.md). [`s0008`](../product/specs/s0008-folders-by-kind/s0008.spec.md) adds the notepad and the dogfooding page. | M0 |
 | `docs/product/` | Product pages move to their own folder in [`s0007`](../product/specs/s0007-separate-brain-and-wiki/s0007.spec.md). | M0 |
 | `docs/technology/` | Technology pages move to their own folder in [`s0007`](../product/specs/s0007-separate-brain-and-wiki/s0007.spec.md). | M0 |

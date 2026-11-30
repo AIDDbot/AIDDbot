@@ -1,6 +1,5 @@
 ---
 id: dogfooding
-type: topic
 title: AIDDbot Dogfooding
 status: draft
 created: 2026-11-26

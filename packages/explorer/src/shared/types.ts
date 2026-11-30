@@ -103,12 +103,13 @@ export type DocGroup =
   | "root"
   | "specs"
   | "journal"
-  | "adrs";
+  | "adrs"
+  | "wiki";
 
 /** A full document of the content scope. */
 export interface Doc {
   id: string;
-  type: string;
+  type: string | null;
   title: string;
   path: string;
   group: DocGroup;

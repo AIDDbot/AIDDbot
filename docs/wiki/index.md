@@ -1,7 +1,6 @@
 ---
 id: index
-type: wiki-page
-title: AIDDbot Wiki Index
+title: AIDDbot Brain Index
 status: draft
 created: 2026-11-24
 updated: 2026-11-30
@@ -11,9 +10,9 @@ links:
   supersedes: []
 ---
 
-# AIDDbot Wiki
+# AIDDbot Brain Index
 
-Agent map of the AIDDbot project brain. Open the original documents for project facts. [Wiki rules](../process/knowledge-wiki.md)
+Shared index of AIDDbot project sources for people and agents. [Wiki rules](../process/knowledge-wiki.md)
 
 Each kind has a folder under `docs/`. The roadmap and other standard documents keep their root paths. [Repository layout](../technology/scaffolding.md#layout)
 

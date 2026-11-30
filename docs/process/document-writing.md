@@ -1,6 +1,5 @@
 ---
 id: document-writing
-type: topic
 title: AIDDbot Document Writing
 status: draft
 created: 2026-11-30
@@ -53,7 +52,7 @@ links:
 ---
 ```
 
-- Use a unique ID and a type from the [document catalog](document-types.md#document-catalog). Use ISO 8601 dates without time. Keep the creation date fixed. Update `updated` with each content change.
+- Use a unique ID. Include `type` when the document matches a [catalog type](document-types.md#document-catalog). Ordinary sources and wiki views omit it. Use ISO 8601 dates without time. Keep the creation date fixed. Update `updated` with each content change.
 - Use `links.sources` for evidence and inputs. Use `links.related` and `links.supersedes` for document IDs.
 - Only specs use `change`, `impact`, and `milestone`. See [Spec](#spec).
 - `AGENTS.md`, `README.md`, `CHANGELOG.md`, the notepad, and feature files have no `META`.
@@ -69,8 +68,7 @@ The [document catalog](document-types.md#document-catalog) gives the path of eac
 | `review-report` | `s<NNNN>-review`. |
 | `feature-file` | Its `Feature` tag, such as `@s0001-US1`. |
 | `adr` | `a<NNNN>`, one four-digit sequence. |
-| `topic` | The file name without `.md`. |
-| `wiki-page` | The file name without `.md`: `index`, or a view such as a code map or a summary across sources. |
+| Ordinary sources and wiki views | The file name without `.md`, such as `intent` or `index`. |
 | `roadmap` | `roadmap`. One current roadmap per project. |
 | `notepad` | No ID. One per project. |
 | `journal` | `journal-<yyyy-mm-dd>`. One per day with work. |
@@ -83,9 +81,9 @@ Join the lowercase words of a slug with hyphens. Keep all change documents in th
 
 | Status | Meaning | Set in | Used by |
 | --- | --- | --- | --- |
-| `draft` | The document is in progress. It can change. | Foundation, Analysis | `spec`, `review-report`, `glossary`, `topic`, `wiki-page`, `roadmap`, `journal`, `design-system`, `domain-model` |
+| `draft` | The document is in progress. It can change. | Foundation, Analysis | `spec`, `review-report`, `glossary`, `roadmap`, `journal`, `design-system`, `domain-model` |
 | `proposed` | A decision waits for human approval. | Design | `adr` |
-| `accepted` | A person approved it. A living document is updated in place. | Design | `spec`, `review-report`, `adr`, `glossary`, `topic`, `wiki-page`, `roadmap`, `design-system`, `domain-model` |
+| `accepted` | A person approved it. A living document is updated in place. | Design | `spec`, `review-report`, `adr`, `glossary`, `roadmap`, `design-system`, `domain-model` |
 | `done` | The change closed. The document is frozen. | Close | `spec`, `review-report` |
 | `superseded` | A newer document replaces it. | Design | `adr`, `roadmap` |
 | `deprecated` | It no longer applies and has no replacement. | Design | `adr` |
@@ -118,6 +116,14 @@ Use the title `# <id> - <title>`. Write three sections in order: Problem, Soluti
 
 Use `MADR` and `META`. Record the context, considered options, decision outcome, and consequences. A person approves the decision. Set its status to `accepted` after approval. A new ADR can supersede it.
 
+## Changelog
+
+Update Unreleased at Close when a change matters to users. Release groups the changes under the new version.
+
+## Review report
+
+Record failed requirements, findings, and decisions that need human approval during Verification. Close records why each open item remains open.
+
 ## Session handoff
 
 Projects that hand off work across sessions can keep one `docs/process/NOTEPAD.txt` in Git. Read it at the start of a session and update it at the end.
@@ -138,7 +144,7 @@ Use one Markdown file for each day with work. Use `META` and the date as the hea
 - Keep file lists and diffs in Git. Read the journal when you need the context of a past change.
 - At the end of a session, refresh the notepad when the project has one. Write the journal entry after the other commits. Commit it as `chore(journal)`.
 
-The journal is a product document. AIDDbot ships the rule with its [process](../technology/scaffolding.md#what-ships). The [knowledge explorer](../technology/explorer-development.md#content-scope) shows the AIDDbot journal.
+Browse the [journal folders](../product/journal/) or open the `journal` document type in the explorer. The journal is a product document. AIDDbot ships the rule with its [process](../technology/scaffolding.md#what-ships). The [knowledge explorer](../technology/explorer-development.md#content-scope) shows the AIDDbot journal.
 
 ## Standards
 
@@ -153,7 +159,7 @@ The journal is a product document. AIDDbot ships the rule with its [process](../
 | `MADR` | [MADR](https://adr.github.io/madr/) | Context, drivers, options, outcome, consequences | `adr` |
 | `KEEPACL` | [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) | Added, Changed, Deprecated, Removed, Fixed, Security | `changelog` |
 | `SEMVER` | [Semantic Versioning](https://semver.org/) | `MAJOR.MINOR.PATCH` | `changelog`, AIDDbot CLI |
-| `LLMWIKI` | [LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) | Summary pages linked to sources | `wiki-page` |
+| `LLMWIKI` | [LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) | Summary pages linked to sources | Wiki views |
 | `META` | [AIDDbot metadata](#metadata-meta) | YAML frontmatter and ISO 8601 dates | Markdown documents with metadata |
 
 ## Pending

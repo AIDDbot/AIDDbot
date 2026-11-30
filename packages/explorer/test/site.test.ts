@@ -369,7 +369,6 @@ describe("parent map (s0005-US3)", () => {
       ["glossary", "#/type/glossary"],
     ]);
     expect(path("type", "spec")[1]).toEqual(["Project brain", "#/map/brain"]);
-    expect(path("type", "wiki-page")[1]).toEqual(["Change loop", "#/map/change"]);
     expect(path("phase", "foundation")).toEqual([
       ["Map", "#/"],
       ["Foundation", "#/phase/foundation"],
@@ -391,7 +390,6 @@ describe("parent map (s0005-US3)", () => {
     }
     expect(MAP_HREF[element("type", "glossary").parent]).toBe("#/map/brain");
     expect(MAP_HREF[element("type", "spec").parent]).toBe("#/map/brain");
-    expect(MAP_HREF[element("type", "wiki-page").parent]).toBe("#/map/change");
   });
 
   test("a new table row appears with no drawing work", () => {

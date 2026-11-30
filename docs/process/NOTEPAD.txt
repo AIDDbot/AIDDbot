@@ -1,8 +1,8 @@
 LAST SESSION
-Prepared accepted medium spec s0013 and three feature files for the catalog and shared brain index.
+Implemented and verified s0013 on feat/s0013-document-catalog. Type checking, 71 tests, and the explorer build passed.
 
 NEXT SESSION
-Implement s0013 on feat/s0013-document-catalog. Use the three feature files and verify the explorer contract, type checks, tests, and build. Then revisit the remaining M0 proposals and milestone completion rules.
+Review and close s0013 through its pull request. Then revisit the remaining M0 proposals and milestone completion rules.
 
 BLOCKERS
 None.

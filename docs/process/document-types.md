@@ -1,6 +1,5 @@
 ---
 id: document-types
-type: topic
 title: AIDDbot Document Types
 status: draft
 created: 2026-11-30
@@ -21,30 +20,24 @@ links:
 1. **Fewer documents, more sections.** If content always travels with another document, it is a section of that document.
 2. **Only what the work uses now.** Add a document type when the process or a skill needs it.
 3. **Documents only.** The catalog covers the texts that people and agents use. Code, tests, and check reports are outputs of the change flow.
-4. **Two scopes.** A project document stays current. A change document freezes when its change closes.
-5. **Levels of detail.** Every project has the `essential` documents. A project chooses a higher level to keep a more detailed document system.
+4. **Two scopes.** A type belongs to the project or to a change.
+5. **Choose optional types individually.** Each team adopts the documents its work needs.
 
 ## Project set
 
-Foundation prepares the `essential` project documents: `agents`, `readme`, `changelog`, `glossary`, `journal`, `notepad`, and `wiki-page`. Keep project commands and conventions in `agents`. Record the project [level](#level) there. A project can also set its [review gates](change-flow.md#review-gates) there.
+Foundation prepares the project instructions in `AGENTS.md` and the [shared brain index](knowledge-wiki.md#indexmd). Teams can set their own [review gates](change-flow.md#review-gates) in `AGENTS.md`.
+
+The [impact level](change-flow.md#impact-levels) and [change type](change-flow.md#change-types) determine the required change documents. The team can require additional optional types independently.
 
 ## Scope
 
-- `PROJECT` belongs to the project. It stays current for the life of the project.
-- `CHANGE` belongs to one change. Freeze it at `done`. A later change writes its own document.
+- `PROJECT` belongs to the project.
+- `CHANGE` belongs to one change.
 
-## Level
+## Category
 
-The level of a type is the lowest level at which the document appears. Each level adds to the level below it. The level sets the minimum: every document at or below it is required, and a document above it is optional. A skill blocks completion when a required document is missing.
-
-Every type takes a project level:
-
-- `essential`: the documents that every project needs to make a safe, traceable change.
-- `standard`: plans, significant decisions, topics that need their own document, and the detailed change documents.
-- `complete`: the domain model and the design system.
-
-The project level says which change documents a project uses. The [impact level](change-flow.md#impact-levels) of each change says which of them that change writes.
-- A document that depends on the kind of project says "if it applies" in its purpose. It applies at its level only when its condition is true.
+- `core` supports an AIDDbot operation that requires the document when that operation applies.
+- `optional` supports a project need the team can choose to address. Requiring one optional type leaves the other types optional.
 
 ## Kind
 
@@ -54,26 +47,24 @@ The kind is the subject of a document.
 - [Product](../product/glossary.md#product-documentation): what the team builds and why.
 - [Technology](../product/glossary.md#technology): how the team builds the product.
 
-Wiki pages have no kind (`—`), because the wiki is not part of the brain. A topic goes in the folder of its subject; the catalog lists it under Process. Keep the spec and all its change documents under Product, including specs that change AIDDbot's own process. The [scaffolding layout](../technology/scaffolding.md#layout) shows the folders.
+Ordinary sources go in the folder of their subject. Keep the spec and all its change documents under Product, including specs that change AIDDbot's own process. The [scaffolding layout](../technology/scaffolding.md#layout) shows the folders.
 
 ## Document catalog
 
 The `Path` column gives the file of each type. The [document IDs](document-writing.md#document-ids-and-file-names) explain the placeholders. The [standards](document-writing.md#standards) table shows the standards that each type uses.
 
-| ID | Scope | Level | Kind | Path | Purpose |
-| --- | --- | --- | --- | --- | --- |
-| `agents` | `PROJECT` | `essential` | Process | `AGENTS.md` | Project context, commands, conventions, and rules for agents. [AGENTS.md format](https://agents.md/) |
-| `readme` | `PROJECT` | `essential` | Product | `README.md` | Understand the project, set it up, and make a first change. |
-| `changelog` | `PROJECT` | `essential` | Product | `CHANGELOG.md` | Versioned history of notable changes. |
-| `glossary` | `PROJECT` | `essential` | Product | `docs/product/glossary.md` | Shared terms for people, agents, documents, and code. |
-| `journal` | `PROJECT` | `essential` | Product | `docs/product/journal/<yyyy-mm>/<yyyy-mm-dd>.md` | The context of each change and a link to its commit. [Session journal](document-writing.md#session-journal) |
-| `notepad` | `PROJECT` | `essential` | Process | `docs/process/NOTEPAD.txt` | Last session, next session, and blockers. [Session handoff](document-writing.md#session-handoff) |
-| `wiki-page` | `PROJECT` | `essential` | — | `docs/wiki/<view>.md` | An index or summary that agents write from the project brain and code. The `essential` level has only the index. Add other views when agents need them. [Knowledge wiki](knowledge-wiki.md) |
-| `roadmap` | `PROJECT` | `standard` | Product | `ROADMAP.md` | Milestones in build order with observable outcomes and tasks. A completed milestone can link to its release. |
-| `adr` | `PROJECT` | `standard` | Technology | `docs/technology/adr/a<NNNN>-<short-slug>.md` | Architecture decision record. Context, options, outcome, and consequences of one significant, hard-to-reverse decision. [ADR](document-writing.md#adr) |
-| `topic` | `PROJECT` | `standard` | Process | `docs/<kind>/<topic>.md` | One subject of the project, as an original source. People own it. Agents and skills can help write it. A wiki page only maps or summarizes it. |
-| `domain-model` | `PROJECT` | `complete` | Product | `docs/product/domain-model.md` | Bounded contexts, aggregates, entities, and relations. Use the glossary terms. If the project has business data. |
-| `design-system` | `PROJECT` | `complete` | Technology | `DESIGN.md` | Colors, fonts, and diagram rules, in the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/0.4.0/docs/spec.md). If the project has a user interface or visual outputs. |
-| `spec` | `CHANGE` | `essential` | Product | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>.spec.md` | Problem, solution, and verification of one change. [Spec](document-writing.md#spec) |
-| `feature-file` | `CHANGE` | `standard` | Product | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>-US<n>.feature` | Scenarios of one user story. Implementation uses them to write end-to-end tests. If the change is a feature or a fix. |
-| `review-report` | `CHANGE` | `standard` | Product | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>.review.md` | Failed requirements, findings, and decisions that need human approval. Also at a lower level when a requirement fails or the change has findings. |
+| ID | Scope | Category | Kind | Path | Description | When to use |
+| --- | --- | --- | --- | --- | --- | --- |
+| `agents` | `PROJECT` | `core` | Process | `AGENTS.md` | Project instructions supply the commands and conventions agents use to run project checks. | Set up the project and update when commands or conventions change. |
+| `readme` | `PROJECT` | `optional` | Product | `README.md` | Project overview and setup instructions. | Help readers get started. |
+| `changelog` | `PROJECT` | `core` | Product | `CHANGELOG.md` | Versioned history of notable changes that Release uses to prepare releases. | Record a change that matters to users. [Changelog](document-writing.md#changelog) |
+| `glossary` | `PROJECT` | `optional` | Product | `docs/product/glossary.md` | Shared terms for people, agents, documents, and code. | Define terms that need a shared meaning. |
+| `journal` | `PROJECT` | `core` | Product | `docs/product/journal/<yyyy-mm>/<yyyy-mm-dd>.md` | Session history that Close uses to record each change and its commit. [Session journal](document-writing.md#session-journal) | Record changes at the end of a session. |
+| `notepad` | `PROJECT` | `optional` | Process | `docs/process/NOTEPAD.txt` | Last session, next session, and blockers. [Session handoff](document-writing.md#session-handoff) | Hand work off between sessions. |
+| `roadmap` | `PROJECT` | `optional` | Product | `ROADMAP.md` | Milestones, observable outcomes, and tasks in build order. | Coordinate work across milestones. |
+| `adr` | `PROJECT` | `optional` | Technology | `docs/technology/adr/a<NNNN>-<short-slug>.md` | Records the context, options, outcome, and consequences of an architecture decision. [ADR](document-writing.md#adr) | Choose between alternatives when reversing the decision would be costly. |
+| `domain-model` | `PROJECT` | `optional` | Product | `docs/product/domain-model.md` | Bounded contexts, aggregates, entities, and relations. | Describe business data and its rules. |
+| `design-system` | `PROJECT` | `optional` | Technology | `DESIGN.md` | Colors, fonts, and diagram rules. | Maintain a consistent user interface or visual output. |
+| `spec` | `CHANGE` | `core` | Product | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>.spec.md` | Problem, solution, and acceptance criteria that Analysis, Design, and Verification use to define and check a change. [Spec](document-writing.md#spec) | Record an approved change that requires a spec under the impact rules. |
+| `feature-file` | `CHANGE` | `core` | Product | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>-US<n>.feature` | Scenarios that independent end-to-end verification uses to check the requirements of a feature or fix. [Spec](document-writing.md#spec) | Specify acceptance scenarios for a medium or large feature or fix. |
+| `review-report` | `CHANGE` | `core` | Product | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>.review.md` | Failed requirements, findings, and decisions that Close uses to account for open items. [Review report](document-writing.md#review-report) | Record the review of a large change, a failed requirement, or a finding. |
