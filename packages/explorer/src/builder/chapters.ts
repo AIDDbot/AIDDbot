@@ -31,27 +31,23 @@ import {
   toHtml,
 } from "./markdown.ts";
 
-const CATALOG = "docs/process/documentation-catalog.md";
+const CHANGE_FLOW = "docs/process/change-flow.md";
+const DOCUMENT_TYPES = "docs/process/document-types.md";
+const DOCUMENT_WRITING = "docs/process/document-writing.md";
 
 /** The brain contract: where each table lives and which columns it has. */
 export const CONTRACT = {
   types: {
-    file: CATALOG,
+    file: DOCUMENT_TYPES,
     anchor: "document-catalog",
     columns: [
       "ID",
       "Document",
       "Life",
-      "Form",
       "Relevance",
       "Standards",
       "Purpose",
     ],
-  },
-  forms: {
-    file: CATALOG,
-    anchor: "form",
-    columns: ["Code", "Form", "Rule"],
   },
   phases: {
     file: "docs/product/lifecycle.md",
@@ -59,14 +55,14 @@ export const CONTRACT = {
     columns: ["#", "Phase", "Work", "Uses", "Produces"],
   },
   steps: {
-    file: CATALOG,
+    file: CHANGE_FLOW,
     anchor: "change-flow",
     columns: ["#", "Step", "Work", "Uses", "Produces"],
   },
   impacts: {
-    file: CATALOG,
+    file: CHANGE_FLOW,
     anchor: "impact-levels",
-    columns: ["Impact", "When", "Flow", "Skips", "Adds"],
+    columns: ["Level", "Spec", "Record", "Skips", "Adds"],
   },
   blocks: {
     file: "docs/product/building-blocks.md",
@@ -74,68 +70,52 @@ export const CONTRACT = {
     columns: ["Block", "Role", "Relations"],
   },
   statuses: {
-    file: CATALOG,
+    file: DOCUMENT_WRITING,
     anchor: "status-use",
     columns: ["Status", "Meaning", "Set in", "Used by"],
   },
-  kinds: {
-    file: CATALOG,
-    anchor: "kind",
-    columns: ["Code", "Kind", "Rule"],
-  },
-  kindTypes: {
-    file: CATALOG,
-    anchor: "kind-of-each-type",
-    columns: ["Kind", "Document types"],
+  folders: {
+    file: DOCUMENT_TYPES,
+    anchor: "document-folders",
+    columns: ["Kind", "Folder", "Document types"],
   },
 } as const;
 
-/** The name of the group for a row of the kind table with more than one kind code. */
-const BY_SUBJECT = "By subject";
-
 /**
- * The brain types grouped by kind, in the order of the kind table.
- * A row with one kind code is a group named by the Kind tag table. A row with more codes is the By subject group.
+ * The brain types grouped by kind, in the order of the document folders table.
  * Types keep the catalog order inside each group.
  */
 function brainGroups(
-  kinds: Table,
-  kindTypes: Table,
+  folders: Table,
   brain: string[],
   types: Set<string>,
   errors: Problem[],
 ): BrainGroup[] {
-  const names = new Map(
-    kinds.rows.map((row) => [
-      codeSpans(row[0] ?? "")[0] ?? "",
-      plainText(row[1] ?? ""),
-    ]),
-  );
-  const where = `table #${CONTRACT.kindTypes.anchor}`;
+  const { file, anchor } = CONTRACT.folders;
+  const where = `table #${anchor}`;
   const groups: BrainGroup[] = [];
   const placed = new Set<string>();
-  for (const row of kindTypes.rows) {
-    const codes = codeSpans(row[0] ?? "");
-    for (const code of codes)
-      if (!names.has(code))
-        errors.push({ file: CATALOG, message: `unknown Kind \`${code}\` in ${where}` });
-    const ids = codeSpans(row[1] ?? "");
-    for (const id of ids)
+  for (const row of folders.rows) {
+    const label = plainText(row[0] ?? "");
+    const ids = new Set(codeSpans(row[2] ?? ""));
+    for (const id of ids) {
       if (!types.has(id))
-        errors.push({ file: CATALOG, message: `unknown document ID \`${id}\` in ${where}` });
-    const single = codes.length === 1 ? (codes[0] as string) : null;
-    const members = brain.filter((id) => ids.includes(id) && !placed.has(id));
+        errors.push({ file, message: `unknown document ID \`${id}\` in ${where}` });
+      if (placed.has(id))
+        errors.push({ file, message: `brain type \`${id}\` has more than one kind in ${where}` });
+    }
+    const members = brain.filter((id) => ids.has(id));
     for (const id of members) placed.add(id);
     if (members.length === 0) continue;
     groups.push({
-      id: single ? single.toLowerCase() : "subject",
-      label: single ? (names.get(single) ?? single) : BY_SUBJECT,
+      id: githubSlug(label),
+      label,
       types: members,
     });
   }
   for (const id of brain)
     if (!placed.has(id))
-      errors.push({ file: CATALOG, message: `brain type \`${id}\` has no kind in ${where}` });
+      errors.push({ file, message: `brain type \`${id}\` has no kind in ${where}` });
   return groups;
 }
 
@@ -210,24 +190,10 @@ function fieldOf(element: Element, column: string): Field | undefined {
   return element.fields.find((f) => f.column === column);
 }
 
-/** The code of a tag column of one catalog row, such as `LIVE` or `DOC`. */
+/** The code of a catalog column, such as `LIVE`. */
 function tagOf(table: Table, row: string[], column: string): string {
   const cell = row[table.header.map(plainText).indexOf(column)] ?? "";
   return codeSpans(cell)[0] ?? plainText(cell);
-}
-
-/** Checks that each catalog row holds a code of the Form tag table. */
-function checkForms(types: Table, forms: Table, errors: Problem[]) {
-  const known = new Set(forms.rows.map((row) => codeSpans(row[0] ?? "")[0]));
-  for (const row of types.rows) {
-    const form = tagOf(types, row, "Form");
-    if (known.has(form)) continue;
-    const id = codeSpans(row[0] ?? "")[0] ?? "";
-    errors.push({
-      file: CATALOG,
-      message: `unknown Form value \`${form}\` in row \`${id}\` of table #${CONTRACT.types.anchor}`,
-    });
-  }
 }
 
 function ref(kind: Kind, id: string, label: string): Ref {
@@ -463,16 +429,13 @@ export function readChapters(
   if (errors.length > 0) throw new ContractError(errors);
   const t = tables as Record<TableKey, Table>;
 
-  checkForms(t.types, t.forms, errors);
   const types = new Set(typeIds(t.types));
   const standardsColumn = t.types.header.map(plainText).indexOf("Standards");
   const brainRows = t.types.rows.filter(
-    (row) =>
-      tagOf(t.types, row, "Form") === "DOC" &&
-      !codeSpans(row[standardsColumn] ?? "").includes("LLMWIKI"),
+    (row) => !codeSpans(row[standardsColumn] ?? "").includes("LLMWIKI"),
   );
   const brain = brainRows.map((row) => tagOf(t.types, row, "ID"));
-  const groups = brainGroups(t.kinds, t.kindTypes, brain, types, errors);
+  const groups = brainGroups(t.folders, brain, types, errors);
   const livingBrain = new Set(
     brainRows
       .filter((row) => tagOf(t.types, row, "Life") === "LIVE")
@@ -499,25 +462,26 @@ export function readChapters(
   const typeElements = elements(
     "type",
     t.types,
-    CATALOG,
+    CONTRACT.types.file,
     1,
     ctx,
     (row) => codeSpans(row[0] ?? "")[0] ?? "",
   );
   for (const element of typeElements) element.name = element.id;
   const phases = elements("phase", t.phases, CONTRACT.phases.file, 1, ctx);
-  const steps = elements("step", t.steps, CATALOG, 1, ctx);
+  const steps = elements("step", t.steps, CONTRACT.steps.file, 1, ctx);
   const blocks = elements("block", t.blocks, CONTRACT.blocks.file, 0, ctx);
 
   const statuses: StatusUse[] = t.statuses.rows.map((row) => {
     const status = codeSpans(row[0] ?? "")[0] ?? plainText(row[0] ?? "");
-    const setIn = cellRefs("Set in", row[2] ?? "", CATALOG, ctx);
-    const usedBy = cellRefs("Used by", row[3] ?? "", CATALOG, ctx).map(
+    const file = CONTRACT.statuses.file;
+    const setIn = cellRefs("Set in", row[2] ?? "", file, ctx);
+    const usedBy = cellRefs("Used by", row[3] ?? "", file, ctx).map(
       (r) => r.id,
     );
     return {
       status,
-      meaningHtml: field("Meaning", row[1] ?? "", CATALOG, ctx).html,
+      meaningHtml: field("Meaning", row[1] ?? "", file, ctx).html,
       setIn,
       usedBy,
     };
@@ -525,7 +489,7 @@ export function readChapters(
 
   const impacts: ImpactLevel[] = t.impacts.rows.map((row) => {
     const ids = (column: "Skips" | "Adds", cell: string | undefined) =>
-      cellRefs(column, cell ?? "", CATALOG, ctx).map((r) => r.id);
+      cellRefs(column, cell ?? "", CONTRACT.impacts.file, ctx).map((r) => r.id);
     return {
       id: codeSpans(row[0] ?? "")[0] ?? plainText(row[0] ?? ""),
       skips: ids("Skips", row[3]),
@@ -548,10 +512,10 @@ export function readChapters(
   for (const list of [phases, steps])
     list.forEach((e, i) => link(e, list[i + 1]));
   // The phase whose row links to the change flow holds every step.
-  const catalogDoc = resolver.byPath.get(CATALOG);
+  const flowDoc = resolver.byPath.get(CONTRACT.steps.file);
   const flowPhase = phases.find((p) =>
     p.sections.some(
-      (s) => s.docId === catalogDoc?.id && s.anchor === CONTRACT.steps.anchor,
+      (s) => s.docId === flowDoc?.id && s.anchor === CONTRACT.steps.anchor,
     ),
   );
   for (const step of steps) link(step, flowPhase);
@@ -559,7 +523,7 @@ export function readChapters(
     for (const f of element.fields)
       for (const r of f.refs) link(element, find(r));
 
-  // The change map hangs change documents and other outputs under their step.
+  // The change map hangs change documents and wiki pages under their step.
   for (const type of typeElements) {
     const names = (e: Element, column: string) =>
       fieldOf(e, column)?.refs.some((r) => r.id === type.id) ?? false;
@@ -574,17 +538,6 @@ export function readChapters(
     element.parent = parentMap(element.kind, element.id, brain);
     ownTerm(element, ctx);
   }
-  // A document type also shows its own catalog section, such as `#spec`.
-  for (const type of typeElements) {
-    if (
-      !catalogDoc?.anchors.has(type.id) ||
-      type.sections.some((s) => s.anchor === type.id)
-    )
-      continue;
-    const section = linkedSection(catalogDoc, type.id, ctx);
-    if (section) type.sections.unshift(section);
-  }
-
   return {
     phases,
     steps,

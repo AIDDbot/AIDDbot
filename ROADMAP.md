@@ -18,7 +18,7 @@ links:
 
 Current milestone: **M0**.
 
-Milestone codes run from `M0` to `M9`, in order. A `feat` or `fix` spec names its milestone in `META`. [Spec](docs/process/documentation-catalog.md#spec)
+Milestone codes run from `M0` to `M9`, in order. A `feat` or `fix` spec names its milestone in `META`. [Spec](docs/process/document-writing.md#spec)
 
 AIDDbot starts from the original documents in its [project brain](docs/process/knowledge-wiki.md#model). Each milestone builds on the previous one. We test each piece in this repository as soon as it exists. [Dogfooding](docs/process/dogfooding.md)
 
@@ -49,9 +49,10 @@ At least one M0 change uses a spec written by hand, to test the spec format. [Sp
 - [x] Give the explorer maps in layers: an overview, a change loop map with an impact filter, a brain map, and a blocks view. Spec [`s0005`](docs/product/specs/s0005-layered-maps/s0005.spec.md)
 - [x] Move the original documents into process, product, and technology folders. Keep the wiki as the agent map. Spec [`s0007`](docs/product/specs/s0007-separate-brain-and-wiki/s0007.spec.md)
 - [x] Put specs and the notepad in their kind folders. Move milestone tasks to the roadmap and dogfooding rules to process. Spec [`s0008`](docs/product/specs/s0008-folders-by-kind/s0008.spec.md)
-- [x] Write one change with its [spec](docs/process/documentation-catalog.md#spec) in `docs/product/specs/s0001-<short-slug>/s0001.spec.md`, with [`META`](docs/process/documentation-catalog.md#document-ids-and-file-names). A person approves it, and the change closes with evidence.
+- [x] Write one change with its [spec](docs/process/document-writing.md#spec) in `docs/product/specs/s0001-<short-slug>/s0001.spec.md`, with [`META`](docs/process/document-writing.md#document-ids-and-file-names). A person approves it, and the change closes with evidence.
 - [x] Split the intent into intent, lifecycle, and building blocks. Move significant decisions to ADRs and remove the decisions tables. Spec [`s0010`](docs/product/specs/s0010-short-intent-and-adrs/s0010.spec.md)
-- [ ] Settle the [pending proposals](docs/process/documentation-catalog.md#pending) in the documentation catalog, with the milestone completion rules, in their reference documents.
+- [x] Split the documentation catalog into three sources and align the explorer with them. Spec [`s0011`](docs/product/specs/s0011-split-the-catalog/s0011.spec.md)
+- [ ] Settle the pending proposals in [change flow](docs/process/change-flow.md#pending), [document types](docs/process/document-types.md#pending), and [document writing](docs/process/document-writing.md#pending), with the milestone completion rules.
 - [ ] Review the findings.
 
 Done when: the original documents state the foundational knowledge with no contradictions, the wiki indexes it, and one change has closed with a spec written by hand.
@@ -60,10 +61,10 @@ Done when: the original documents state the foundational knowledge with no contr
 
 The skills and templates support a complete change, from Analysis to Close. A real change in AIDDbot shows how the wiki captures what the closed spec teaches.
 
-Map the skills first. Then build them in the order of the skill map. Start with the [change flow](docs/process/documentation-catalog.md#change-flow): Analysis, Design, Implementation, Verification, and Close. Include the Foundation phase and the [knowledge loop](docs/process/knowledge-wiki.md#knowledge-loop): Ingest, Organize, Query, and Audit. Teams use them to keep the project brain and the wiki of their own projects current.
+Map the skills first. Then build them in the order of the skill map. Start with the [change flow](docs/process/change-flow.md#change-flow): Analysis, Design, Implementation, Verification, and Close. Include the Foundation phase and the [knowledge loop](docs/process/knowledge-wiki.md#knowledge-loop): Ingest, Organize, Query, and Audit. Teams use them to keep the project brain and the wiki of their own projects current.
 
-- [ ] Map the lifecycle skills. For each phase in [lifecycle phases](docs/product/lifecycle.md#lifecycle-phases) and each step of the [change flow](docs/process/documentation-catalog.md#change-flow), state the skills, the documents that each skill produces, and the order in which we build them.
-- [ ] Check that the [documentation catalog](docs/process/documentation-catalog.md) defines every document in the map.
+- [ ] Map the lifecycle skills. For each phase in [lifecycle phases](docs/product/lifecycle.md#lifecycle-phases) and each step of the [change flow](docs/process/change-flow.md#change-flow), state the skills, the documents that each skill produces, and the order in which we build them.
+- [ ] Check that the [documentation catalog](docs/process/document-types.md) defines every document in the map.
 - [ ] Write the template of each document that a skill produces, in `templates/`. Start with the spec.
 - [ ] Write each skill in `skills/`, in the [Agent Skills](https://agentskills.io/specification) format.
 - [ ] Use each new skill in the next change of this repository.
@@ -125,11 +126,9 @@ When a release completes a milestone, the milestone can link to that version in 
 
 Names only. Design one when a real change needs it.
 
-- Regulated profile (`brd`, `srs`, `use-case`, `traceability`) and `prd`.
 - Optional integrations for each tool, such as hooks.
 - Monitoring log and performance budget.
 - Customization for each project (`.aiddbot/`).
 - Wiki log and automatic ingest on change close.
 - List the specs of each milestone, in a script or in the knowledge explorer.
 - Ontology, if a real consumer needs it.
-- Catalog documents and standards that are not used today.

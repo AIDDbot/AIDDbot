@@ -1,8 +1,8 @@
 LAST SESSION
-Accepted s0011: five principles for each of the three pages (how a change moves, which documents exist, how each is written). Code, tests, and check reports leave the catalog. The writing style moves to the third page. The scope names the two new rules, and the branch starts with the implementation.
+Closed s0011. The three reference pages replace the catalog, and the explorer reads the new contract.
 
 NEXT SESSION
-Codex implements s0011 on its own branch. The pull request holds the US2R1 classification table for a person to approve before any removal. Blast radius stays for later.
+Review the open M0 proposals in the process pages and the milestone completion rules in ROADMAP.md. Blast radius stays for later.
 
 BLOCKERS
 None.

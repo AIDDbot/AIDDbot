@@ -208,8 +208,7 @@ describe("change loop map (s0005-US2)", () => {
     };
     const under: Record<string, string[]> = {
       analysis: ["spec", "feature-file"],
-      implementation: ["code", "unit-test", "e2e-test", "check-report"],
-      verification: ["test-report", "review-report"],
+      verification: ["review-report"],
     };
     for (const [step, ids] of Object.entries(under))
       for (const id of ids) expect(x(`type/${id}`)).toBe(x(`step/${step}`));
@@ -224,8 +223,7 @@ describe("change loop map (s0005-US2)", () => {
 
   test("US2R2: medium is the default and shows every document type", () => {
     expect(DEFAULT_IMPACT).toBe("medium");
-    for (const id of ["feature-file", "e2e-test", "test-report"])
-      expect(types(layout)).toContain(id);
+    expect(types(layout).sort()).toEqual(data.chapters.types.map((type) => type.id).sort());
     expect(layout.nodes.some((n) => n.extra?.includes("required"))).toBe(
       false,
     );
@@ -233,9 +231,15 @@ describe("change loop map (s0005-US2)", () => {
 
   test("US2R2: small hides what it skips", () => {
     const small = changeLayout(data, "small");
-    for (const id of ["feature-file", "e2e-test", "test-report"])
-      expect(types(small)).not.toContain(id);
-    for (const id of ["spec", "code"]) expect(types(small)).toContain(id);
+    expect(types(small)).not.toContain("feature-file");
+    expect(types(small)).toContain("spec");
+  });
+
+  test("routine hides change documents and keeps the journal", () => {
+    const routine = changeLayout(data, "routine");
+    for (const id of ["spec", "feature-file", "review-report"])
+      expect(types(routine)).not.toContain(id);
+    expect(types(routine)).toContain("journal");
   });
 
   test("US2R2: large marks what it adds as required", () => {
@@ -271,7 +275,7 @@ describe("brain map (s0005-US2)", () => {
     expect(data.brainGroups.map((g) => g.id)).toEqual([
       "process",
       "product",
-      "tech",
+      "technology",
     ]);
     expect(data.brainGroups.flatMap((g) => g.types).sort()).toEqual(
       [...data.brain].sort(),
@@ -345,7 +349,7 @@ describe("parent map (s0005-US3)", () => {
       ["glossary", "#/type/glossary"],
     ]);
     expect(path("type", "spec")[1]).toEqual(["Project brain", "#/map/brain"]);
-    expect(path("type", "code")[1]).toEqual(["Change loop", "#/map/change"]);
+    expect(path("type", "wiki-page")[1]).toEqual(["Change loop", "#/map/change"]);
     expect(path("phase", "foundation")).toEqual([
       ["Map", "#/"],
       ["Foundation", "#/phase/foundation"],
@@ -367,7 +371,7 @@ describe("parent map (s0005-US3)", () => {
     }
     expect(MAP_HREF[element("type", "glossary").parent]).toBe("#/map/brain");
     expect(MAP_HREF[element("type", "spec").parent]).toBe("#/map/brain");
-    expect(MAP_HREF[element("type", "code").parent]).toBe("#/map/change");
+    expect(MAP_HREF[element("type", "wiki-page").parent]).toBe("#/map/change");
   });
 
   test("a new table row appears with no drawing work", () => {

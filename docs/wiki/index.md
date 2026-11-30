@@ -20,7 +20,9 @@ Each kind has a folder under `docs/`. The roadmap and other standard documents k
 ## Process
 
 - [Agent instructions](../../AGENTS.md) — repository rules and commands
-- [Documentation catalog](../process/documentation-catalog.md) — change flow, document types, and standards
+- [Change flow](../process/change-flow.md) — approvals, impact levels, checks, and review gates
+- [Document types](../process/document-types.md) — project set, catalog, and folders
+- [Document writing](../process/document-writing.md) — writing style, metadata, and standards
 - [Knowledge wiki](../process/knowledge-wiki.md) — knowledge management pillar: wiki model, rules, and knowledge loop
 - [AIDDbot CLI](../process/aiddbot-cli.md) — shared command and script contract
 - [Dogfooding](../process/dogfooding.md) — rules, how to use the roadmap, and findings
@@ -34,7 +36,7 @@ Each kind has a folder under `docs/`. The roadmap and other standard documents k
 - [Building blocks](../product/building-blocks.md) — roles, relations, and document templates
 - [Glossary](../product/glossary.md) — shared terms
 - [Roadmap](../../ROADMAP.md) — product milestones, outcomes, tasks, and future ideas
-- [Journal](../process/documentation-catalog.md#session-journal) — daily entries for past changes in `docs/product/journal/`
+- [Journal](../process/document-writing.md#session-journal) — daily entries for past changes in `docs/product/journal/`
 - [Changelog](../../CHANGELOG.md) — notable changes
 - [License](../../LICENSE) — terms for using AIDDbot
 
@@ -58,6 +60,7 @@ Each kind has a folder under `docs/`. The roadmap and other standard documents k
 - [s0008 spec](../product/specs/s0008-folders-by-kind/s0008.spec.md) — group every brain document in a kind folder
 - [s0009 spec](../product/specs/s0009-session-journal/s0009.spec.md) — keep a session journal
 - [s0010 spec](../product/specs/s0010-short-intent-and-adrs/s0010.spec.md) — split the intent and move decisions to ADRs
+- [s0011 spec](../product/specs/s0011-split-the-catalog/s0011.spec.md) — split the documentation catalog
 
 ## Technology
 

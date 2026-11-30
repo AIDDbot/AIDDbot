@@ -29,7 +29,7 @@ links:
 - Write repository content in English. Use terms from the [glossary](../product/glossary.md).
 - Use simple words and one idea per sentence. Follow the ASD-STE100 style.
 - Use lists and tables to make information easy to scan. Cite sources for external facts.
-- Keep the history of changes and the reasons for routine decisions in Git and the [journal](#session-journal). Keep significant decisions in [ADRs](#adr).
+- Keep the history of changes and the reasons for routine decisions in Git and the [journal](#session-journal). Keep significant decisions in [ADRs](#adr). Keep decisions tables and change history sections out of other documents.
 
 ## Metadata (`META`)
 

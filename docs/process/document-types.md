@@ -35,7 +35,7 @@ Foundation prepares `agents`, `readme`, `changelog`, `glossary`, and `journal`. 
 
 ## Relevance
 
-- `MUST` is required when its condition applies.
+- `MUST` is required when its condition applies. A skill blocks completion when a required document is missing.
 - `SHOULD` is expected. Record the reason if you skip it.
 - `COULD` is optional when its condition applies.
 
@@ -55,7 +55,7 @@ Foundation prepares `agents`, `readme`, `changelog`, `glossary`, and `journal`. 
 | `feature-file` | Feature file | `CHG` | `MUST` in a medium or large feature or fix | `GHERKIN` | Scenarios of one user story. Implementation uses them to write end-to-end tests. |
 | `adr` | Architecture decision record | `LIVE` | `MUST` for a significant, hard-to-reverse decision | `MADR`, `META` | Context, options, outcome, and consequences of one decision. [ADR](document-writing.md#adr) |
 | `domain-model` | Domain model | `LIVE` | `SHOULD` when the project has business data | `DDD`, `MERMAID`, `META` | Bounded contexts, aggregates, entities, and relations. Use the glossary terms. |
-| `design-system` | Design system | `LIVE` | `COULD` with a user interface or visual outputs | — | Colors, fonts, and diagram rules. AIDDbot keeps these in [DESIGN.md](../../DESIGN.md). |
+| `design-system` | Design system | `LIVE` | `COULD` with a user interface or visual outputs | — | Colors, fonts, and diagram rules. AIDDbot uses the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/0.4.0/docs/spec.md) in [DESIGN.md](../../DESIGN.md). |
 | `review-report` | Review report | `CHG` | `MUST` in a large change or when a requirement fails or the change has findings | `META` | Failed requirements, findings, and decisions that need human approval. |
 | `changelog` | Changelog | `LIVE` | `MUST` | `KEEPACL`, `SEMVER`, `CONVCOMMIT` | Versioned history of notable changes. |
 

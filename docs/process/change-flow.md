@@ -34,7 +34,7 @@ Development is the [lifecycle phase](../product/lifecycle.md#lifecycle-phases) t
 | 1 | Analysis | Use the wiki to find original sources. Write the Problem and requirements of the [spec](document-writing.md#spec). For a medium or large feature or fix, write one feature file per user story with declarative [scenarios](../product/glossary.md#scenario). Resolve open questions with a person. Update the roadmap when a milestone or its order changes. | `roadmap`, `glossary`, `page`, `wiki-page`, `domain-model`, `adr`, `agents` | `spec`, `feature-file`, `roadmap` |
 | 2 | Design | Write the Solution. Add a data model when the change touches data. Write an [ADR](document-writing.md#adr) for a significant, hard-to-reverse decision. A person approves the spec and its scenarios. Analysis and Design can share a session. | `spec`, `feature-file`, `page`, `wiki-page`, `domain-model`, `design-system` | `spec`, `adr` |
 | 3 | Implementation | Implement the change, unit tests, and docs. A separate agent writes end-to-end tests from the feature files. Run the [quality checks](#quality-checks) and repeat until they pass. | `spec`, `feature-file`, `agents` | Updated docs |
-| 4 | Verification | Run the end-to-end tests. Record pass or fail by scenario and requirement. Review the check results and the diff against the [review gates](#review-gates). Tick each requirement that passes. Write a review report for failures or findings and return to Implementation when changes are needed. | `spec`, `agents` | `spec`, `review-report` |
+| 4 | Verification | Run the end-to-end tests when they apply. Record pass or fail by scenario and requirement. Review the check results and the diff against the [review gates](#review-gates). Tick each requirement that passes. Write a review report for failures or findings and return to Implementation when changes are needed. | `spec`, `agents` | `spec`, `review-report` |
 | 5 | Close | Freeze the spec and harvest the knowledge. [Close a change](#close-a-change) | `spec`, `review-report` | `glossary`, `domain-model`, `page`, `wiki-page`, `changelog` |
 
 ## Impact levels
@@ -52,7 +52,7 @@ Each change has one impact level. Each level adds to the level below it.
 - **Small.** One [package](../product/glossary.md#package), one work session, up to three requirements, and no change to data, public interfaces, security, or dependencies. Unit tests check requirements for code changes. Quality checks and review gates still apply.
 - **Medium.** Use the full flow when the change meets neither the small nor the large criteria.
 - **Large.** More than one implementation session, several people or agents on the code, or more than one package. Exclude the end-to-end package and its agent from these counts.
-- Start a spec from a request. A person makes the request today. A skill can propose a level from the criteria. A person confirms it. Record the level in the spec's `impact` field.
+- Start a spec from a request. Today a person requests it or approves a proposal to create it. A skill can propose a level from the criteria. A person confirms it. Record the level in the spec's `impact` field.
 - If a small change grows, stop implementation. Write the missing spec sections and get approval for the medium change.
 - Write a review report when a requirement fails or the change has findings. Report failures, lessons, and decisions that need human approval.
 
@@ -85,8 +85,8 @@ Run these checks in order and repeat until they pass.
 
 ## Independent end-to-end tests
 
-A separate agent writes end-to-end tests in their own package from the feature files and public interfaces. Keep the scenario tags.
-The test agent avoids the implementation source. The implementation agent reports test findings for the test agent to address. [Decision](../technology/adr/a0003-keep-end-to-end-test-authorship-independent.md)
+A separate agent writes the tests in the end-to-end package using only the feature files and public interfaces. Keep the scenario tags and keep the tests for regressions.
+The implementation agent reports findings for the test agent to address. [Decision](../technology/adr/a0003-keep-end-to-end-test-authorship-independent.md)
 
 ## Review gates
 

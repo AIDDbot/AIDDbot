@@ -9,7 +9,7 @@ links:
   sources:
     - https://github.com/AIDDbot/AIDDbot/blob/8394828b0692f5c266c8f5ecc6d52b5074b0b585/docs/process/documentation-catalog.md#decisions
   related:
-    - documentation-catalog
+    - change-flow
   supersedes: []
 ---
 
@@ -26,7 +26,7 @@ Catalog decision 47 set the authorship and location of end-to-end tests. An agen
 
 ## Decision Outcome
 
-Use a [separate agent and package](../../process/documentation-catalog.md#independent-end-to-end-tests) for end-to-end tests. The test agent uses the feature files and the public interfaces. The implementation agent writes the application code and its unit tests.
+Use a [separate agent and package](https://github.com/AIDDbot/AIDDbot/blob/7e4e528b8bc8de1bed586a4ef5feb693e2ec010e/docs/process/documentation-catalog.md#independent-end-to-end-tests) for end-to-end tests. The test agent uses the feature files and the public interfaces. The implementation agent writes the application code and its unit tests.
 
 ### Consequences
 

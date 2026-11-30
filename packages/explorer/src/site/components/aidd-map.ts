@@ -186,7 +186,7 @@ export class AiddMap extends HTMLElement {
       )
       .join(
         "",
-      )}<a href="#/doc/documentation-catalog/impact-levels">About impact levels</a><p class="impact-note" aria-live="polite">${note}</p>`;
+      )}<a href="#/doc/change-flow/impact-levels">About impact levels</a><p class="impact-note" aria-live="polite">${note}</p>`;
     fieldset.addEventListener("change", (event) => {
       const input = event.target as HTMLInputElement;
       this.impact = input.value;

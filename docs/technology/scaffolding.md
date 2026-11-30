@@ -47,11 +47,11 @@ aidd-bot/
     └── explorer/                   # The knowledge explorer (does not ship)
 ```
 
-Each brain document under `docs/` lives in the folder for its [kind](../process/documentation-catalog.md#kind). Specs and the documents in their folders are product documents, including specs about process changes.
+Each brain document under `docs/` lives in the folder for its [kind](../process/document-types.md#document-folders). Specs and the documents in their folders are product documents, including specs about process changes.
 
 ## What ships
 
-AIDDbot ships its [process](../process/documentation-catalog.md#kind) through these parts.
+AIDDbot ships its [process](../process/document-types.md#document-folders) through these parts.
 
 | Ships | Source |
 | --- | --- |
@@ -61,19 +61,19 @@ AIDDbot ships its [process](../process/documentation-catalog.md#kind) through th
 
 Teams install this process separately from their own documents. The installed process is versioned and read-only. Teams keep adaptations in their own process documents. The original AIDDbot documents, including its product and technology documents, stay in this repository with the wiki and the [knowledge explorer](../product/glossary.md#knowledge-explorer). The explorer ships from [M4](../../ROADMAP.md#m4--knowledge-explorer-for-teams).
 
-The [session journal rule](../process/documentation-catalog.md#session-journal) ships with the process. Each team keeps its own entries in its project brain.
+The [session journal rule](../process/document-writing.md#session-journal) ships with the process. Each team keeps its own entries in its project brain.
 
 ## When each folder appears
 
 | Folder | Created when | Milestone |
 | --- | --- | --- |
 | `docs/product/specs/` | The first spec is written. Each change keeps its documents together here. | M0 |
-| `docs/product/journal/` | The first [session journal entry](../process/documentation-catalog.md#session-journal) is written in a folder for its month. [`s0009`](../product/specs/s0009-session-journal/s0009.spec.md) | M0 |
+| `docs/product/journal/` | The first [session journal entry](../process/document-writing.md#session-journal) is written in a folder for its month. [`s0009`](../product/specs/s0009-session-journal/s0009.spec.md) | M0 |
 | `templates/` | The first template is written: the spec. | M1 |
 | `skills/` | The first skill is written: the Analysis step of a change. | M1 |
 | `packages/cli/` | The first CLI command is written. | M2 |
 | `packages/explorer/` | The knowledge explorer is built: [`s0002`](../product/specs/s0002-web-knowledge-explorer/s0002.spec.md). | M0 |
-| `docs/technology/adr/` | The first [ADRs](../process/documentation-catalog.md#adr) are written in [`s0010`](../product/specs/s0010-short-intent-and-adrs/s0010.spec.md). | M0 |
+| `docs/technology/adr/` | The first [ADRs](../process/document-writing.md#adr) are written in [`s0010`](../product/specs/s0010-short-intent-and-adrs/s0010.spec.md). | M0 |
 | `docs/wiki/` | The AIDDbot wiki provides the agent map of the brain. | M0 |
 | `docs/process/` | Process pages move here in [`s0007`](../product/specs/s0007-separate-brain-and-wiki/s0007.spec.md). [`s0008`](../product/specs/s0008-folders-by-kind/s0008.spec.md) adds the notepad and the dogfooding page. | M0 |
 | `docs/product/` | Product pages move to their own folder in [`s0007`](../product/specs/s0007-separate-brain-and-wiki/s0007.spec.md). | M0 |

@@ -10,7 +10,7 @@ links:
     - https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
     - https://obsidian.md/
   related:
-    - documentation-catalog
+    - document-types
     - glossary
     - a0005
   supersedes: []
@@ -30,12 +30,12 @@ This page holds the [knowledge management](../product/glossary.md#knowledge-mana
 - **Views (W4).** Wiki pages can connect information from many sources. Write a new fact in its original brain document first. Cite that document from the wiki.
 - **Code (W5).** Code and its tests are sources for the wiki. A code map can link to modules and explain their purpose, connections, and recurring patterns. Link to the relevant specs, ADRs, and tests. Leave code, signatures, and behavior details in their original files.
 - **Size (W6).** Start with the index. Add a page when an ingest or a question shows that agents need it to navigate or answer.
-- **Kind (W7).** Every document has one [kind](documentation-catalog.md#kind). Process covers how the team works. Product and technology together describe what the team builds, why, and how. AIDDbot ships its versioned, read-only process through skills, templates, and the CLI. Teams install it separately and keep adaptations in their own process documents. [What ships](../technology/scaffolding.md#what-ships)
+- **Kind (W7).** Every document has one [kind](document-types.md#document-folders). Process covers how the team works. Product and technology together describe what the team builds, why, and how. AIDDbot ships its versioned, read-only process through skills, templates, and the CLI. Teams install it separately and keep adaptations in their own process documents. [What ships](../technology/scaffolding.md#what-ships)
 - **Explorer (W8).** The [knowledge explorer](../technology/explorer-development.md) is the main tool for people to understand a project. It reads original brain documents. Today it shows the AIDDbot process and stays in this repository. [M4](../../ROADMAP.md#m4--knowledge-explorer-for-teams) makes it generic for any project.
 
 ## Repository layout
 
-- [Brain documents under `docs/`](documentation-catalog.md#kind) live in `docs/process/`, `docs/product/`, and `docs/technology/`, by kind.
+- [Brain documents under `docs/`](document-types.md#document-folders) live in `docs/process/`, `docs/product/`, and `docs/technology/`, by kind.
 - Specs and their change documents live in `docs/product/specs/`. ADRs live in `docs/technology/adr/`. Raw sources use folders by kind.
 - The agent map lives in [`docs/wiki/index.md`](../wiki/index.md). Add other wiki pages in `docs/wiki/` when needed.
 
@@ -43,15 +43,15 @@ See the [repository layout](../technology/scaffolding.md#layout) for fixed paths
 
 ## Page rules
 
-- **Metadata.** Every wiki page starts with [`META`](documentation-catalog.md#metadata-meta). Its `id` is the file name without `.md`.
+- **Metadata.** Every wiki page starts with [`META`](document-writing.md#metadata-meta). Its `id` is the file name without `.md`.
 - **Synthesis.** Start with a short summary. Link claims to their sources. Mark a claim with no confirmed source as `(unverified)`.
 - **Conflicts.** If sources disagree, show both with citations in a `> [!warning] Conflict` callout. A person decides.
 - **Links.** Use relative Markdown links for repository sources.
-- **Explorer tables.** The explorer reads nine tables from the original documents. Keep the headings and columns in the [brain contract](../technology/explorer-development.md#brain-contract).
+- **Explorer tables.** Keep the headings and columns of the tables in the [brain contract](../technology/explorer-development.md#brain-contract).
 
 ## index.md
 
-Group links to the brain documents by process, product, and technology. Use one entry for each document. Use one index entry for the [session journal](documentation-catalog.md#session-journal) so agents can find past entries on demand. Add code or topic maps when agents need them. Agents read the index first, then open the relevant sources.
+Group links to the brain documents by process, product, and technology. Use one entry for each document. Use one index entry for the [session journal](document-writing.md#session-journal) so agents can find past entries on demand. Add code or topic maps when agents need them. Agents read the index first, then open the relevant sources.
 
 ## Knowledge loop
 
