@@ -70,7 +70,7 @@ The [document catalog](document-types.md#document-catalog) gives the path of eac
 | `feature-file` | Its `Feature` tag, such as `@s0001-US1`. |
 | `adr` | `a<NNNN>`, one four-digit sequence. |
 | `topic` | The file name without `.md`. |
-| `wiki-page` | The file name without `.md`. |
+| `wiki-page` | The file name without `.md`: `index`, or a view such as a code map or a summary across sources. |
 | `roadmap` | `roadmap`. One current roadmap per project. |
 | `notepad` | No ID. One per project. |
 | `journal` | `journal-<yyyy-mm-dd>`. One per day with work. |

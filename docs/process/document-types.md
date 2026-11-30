@@ -68,7 +68,7 @@ The `Path` column gives the file of each type. The [document IDs](document-writi
 | `glossary` | `PROJECT` | `essential` | Product | `docs/product/glossary.md` | Shared terms for people, agents, documents, and code. |
 | `journal` | `PROJECT` | `essential` | Product | `docs/product/journal/<yyyy-mm>/<yyyy-mm-dd>.md` | The context of each change and a link to its commit. [Session journal](document-writing.md#session-journal) |
 | `notepad` | `PROJECT` | `essential` | Process | `docs/process/NOTEPAD.txt` | Last session, next session, and blockers. [Session handoff](document-writing.md#session-handoff) |
-| `wiki-page` | `PROJECT` | `essential` | — | `docs/wiki/<topic>.md` | An index or summary that agents write from the project brain and code. The `essential` level has only the index. Add other pages when agents need them. [Knowledge wiki](knowledge-wiki.md) |
+| `wiki-page` | `PROJECT` | `essential` | — | `docs/wiki/<view>.md` | An index or summary that agents write from the project brain and code. The `essential` level has only the index. Add other views when agents need them. [Knowledge wiki](knowledge-wiki.md) |
 | `roadmap` | `PROJECT` | `standard` | Product | `ROADMAP.md` | Milestones in build order with observable outcomes and tasks. A completed milestone can link to its release. |
 | `adr` | `PROJECT` | `standard` | Technology | `docs/technology/adr/a<NNNN>-<short-slug>.md` | Architecture decision record. Context, options, outcome, and consequences of one significant, hard-to-reverse decision. [ADR](document-writing.md#adr) |
 | `topic` | `PROJECT` | `standard` | Process | `docs/<kind>/<topic>.md` | One subject of the project, as an original source. People own it. Agents and skills can help write it. A wiki page only maps or summarizes it. |
