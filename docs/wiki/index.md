@@ -62,6 +62,7 @@ Each kind has a folder under `docs/`. The roadmap and other standard documents k
 - [s0010 spec](../product/specs/s0010-short-intent-and-adrs/s0010.spec.md) — split the intent and move decisions to ADRs
 - [s0011 spec](../product/specs/s0011-split-the-catalog/s0011.spec.md) — split the documentation catalog
 - [s0012 spec](../product/specs/s0012-catalog-scope-level-path/s0012.spec.md) — describe each document type by scope, level, kind, and path
+- [s0013 spec](../product/specs/s0013-document-catalog/s0013.spec.md) — distinguish core and optional document types
 
 ## Technology
 

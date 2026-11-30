@@ -1,8 +1,8 @@
 LAST SESSION
-Reviewed product direction and proposed testing project continuity on an external change before building the lifecycle skill set. Roadmap decision pending.
+Opened draft s0013 with US1 for core and optional document types.
 
 NEXT SESSION
-Settle P7 in change-flow.md: how the impact level and the project level combine. Then review the other open M0 proposals in change-flow.md and document-writing.md, and the milestone completion rules in ROADMAP.md. Blast radius stays for later. Templates, skills, and the doc commands of the CLI must follow the new catalog when they come.
+Continue the document decisions in s0013. Revisit P7 against the proposed categories, then the remaining M0 proposals and milestone completion rules.
 
 BLOCKERS
 None.
