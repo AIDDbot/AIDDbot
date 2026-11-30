@@ -83,10 +83,10 @@ The builder reads nine tables. Each one is the first table under a fixed heading
 
 | Table | Heading anchor | Columns |
 | --- | --- | --- |
-| Lifecycle phases | [`intent.md#lifecycle-phases`](../product/intent.md#lifecycle-phases) | `#`, `Phase`, `Work`, `Uses`, `Produces` |
+| Lifecycle phases | [`lifecycle.md#lifecycle-phases`](../product/lifecycle.md#lifecycle-phases) | `#`, `Phase`, `Work`, `Uses`, `Produces` |
 | Change flow | [`documentation-catalog.md#change-flow`](../process/documentation-catalog.md#change-flow) | `#`, `Step`, `Work`, `Uses`, `Produces` |
 | Impact levels | [`documentation-catalog.md#impact-levels`](../process/documentation-catalog.md#impact-levels) | `Impact`, `When`, `Flow`, `Skips`, `Adds` |
-| Building blocks | [`intent.md#building-blocks`](../product/intent.md#building-blocks) | `Block`, `Role`, `Relations` |
+| Building blocks | [`building-blocks.md#building-blocks`](../product/building-blocks.md#building-blocks) | `Block`, `Role`, `Relations` |
 | Document catalog | [`documentation-catalog.md#document-catalog`](../process/documentation-catalog.md#document-catalog) | `ID`, `Document`, `Life`, `Form`, `Relevance`, `Standards`, `Purpose` |
 | Form tag | [`documentation-catalog.md#form`](../process/documentation-catalog.md#form) | `Code`, `Form`, `Rule` |
 | Status use | [`documentation-catalog.md#status-use`](../process/documentation-catalog.md#status-use) | `Status`, `Meaning`, `Set in`, `Used by` |
@@ -118,9 +118,11 @@ A change to these headings or columns needs a change to the builder in the same 
 | Root | `README.md`, `AGENTS.md`, `ROADMAP.md`, `DESIGN.md`, `CHANGELOG.md` |
 | Specs | `docs/product/specs/**/*.md` |
 | Journal | `docs/product/journal/**/*.md` |
+| ADRs | `docs/technology/adr/*.md` |
 
 - The brain map groups each type by its [Kind](../process/documentation-catalog.md#kind). The `page` type is `PROCESS`, and the folder of a page shows the kind of its subject. Specs, their change documents, and journal entries have kind `PRODUCT`.
 - The [session journal](../process/documentation-catalog.md#session-journal) appears as the `journal` document type with one document per entry.
+- [Architecture decision records](../process/documentation-catalog.md#adr) appear as documents of type `adr`.
 - The explorer does not read `docs/wiki/`. The wiki is the agent map of the brain, and the explorer is the map for people. A link to `docs/wiki/index.md` shows as outside the explorer.
 - `README.md`, `AGENTS.md`, and `CHANGELOG.md` have no `META` by design. Their type comes from the file name: `readme`, `agents`, and `changelog`.
 - `DESIGN.md` keeps its `META` under the `aiddbot` key.

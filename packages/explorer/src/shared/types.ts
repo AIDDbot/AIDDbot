@@ -102,7 +102,8 @@ export type DocGroup =
   | "technology"
   | "root"
   | "specs"
-  | "journal";
+  | "journal"
+  | "adrs";
 
 /** A full document of the content scope. */
 export interface Doc {

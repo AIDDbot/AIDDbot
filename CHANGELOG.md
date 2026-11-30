@@ -6,6 +6,8 @@ This file tracks notable changes to AIDDbot. It follows [Keep a Changelog](https
 
 ### Changed
 
+- Split the intent into [purpose and foundations](docs/product/intent.md), [lifecycle](docs/product/lifecycle.md), and [building blocks](docs/product/building-blocks.md). The explorer reads the new pages and shows the first [ADRs](docs/technology/adr/). Moved the open proposals to the [documentation catalog](docs/process/documentation-catalog.md#pending). [`s0010`](docs/product/specs/s0010-short-intent-and-adrs/s0010.spec.md)
+
 - People change the project brain through agents and skills. A person can fix a small error by hand. The new milestone [M4](ROADMAP.md#m4--knowledge-explorer-for-teams) makes the knowledge explorer the generic tool for people to understand any AIDDbot project.
 - `readme` has kind `PRODUCT`, `adr` has kind `TECH`, and `page` has kind `PROCESS`. Only `wiki-page` takes its kind from its subject. ADRs go in `docs/technology/adr/`.
 - The brain map of the explorer groups the brain document types by kind, with one frame for each kind. The explorer reads the Kind tables of the catalog, so the brain contract has nine tables.

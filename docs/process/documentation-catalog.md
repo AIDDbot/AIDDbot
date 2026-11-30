@@ -4,12 +4,13 @@ type: page
 title: AIDDbot Documentation Catalog
 status: draft
 created: 2026-11-24
-updated: 2026-11-26
+updated: 2026-11-30
 links:
   sources:
     - https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html
   related:
     - intent
+    - lifecycle
     - glossary
     - knowledge-wiki
   supersedes: []
@@ -24,9 +25,10 @@ Status: **draft**. The catalog defines the documents that the lifecycle skills p
 ## Principles
 
 1. **Spec-first.** Create a spec only when a person requests one or approves your proposal to create one. If you think a spec is necessary, ask before you create the file or assign an ID.
-2. **Spec approval.** Use one spec for the change. For a `small` change, a person approves the problem, solution, and verification requirements in the pull request. For other changes, a person approves them before implementation. Add separate documents as the [impact level](#impact-levels) requires. After approval, only the spec checkboxes and its `status` and `updated` fields change. Freeze the spec when the change closes. [Böckeler on SDD levels](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html)
+2. **Spec approval.** Use one spec for the change. For a `small` change, a person approves the problem, solution, and verification requirements in the pull request. For other changes, a person approves them before implementation. Add separate documents as the [impact level](#impact-levels) requires. After approval, only the spec checkboxes and its `status` and `updated` fields change. Freeze the spec when the change closes. This keeps the spec focused on its change. [Böckeler on SDD levels](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html)
 3. **Harvest durable knowledge.** When a change closes, update the original documents that it affects, such as the glossary, process pages, and changelog. Agents then update the wiki from those sources.
 4. **Fewer documents, more sections.** If content always travels with another document, it is a section of that document.
+5. **Decision records.** Write an [ADR](#adr) for each significant, hard-to-reverse decision. Use Git and the [session journal](#session-journal) to record the reasons for other changes. Keep decisions tables out of documents.
 
 ### Routine maintenance
 
@@ -119,7 +121,7 @@ The journal is a product document. AIDDbot ships this rule with its [process](..
 
 ## Change flow
 
-The change flow is the work of the Development [lifecycle phase](../product/intent.md#lifecycle-phases). It has five steps. A step is change level. Its name is not the name of a phase. [Routine maintenance](#routine-maintenance) goes straight to verification.
+The change flow is the work of the Development [lifecycle phase](../product/lifecycle.md#lifecycle-phases). It has five steps. A step is change level. Its name is not the name of a phase. [Routine maintenance](#routine-maintenance) goes straight to verification.
 
 | # | Step | Work | Uses | Produces |
 | --- | --- | --- | --- | --- |
@@ -131,6 +133,8 @@ The change flow is the work of the Development [lifecycle phase](../product/inte
 
 - **Uses** and **Produces** hold document IDs from the [document catalog](#document-catalog), in backticks. Other text is plain.
 - The [knowledge explorer](../product/glossary.md#knowledge-explorer) reads this table. Keep its anchor and its columns. [Page rules](knowledge-wiki.md#page-rules)
+
+In Analysis, use the [wiki](knowledge-wiki.md#model) to find the original sources that frame the problem.
 
 Close is the last step of a change, not a lifecycle phase. Many changes close before one Release. Analysis and Design can happen in one session, before the approval. A `small` change follows a shorter flow. [Impact levels](#impact-levels)
 
@@ -162,7 +166,7 @@ The `e2e-test` checks the code from outside, so the code cannot shape its own te
 
 - Treat every project as a possible monorepo. The `e2e-test` is its own [package](../product/glossary.md#package). It can use another stack.
 - One agent instance writes the `code` and the `unit-test`. Another agent instance writes the `e2e-test` from the feature files.
-- The e2e agent reads the feature files and the public interfaces of the system. It does not read or change the source code.
+- The e2e agent reads the feature files and the public interfaces of the system. It does not read or change the source code. [Decision](../technology/adr/a0003-keep-end-to-end-test-authorship-independent.md)
 - The code agent does not change the `e2e-test`. If a test looks wrong, it records a finding.
 
 ### Review gates
@@ -223,7 +227,7 @@ Its [`META`](#metadata-meta) adds three fields:
 
 - `change`: the [change type](#change-types): `chore`, `refactor`, `fix`, or `feat`.
 - `impact`: the [impact level](#impact-levels): `small`, `medium`, or `large`.
-- `milestone`: the `roadmap` milestone that the change advances, from `M0` to `M9`. A spec gets zero or one milestone when it is created. A `feat` or `fix` spec must have it. A `chore` or `refactor` spec can omit it. A change to it later is an exception.
+- `milestone`: the `roadmap` milestone that the change advances, from `M0` to `M9`. A spec gets zero or one milestone when it is created. A `feat` or `fix` spec must have it. A `chore` or `refactor` spec can omit it. A change to it later is an exception. [Decision](../technology/adr/a0004-link-specs-to-milestones.md)
 
 | Section | Subsection | Content | Written in | When |
 | --- | --- | --- | --- | --- |
@@ -249,6 +253,10 @@ Rules:
 - If a change needs more than 3 user stories or more than 9 requirements, it is too large. Split it into several specs, grouped by an `epic` if needed.
 - The scope is the user stories and the Solution. There is no "In scope" subsection.
 - A `small` spec has only the Goal, one user story, the Solution, and 1 to 3 requirements. [Impact levels](#impact-levels)
+
+### ADR
+
+Use [MADR](#standards) and [`META`](#metadata-meta). Record the context, considered options, decision outcome, and consequences. A person approves the decision. Set its status to `accepted` when approved. [ADR ID and file name](#document-ids-and-file-names)
 
 ### Close a change
 
@@ -316,6 +324,7 @@ In `DESIGN.md`, put the `META` fields under `aiddbot` in the same YAML frontmatt
 | --- | --- | --- |
 | `spec` | `s<NNNN>`: one sequence with four digits for all change types, such as `s0001`. | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>.spec.md` |
 | `review-report` | The spec ID with a suffix: `s0001-review`. | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>.review.md` |
+| `adr` | `a<NNNN>`: one sequence with four digits, such as `a0001`. | `docs/technology/adr/a<NNNN>-<short-slug>.md` |
 | `page` | The file name without `.md`. | `docs/process/<topic>.md`, `docs/product/<topic>.md`, or `docs/technology/<topic>.md`, by kind. |
 | `wiki-page` | The file name without `.md`. | `docs/wiki/<topic>.md` |
 | `roadmap` | `roadmap`. One current roadmap per project. | `ROADMAP.md` |
@@ -331,8 +340,8 @@ In `DESIGN.md`, put the `META` fields under `aiddbot` in the same YAML frontmatt
 - Each spec has one folder, `docs/product/specs/s<NNNN>-<short-slug>/`. All its change documents go in it.
 - `<short-slug>` uses lowercase words joined by hyphens.
 - The ID does not show the change type. The `change` field holds it, so a spec can change its type without a new file name.
-- The `adr` IDs and file names are decided with the first ADR.
-- The rule is provisional. The spec template in M1 confirms or changes it (decision 11).
+- Each change document starts its file name with the spec ID so editor tabs identify the change.
+- The spec ID rule is provisional. The spec template in M1 confirms or changes it.
 
 ### Status use
 
@@ -377,72 +386,29 @@ Names only. Add one to the tables above when a lifecycle skill needs it.
 - **Spec sections for later:** `defect`, `ui-spec`, `decision-table`, `state-model`, `sequence`, `ui-checklist`.
 - **Standards:** `RGB`, `BCP14`, `CONVCOMMENTS`, `AGENTSMD`, `SCRUM`, `LEANCANVAS`, `JTBD`, `UC`, `ISO29148`, `ARC42`, `BLAMELESS`, `DIATAXIS`, `DESIGNMD`, `UML`, `C4`, `BPMN`, `DMN`, `OPENAPI`, `ASYNCAPI`, `JSONSCHEMA`, `DTCG`, `CSF`, `3C`, `INVEST`, `EXMAP`, `ISO25010`, `WCAG`, `APG`, `STRIDE`, `ASVS`, `AAA`, `BVA`.
 
-## Decisions
+## Pending
 
-| # | Question | Decision | Reason |
-| --- | --- | --- | --- |
-| 1 | Is a 3-level focus enough? | Superseded by decision 15. | — |
-| 2 | Is the minimum set too heavy? | Split into a [project set](#project-set) (once) and one spec per change. | No "one size fits all". |
-| 3 | Relevance per change size? | Superseded by decision 16. The change type guides the acceptance criteria. | — |
-| 4 | `META` fields? | `id`, `type`, `title`, `status`, `created`, `updated`, `links`. A spec adds `change`, `impact` (decision 43), and `milestone` (decision 61). See decision 20. | Minimum that supports IDs, status, and traceability. The change type can change without a new ID. |
-| 5 | ADR format? | `MADR` only. | Current standard; its minimal variant covers the Nygard form. |
-| 6 | Standards for the remaining documents? | None. Plain Markdown + `META`. | YAGNI. |
-| 7 | Is `progress-log` a document? | No. Progress lives in the tasks of the spec (decision 53). | One source of truth for progress. |
-| 8 | Where do user stories live? | Superseded by decision 27. | — |
-| 9 | Spec-first or spec-anchored? | Spec-first. Knowledge is harvested into `LIVE` documents. | Specs stay small; living docs stay true. |
-| 10 | Where do `CHG` documents go after `done`? | They stay in the same folder. Status `done` marks them. | Links never break. |
-| 11 | How are document IDs assigned? | Specs use one neutral sequence, `s0001`, with the file `s0001-<short-slug>.spec.md`. Plans and reviews reuse the spec name with `.plan.md` and `.review.md`. The change type goes in the `change` field, not in the ID. ADR IDs wait for the first ADR. The M0 spec uses this provisional rule; the spec template in M1 confirms or changes it. See [document IDs](#document-ids-and-file-names). | The first spec needs a clear rule. A type letter in the ID would force a rename when the type changes. The suffix groups the documents of one change. |
-| 12 | Review and verification: one document or two? | Superseded by decision 32. | — |
-| 13 | UI specification: document or section? | A section of the `spec`, for later. | Spec-first: UI behavior is part of the change. `design-system` keeps the durable part. |
-| 14 | Are prose `LIVE` documents wiki pages? | See decision 62. | — |
-| 15 | Which tags does a document need? | Life, Relevance, Form, and Kind. See decisions 49 and 62. | These tags define the life of a document, when to produce it, its form, and its subject. |
-| 16 | How many documents does a change need? | One spec. A separate `impl-plan` or `review-report` only with an explicit criterion that a skill can check. | Small changes stay light. The criterion is checkable. |
-| 17 | Which change types? | `chore`, `refactor`, `fix`, `feat`. An `epic` only groups specs. No `prd` and no regulated profile for now. | They wait for a real need. |
-| 18 | How large is the catalog? | The documents that the lifecycle skills produce have tables. The others are names. | The catalog follows the skill map, not one change at a time. |
-| 19 | Where do the foundational documents live? | In `docs/process/`, `docs/product/`, or `docs/technology/`, by kind. Fixed paths stay fixed. `docs/wiki/` holds the agent map. See decision 62. | Readers can find the original documents by kind. |
-| 20 | Which dates does `META` hold? | `created` and `updated`, as ISO 8601 dates without time. They replace `date`. | Readers and the wiki review see when the content changed. Git keeps the status history. Time adds noise and merge conflicts. |
-| 21 | Do all documents need `META`? | No. `agents`, `readme`, and `changelog` have none. | Tools read them at fixed names. Frontmatter shows as noise on GitHub. |
-| 22 | Which type has the project plan? | `roadmap`, with one per project. | It is a living document of milestones. The name does not clash with the plan step or the `impl-plan`. |
-| 23 | Which ID has the design system? | `design-system`, with one per project. | Single documents use their type as ID, like wiki pages use their topic. |
-| 24 | How are the change steps named? | Superseded by decision 50. | — |
-| 25 | Is Close a phase? | No. It is the last step of a change. It returns knowledge to the Foundation documents. | It does not check anything. It keeps knowledge. |
-| 26 | Where does clarification go? | Inside Analysis, before a person approves the spec. | Fewer steps and handoffs. |
-| 27 | Which sections has a spec? | Three `##` sections: Problem (goal, out of scope, 1 to 3 user stories), Solution (an accessible technical design and its tasks), and Verification (a checklist of up to 9 EARS requirements, each with its user story). | The sections follow the problem, solution, verification views. User stories give the reason for each requirement. |
-| 28 | Is there a limit on the size of a spec? | Yes. At most 3 user stories and 9 requirements. A larger change is split. | Small changes are easier to review and verify. A script can check the limits. |
-| 29 | Which standard do the requirements use? | `EARS` only. `GWT` waits for a real need. | One syntax. EARS covers typical, state, optional, and error cases. |
-| 30 | When does a person approve the spec? | Once, at the end of Design, before Implementation. | The person sees the problem, the requirements, and the solution together. Small changes do Analysis and Design in one session. |
-| 31 | What changes in a spec after approval? | Only its checkboxes and its `status` and `updated` fields. | The spec stays short and stable. A script can check it. Evidence lives in the check outputs, and later in end-to-end tests. |
-| 32 | Where do failures and findings go? | To a `review-report`, only when a requirement fails or the change has findings. | Most changes need no report. The spec does not grow after approval. |
-| 33 | How are user stories and requirements coded? | `US<n>` for a user story. `US<n>R<m>` for a requirement, numbered inside its user story. From another document: `<spec id>-US<n>R<m>`. Codes are inline code, with a hyphen before their text. | Codes compose like document IDs (`s0001-plan`). A hyphen is easy to type. Inline code shows each character, as `DESIGN.md` asks for IDs. |
-| 34 | Can an accepted spec change before its implementation starts? | Yes. It goes back to `draft`, a person rewrites it, and approves it again. After the implementation starts, decision 31 applies. | `s0002` needed a new scope after approval and before any code. A rewrite is cheaper than a new spec for the same change. |
-| 35 | How are the change flow and the status use written? | As tables with fixed anchors and columns. Document IDs go in backticks. | The [knowledge explorer](../product/glossary.md#knowledge-explorer) reads them. A table is easier to read and to check than a list. |
-| 36 | Do user stories follow a standard? | Yes: `USERSTORY`, the `As a, I want, so that` form. | The spec already used the form. A named standard lets a script and a review check it. |
-| 37 | How do Gherkin scenarios and EARS requirements work together? | The spec keeps EARS requirements. Design writes Gherkin scenarios in a `LIVE` `feature-file`, tagged with the full requirement code. A person approves them with the spec. End-to-end tests run them. Decision 29 still applies to the requirements. | EARS states the behavior in one line. Gherkin gives the steps that a test runs. The tag links each test to its requirement. The scenarios live on after the spec is frozen. |
-| 38 | Where do format, lint, and unit tests run? | In Implementation, as deterministic quality checks. They pass before Verification. `agents` holds their commands. | They check the code, not the behavior. Scripts and tools run them, not a judgment. |
-| 39 | What does Verification do? | Two things: end-to-end tests run the scenarios, and an agent reviews the diff against the review gates. The review decides pass or changes needed. The gates are a section of `agents`. | Tests check the behavior. The review checks what tests cannot see. Each project sets its own gates without a new document. |
-| 40 | Which design documents cover data and the domain? | A Data model subsection in the spec Solution, with a Mermaid `erDiagram`, when the change touches data. Close harvests it into one `LIVE` `domain-model` with the DDD terms. `er-model` is not a separate document. | One home for the domain and its data. The spec shows only what the change touches. |
-| 41 | How does Implementation show its internal steps? | A [quality checks](#quality-checks) table: build, format, lint, and unit tests, in this order. Foundation sets up their commands in `agents`. | The code compiles, has one style, is clean, and has tests before any review. The project chooses the tools for its stack. |
-| 42 | Are the review gates fixed? | No. AIDDbot ships three [default gates](#review-gates): security, user experience, and maintainability. A project changes, removes, or adds gates in `agents`. | Teams have different risks. The defaults give a good start with no configuration. |
-| 43 | Do all changes follow the same flow? | No. Each change has an [impact level](#impact-levels): `small`, `medium`, or `large`. A `small` change has a short spec, no `feature-file`, and its approval in the pull request. A `large` change adds a `review-report` (decision 53 removed the `impl-plan`). The levels replace the criterion for separate documents. Decision 30 applies to `medium` and `large` changes. | Minor changes move fast. Large changes get the coordination they need. The change type says what a change does, not how much process it needs. |
-| 44 | Who decides the impact level? | A skill proposes it from criteria that it can check. A person confirms it. The spec holds it in the `impact` field. | The criteria make the level consistent. The person sees risks that the criteria miss. |
-| 45 | Which artifacts does Implementation produce? | `code`, `unit-test`, and `check-report`, as document types of the catalog. They have no `META`. The agent reads each `check-report` and fixes the code until the checks pass. | People see the output of Implementation like the output of the other steps. The report closes the loop of self-correction and gives evidence to Verification. |
-| 46 | Where do the feature files live? | One `feature-file` for each user story in the spec folder. Decision 48 gives the file names. Decision 63 gives the folder. The `feature-file` is `CHG`. This changes decision 37. The `e2e-test` is the `LIVE` part. | The scenarios travel with their spec and their user stories. They give the details of each check and make the e2e tests easy to generate and to trace. One folder keeps the documents of a change together. |
-| 47 | Who writes the end-to-end tests, and where? | Another agent instance, in Implementation, in its own package. It does not read or change the source code. Verification runs them and writes a `test-report`. The e2e package does not make a change `large`. | An agent that writes both the code and its tests can make them agree without solving the problem. Tests from outside keep the check honest. The e2e package often uses another stack. |
-| 48 | How are the files of a change named? | Each file name starts with the spec ID: `s0002.spec.md`, `s0002.plan.md`, `s0002.review.md`, and `s0002-US1.feature`. The folder keeps its slug. It changes the file names of decision 46. | With several files open in an editor, the tab shows which change and which document it is. The feature file name matches its `Feature` tag. |
-| 49 | How does the catalog mark code and tests? | A third [tag](#tags), Form: `DOC` for text that people and agents read, and `CODE` for source code and tests that tools run. The document catalog has a `Form` column after `Life`. The rows follow the lifecycle: project documents, then change documents in step order, and the `changelog` last. | The explorer reads document forms and uses catalog order. See decision 62 for brain membership. |
-| 50 | How do the change steps relate to the lifecycle phases? | The change flow is the work of the Development phase. Its steps are Analysis, Design, Implementation, Verification, and Close. A step name is not a phase name. Close writes the `changelog` entry to `Unreleased`, and Release reads it. It replaces decision 24. | Each name is used once, at one level. Many changes close before one release. [Intent decisions 1 and 9](../product/intent.md#decisions) |
-| 51 | What is the ID of the agent instructions? | `agents`. | The ID follows the file name `AGENTS.md`, as `readme` and `changelog` do. |
-| 52 | Does the `roadmap` become a `prd`? | No. The `roadmap` holds past and future milestones. `prd` stays a name for later. | A PRD says what the product must do and why. A roadmap says when. |
-| 53 | Does the catalog keep an `impl-plan`? | No. It is a name for later. A `large` change tracks its progress in the Tasks of the spec. It changes decision 43. | Frontier models write good code without a separate plan file. One checklist is one source of truth (decision 7). |
-| 54 | In which step is the `feature-file` written? | Analysis, with declarative scenarios and no interface steps. A person still approves the spec and its scenarios once, at the end of Design (decision 30). | The scenarios are examples of the requirements. They describe the problem, not the solution. |
-| 55 | What does Analysis use and change? | It uses the wiki to find relevant documents in the [project brain](../product/glossary.md#project-brain). It writes the `spec` and the `feature-file`, and updates the `roadmap` when the work splits into several changes. Close harvests the rest. | Analysis needs the relevant original documents to frame the problem. Spec-first: other knowledge waits for Close. |
-| 56 | Does the impact levels table name the documents of each level? | Yes. The columns `Skips` and `Adds` hold document IDs. `small` skips `feature-file`, `e2e-test`, and `test-report`. `large` adds `review-report`. The [knowledge explorer](../product/glossary.md#knowledge-explorer) reads the table. [`s0005`](../product/specs/s0005-layered-maps/s0005.spec.md) | The explorer filters the change loop map by impact level. The explorer reads the filter from the table. |
-| 57 | How do people and agents resume work across sessions? | Keep an optional, shared [notepad](#session-handoff) in Git. People and agents refresh its three blocks as work moves between sessions. | A short handoff shows where to resume even when a change is still open. Git keeps earlier handoffs. |
-| 58 | What belongs in the product roadmap? | Keep ordered product outcomes in `ROADMAP.md` at the root. A completed milestone can link to a version in `CHANGELOG.md`. Analysis updates the roadmap when it changes the milestones or their order. This updates decisions 22, 52, and 55. | Readers can find the product direction and see what success looks like. Release history has its own place. See decision 63 for milestone tasks. |
-| 59 | When can a change skip the spec? | [Routine maintenance](#routine-maintenance) with a clear result goes straight to verification. This narrows decisions 2 and 16. | A direct check gives evidence for work that preserves existing behavior and rules. |
-| 60 | Who decides when to create a spec? | A person requests a spec or approves a proposal before the agent creates the file or assigns an ID. [Spec-first](#principles) | The person decides which changes need a spec. The relevant project document and Git can record the rest. |
-| 61 | How do specs and milestones link? | Milestones use the codes `M0` to `M9`, in `roadmap` order. A `feat` or `fix` spec names its milestone in the `milestone` field of `META`. A `chore` or `refactor` spec can omit it. The spec gets its milestone when it is created. A later change is an exception. The specs before this decision got `M0` when the rule was introduced. See decision 63 for the contents of the `roadmap`. | One source for the link. Maintenance does not always advance a product outcome. A spec belongs to the milestone it was written for. `M` and English replace the old `H` codes. |
-| 62 | How do the project brain and the knowledge wiki differ? | The brain holds all project documentation, including living pages, change documents, and original sources. Each document has one [Kind](#kind). People own the original pages. Only agents write the wiki from the brain and the code. See [Wiki model](knowledge-wiki.md#model). | Each fact has one original home. Agents can rebuild the wiki from its sources. |
-| 63 | Where do the brain documents live? | Each brain document under `docs/` lives in its kind folder. Specs and their change documents go in `docs/product/specs/`. The notepad goes in `docs/process/`. The roadmap keeps the building order, milestone tasks, and Later ideas. The [dogfooding page](dogfooding.md) keeps the rules, how to use the roadmap, and findings. Root documents keep their paths. [`s0008`](../product/specs/s0008-folders-by-kind/s0008.spec.md) | The folder tree shows the kinds. The moves and the plan split go together because they share links and explorer paths. Standard root paths keep working for tools. |
-| 64 | Where does a session keep the context of its changes? | Keep an optional [session journal](#session-journal) with one product document per day and one line per change. Search it when you need context. [`s0009`](../product/specs/s0009-session-journal/s0009.spec.md) | Short entries keep the reasons for past changes while Git keeps their diffs and the notepad guides the next session. |
-| 65 | Which types take their kind from their subject? | Only `wiki-page`. `readme` is `PRODUCT`, `adr` is `TECH`, and `page` is `PROCESS`. A page still lives in the folder of its subject. | A fixed kind for each type gives a clear brain map. A page is the way the team writes, whatever its subject. |
+Brainstorm proposals go here until they become rules.
+
+### Core documents: roadmap, spec, feature file
+
+Proposals from 2026-11-26. Status: proposed.
+
+The three core documents are the `roadmap` to decide what to do, the `spec` to implement a change, and the `feature-file` for end-to-end tests. `prd` stays a name for later.
+
+| # | Proposal | Reason |
+| --- | --- | --- |
+| P1 | The `roadmap` is `MUST` for every project, from Foundation, even with one milestone. | Each project needs to know what to do next. |
+| P2 | The code and its tests hold the truth about behavior. Each requirement links to its tests through its scenario tag, such as `@s0002-US1R2`. | No document competes with the running system. |
+| P3 | A change adds its own requirements. It does not rewrite the requirements of a closed spec. | Each spec keeps the reason for its behavior. |
+| P4 | When a change makes an old requirement invalid, it deprecates it in both specs. The new spec lists `Deprecates: s0002-US1R2` in Problem. The old spec marks the requirement as deprecated and links to the new spec. This is the only edit allowed in a closed spec. | The deprecation is visible from both sides. |
+| P5 | The scenario of a deprecated requirement gets the `@deprecated` tag. The e2e agent deletes its test. New scenarios cover the new behavior. | Old tests do not block valid changes. |
+| P6 | If an old test fails and its requirement is not deprecated, it is a regression. Fix the code, not the test. | A failed test is never ambiguous. |
+
+P7, the link from a spec to its milestone, is settled in [a0004](../technology/adr/a0004-link-specs-to-milestones.md).
+
+Open questions:
+
+- Which `META` field and format mark a deprecated requirement in a closed spec?
+- Does a person approve the deprecations with the new spec?
+- When is a milestone done: when its outcome is true, or when all its specs are done?

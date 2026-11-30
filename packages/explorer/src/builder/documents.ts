@@ -70,6 +70,7 @@ export function contentFiles(
     ["docs/technology", "technology", "*.md"],
     ["docs/product/specs", "specs", "**/*.md"],
     ["docs/product", "journal", "journal/**/*.md"],
+    ["docs/technology", "adrs", "adr/*.md"],
   ] as const) {
     const glob = new Bun.Glob(pattern);
     const names = [...glob.scanSync({ cwd: posix.join(root, folder) })]
@@ -162,10 +163,10 @@ export function readSource(
   const h1 = headings(body).find((h) => h.level === 1);
   const id = typeof meta?.id === "string" ? meta.id : (fixedType ?? stem(path));
   const declaredType = typeof meta?.type === "string" ? meta.type : undefined;
+  const folderType =
+    group === "journal" ? "journal" : group === "adrs" ? "adr" : undefined;
   const type =
-    group === "journal"
-      ? "journal"
-      : (declaredType ?? fixedType ?? (group === "specs" ? "spec" : "page"));
+    folderType ?? declaredType ?? fixedType ?? (group === "specs" ? "spec" : "page");
   if (declaredType && declaredType !== type) {
     warnings.push(`META type \`${declaredType}\` must be \`${type}\` in ${group}`);
   }

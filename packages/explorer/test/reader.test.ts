@@ -184,8 +184,8 @@ describe("readData on this repository", () => {
   });
 
   test("links to a document of the content scope open the target anchor", () => {
-    const intent = data.docs.find((d) => d.id === "intent");
-    expect(intent?.html).toContain('href="#/doc/glossary/project"');
+    const lifecycle = data.docs.find((d) => d.id === "lifecycle");
+    expect(lifecycle?.html).toContain('href="#/doc/glossary/project"');
   });
 
   test("loads the original pages by kind and checks their relative links", () => {
@@ -197,6 +197,8 @@ describe("readData on this repository", () => {
       "process",
       "product",
       "product",
+      "product",
+      "product",
       "technology",
       "technology",
       "technology",
@@ -205,6 +207,29 @@ describe("readData on this repository", () => {
     expect(
       data.problems.filter((problem) => problem.message.startsWith("Broken link:")),
     ).toEqual([]);
+  });
+
+  test("s0010-US2R2: lists the approved architecture decisions under the adr type", () => {
+    const type = data.chapters.types.find((type) => type.id === "adr");
+    const approvedIds = ["a0001", "a0002", "a0003", "a0004"];
+    expect(type?.documents).toEqual(expect.arrayContaining(approvedIds));
+    for (const id of approvedIds) {
+      const doc = data.docs.find((doc) => doc.id === id);
+      expect(doc).toMatchObject({
+        type: "adr",
+        meta: { id, type: "adr", status: "accepted" },
+        warnings: [],
+      });
+      expect(doc?.path).toMatch(
+        new RegExp(`^docs/technology/adr/${id}-[a-z0-9-]+\\.md$`),
+      );
+      expect(doc?.toc.map((entry) => entry.id)).toEqual([
+        "context-and-problem-statement",
+        "considered-options",
+        "decision-outcome",
+        "consequences",
+      ]);
+    }
   });
 
   test("opens roadmap milestones, dogfooding rules, and relocated specs", () => {
@@ -278,9 +303,9 @@ links:
 describe("brain contract (US1R4)", () => {
   test("a missing chapter anchor stops the build and names the file", async () => {
     const dir = copyRepo();
-    edit(dir, "docs/product/intent.md", "## Building blocks", "## Blocks");
+    edit(dir, "docs/product/building-blocks.md", "## Building blocks", "## Blocks");
     expect(await contractProblems(dir)).toContainEqual(
-      expect.stringContaining("docs/product/intent.md: anchor #building-blocks"),
+      expect.stringContaining("docs/product/building-blocks.md: anchor #building-blocks"),
     );
   });
 
@@ -343,7 +368,7 @@ describe("brain contract (US1R4)", () => {
     const dir = copyRepo();
     edit(
       dir,
-      "docs/product/intent.md",
+      "docs/product/building-blocks.md",
       "| Foundation, Close, `wiki-page`, `glossary` |",
       "| Foundation, Deploy, `wiki-page`, `glossary` |",
     );
@@ -453,7 +478,7 @@ describe("smaller problems (US3R2)", () => {
     const dir = copyRepo();
     edit(dir, "docs/technology/scaffolding.md", /^---[\s\S]*?---\n/, "");
     edit(dir, "docs/process/aiddbot-cli.md", /status: \w+/, "status: maybe");
-    edit(dir, "docs/product/intent.md", "(glossary.md#project)", "(glosary.md)");
+    edit(dir, "docs/product/lifecycle.md", "(glossary.md#project)", "(glosary.md)");
     const data = await readData(dir);
     expect(data.problems).toContainEqual({
       file: "docs/technology/scaffolding.md",
@@ -464,7 +489,7 @@ describe("smaller problems (US3R2)", () => {
       message: "META status `maybe` is not valid",
     });
     expect(data.problems).toContainEqual({
-      file: "docs/product/intent.md",
+      file: "docs/product/lifecycle.md",
       message: "Broken link: glosary.md not found",
     });
     expect(
