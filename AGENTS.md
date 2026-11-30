@@ -23,7 +23,7 @@ Each topic has one original reference document in the project brain. Read it bef
 | Dogfooding rules, how to use the roadmap, findings | [dogfooding](docs/process/dogfooding.md) |
 | Change flow, spec, session handoff, journal, ADRs, document types, standards, metadata | [documentation catalog](docs/process/documentation-catalog.md) |
 | Terms | [glossary](docs/product/glossary.md) |
-| Wiki model, page rules, sources | [knowledge wiki](docs/process/knowledge-wiki.md) |
+| Knowledge management pillar, knowledge loop, wiki model, page rules, sources | [knowledge wiki](docs/process/knowledge-wiki.md) |
 | CLI command form, script contract, candidate commands | [AIDDbot CLI](docs/process/aiddbot-cli.md) |
 | Bun runtime, CLI development and packaging | [CLI development](docs/technology/cli-development.md) |
 | Knowledge explorer, brain contract of the explorer tables | [explorer development](docs/technology/explorer-development.md) |

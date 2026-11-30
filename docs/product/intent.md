@@ -13,6 +13,8 @@ links:
     - lifecycle
     - building-blocks
     - aiddbot-cli
+    - knowledge-wiki
+    - a0005
   supersedes: []
 ---
 
@@ -20,8 +22,18 @@ links:
 
 ## Purpose
 
-AIDDbot is a reusable framework of skills and scripts for AI-assisted software development. It helps teams:
+AIDDbot is a reusable framework of skills and scripts for AI-assisted software development. It has two pillars at the same level:
 
+| Pillar | Goal | Loop |
+| --- | --- | --- |
+| [Knowledge management](glossary.md#knowledge-management) | Create, organize, keep current, and give access to the whole [project brain](glossary.md#project-brain), for people and agents. | [Knowledge loop](../process/knowledge-wiki.md#knowledge-loop) |
+| [Work management](glossary.md#work-management) | Take each change through the lifecycle and verify it. | [Project loop and change loop](lifecycle.md#lifecycle-phases) |
+
+The pillars feed each other. A change reads the brain, and its Close puts what the change teaches back in the brain. [Decision](../technology/adr/a0005-manage-knowledge-as-a-pillar.md)
+
+With both pillars, AIDDbot helps teams:
+
+- keep the knowledge of the project current and easy to find,
 - coordinate AI work across the whole lifecycle,
 - apply their own standards and engineering practices,
 - keep decisions, progress, and verification visible.

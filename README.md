@@ -3,7 +3,10 @@
 [![Version](https://img.shields.io/github/package-json/v/AIDDbot/AIDDbot?color=1D4ED8)](https://github.com/AIDDbot/AIDDbot/blob/main/package.json)
 ![Codename](https://img.shields.io/github/package-json/codename/AIDDbot/AIDDbot?label=codename&color=15803D)
 
-AIDDbot is a framework of reusable skills, document templates, and scripts for AI-assisted software development. It helps teams coordinate work across the software lifecycle, record decisions, and verify changes.
+AIDDbot is a framework of reusable skills, document templates, and scripts for AI-assisted software development. It has two pillars at the same level:
+
+- **Knowledge management.** It keeps the project documentation current and easy to find, for people and agents.
+- **Work management.** It coordinates work across the software lifecycle, records decisions, and verifies changes.
 
 **For**: teams that build software with an AI coding tool, such as Codex, Claude Code, or Cursor, and students of [AI Code Academy](https://aicode.academy/) courses.
 

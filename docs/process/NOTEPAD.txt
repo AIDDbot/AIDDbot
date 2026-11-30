@@ -1,8 +1,8 @@
 LAST SESSION
-Closed s0010. Split the intent, recorded the four approved ADRs, and updated the explorer. Link, type, test, and build checks passed.
+Made knowledge management a pillar at the same level as work management (ADR a0005). The knowledge loop (Ingest, Organize, Query, Audit) replaces the wiki operations and covers the whole project brain, inside and outside changes. Audit, not Review, because the glossary keeps Review for the diff check.
 
 NEXT SESSION
-Settle the M0 milestone completion rules and P1 to P6 in docs/process/documentation-catalog.md, then review the findings. M1 starts with the skill map, spec template, and Analysis skill (F8). Brainstorm the wiki ingest, processing, and query system before the M1 wiki skills.
+Settle the M0 milestone completion rules and P1 to P6 in docs/process/documentation-catalog.md, then review the findings. M1 starts with the skill map, spec template, and Analysis skill (F8). Before the M1 knowledge skills, brainstorm the scripts and skills of the knowledge loop (Pending in docs/process/knowledge-wiki.md).
 
 BLOCKERS
 None.

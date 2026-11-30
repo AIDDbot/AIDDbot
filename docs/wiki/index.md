@@ -21,7 +21,7 @@ Each kind has a folder under `docs/`. The roadmap and other standard documents k
 
 - [Agent instructions](../../AGENTS.md) — repository rules and commands
 - [Documentation catalog](../process/documentation-catalog.md) — change flow, document types, and standards
-- [Knowledge wiki](../process/knowledge-wiki.md) — wiki model, rules, and operations
+- [Knowledge wiki](../process/knowledge-wiki.md) — knowledge management pillar: wiki model, rules, and knowledge loop
 - [AIDDbot CLI](../process/aiddbot-cli.md) — shared command and script contract
 - [Dogfooding](../process/dogfooding.md) — rules, how to use the roadmap, and findings
 - [Notepad](../process/NOTEPAD.txt) — current session handoff
@@ -29,7 +29,7 @@ Each kind has a folder under `docs/`. The roadmap and other standard documents k
 ## Product
 
 - [README](../../README.md) — project overview
-- [Intent](../product/intent.md) — purpose, engineering foundations, shared core, and inclusion criteria
+- [Intent](../product/intent.md) — purpose and its two pillars, engineering foundations, shared core, and inclusion criteria
 - [Lifecycle](../product/lifecycle.md) — phases and the two work loops
 - [Building blocks](../product/building-blocks.md) — roles, relations, and document templates
 - [Glossary](../product/glossary.md) — shared terms
@@ -72,3 +72,4 @@ Each kind has a folder under `docs/`. The roadmap and other standard documents k
 - [a0002](../technology/adr/a0002-separate-the-project-brain-and-wiki.md) — separate the project brain and wiki
 - [a0003](../technology/adr/a0003-keep-end-to-end-test-authorship-independent.md) — keep end-to-end test authorship independent
 - [a0004](../technology/adr/a0004-link-specs-to-milestones.md) — link specs to milestones
+- [a0005](../technology/adr/a0005-manage-knowledge-as-a-pillar.md) — manage project knowledge as a pillar

@@ -27,6 +27,8 @@ AIDDbot covers four [lifecycle phases](glossary.md#lifecycle-phase). Each phase 
 - **Project loop:** the four phases of the whole [project](glossary.md#project). They are [project level](glossary.md#project-level).
 - **Change loop:** the five steps of one [change](glossary.md#change), inside Development. They are [change level](glossary.md#change-level). See the [change flow](../process/documentation-catalog.md#change-flow).
 
+These two loops are the [work management](glossary.md#work-management) pillar. The [knowledge loop](../process/knowledge-wiki.md#knowledge-loop) of the other pillar keeps the project brain current. Analysis and Design query the brain, and Close ingests and organizes what the change teaches. [Pillars](intent.md#purpose)
+
 | # | Phase | Work | Uses | Produces |
 | --- | --- | --- | --- | --- |
 | 0 | Foundation | Prepare the [project set](../process/documentation-catalog.md#project-set), its [quality checks](../process/documentation-catalog.md#quality-checks) and [review gates](../process/documentation-catalog.md#review-gates), and the [knowledge wiki](../process/knowledge-wiki.md#model). | — | `agents`, `readme`, `glossary`, `wiki-page` |
@@ -42,6 +44,6 @@ AIDDbot covers four [lifecycle phases](glossary.md#lifecycle-phase). Each phase 
 - **Problem, solution, verification.** Analysis works on the [problem](glossary.md#problem). Design and Implementation build the [solution](glossary.md#solution). Verification gives the [verification](glossary.md#verification).
 - **Feedback.** Maintenance starts new changes in Development: incidents, technical debt, and findings.
 - **Explorer.** The [knowledge explorer](glossary.md#knowledge-explorer) reads this table. Keep its anchor and its columns. The row that links to the change flow is the phase that holds the steps. [Page rules](../process/knowledge-wiki.md#page-rules)
-- **Skills.** The first skills cover Foundation, the steps of one change, and the [wiki operations](../process/knowledge-wiki.md#operations). Release and Maintenance skills come later. See the [roadmap](../../ROADMAP.md).
+- **Skills.** The first skills cover Foundation, the steps of one change, and the [knowledge loop](../process/knowledge-wiki.md#knowledge-loop). Release and Maintenance skills come later. See the [roadmap](../../ROADMAP.md).
 
 The phases follow current AI SDLC methods: most start with a foundation step and loop back from operation to development. [AWS AI-DLC](https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle), [AI-SDLC (arXiv)](https://arxiv.org/html/2609.24348v1), [Böckeler on SDD tools](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html)

@@ -12,6 +12,7 @@ links:
   related:
     - documentation-catalog
     - glossary
+    - a0005
   supersedes: []
 ---
 
@@ -19,11 +20,13 @@ links:
 
 The knowledge wiki helps agents find their way through the project brain and the code. It follows [Karpathy's LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).
 
+This page holds the [knowledge management](../product/glossary.md#knowledge-management) pillar: the brain, its wiki, and the [knowledge loop](#knowledge-loop) that keeps them current. [Pillars](../product/intent.md#purpose)
+
 ## Model
 
 - **Project brain (W1).** The brain holds all original project documentation that people, agents, and skills create. It includes living documents, change documents, and sources such as specs, ADRs, and raw notes. The brain holds all the documentation that the project needs, so it grows past what one person or one agent session can read whole. The wiki and the explorer exist for this reason.
 - **Wiki (W2).** The wiki is a separate map of the brain and the code for agents: their road map. Its indexes and summaries link to original sources. It owns no facts. [Decision](../technology/adr/a0002-separate-the-project-brain-and-wiki.md) People can also read it as Markdown or as the Obsidian graph.
-- **Ownership (W3).** People own the brain. They change it through agents and skills, which apply the templates and update status fields. A person can fix a small error by hand, such as a typo. The wiki review checks it. Only agents write the wiki through ingest, answer, and review. They can rebuild it from its sources.
+- **Ownership (W3).** People own the brain. They change it through agents and skills, which apply the templates and update status fields. A person can fix a small error by hand, such as a typo. Audit checks it. Only agents write the wiki, through the [knowledge loop](#knowledge-loop). They can rebuild it from its sources.
 - **Views (W4).** Wiki pages can connect information from many sources. Write a new fact in its original brain document first. Cite that document from the wiki.
 - **Code (W5).** Code and its tests are sources for the wiki. A code map can link to modules and explain their purpose, connections, and recurring patterns. Link to the relevant specs, ADRs, and tests. Leave code, signatures, and behavior details in their original files.
 - **Size (W6).** Start with the index. Add a page when an ingest or a question shows that agents need it to navigate or answer.
@@ -50,23 +53,20 @@ See the [repository layout](../technology/scaffolding.md#layout) for fixed paths
 
 Group links to the brain documents by process, product, and technology. Use one entry for each document. Use one index entry for the [session journal](documentation-catalog.md#session-journal) so agents can find past entries on demand. Add code or topic maps when agents need them. Agents read the index first, then open the relevant sources.
 
-## Operations
+## Knowledge loop
 
-### 1. Ingest a source
+The knowledge loop keeps the whole project brain current, with its wiki. It covers documents that existed before AIDDbot. It runs inside a change and on its own. [Decision](../technology/adr/a0005-manage-knowledge-as-a-pillar.md)
 
-1. Read the [source](#sources) and find its related documents in the index.
-2. Update the index and any relevant wiki summaries with links to the originals.
-3. Flag conflicts for a person. Put durable facts in the original documents before using them in the wiki.
+| # | Step | Work | Change loop use |
+| --- | --- | --- | --- |
+| 1 | Ingest | Bring a [source](#sources) into the brain: an existing document, an external reference, or what a change teaches. Put durable facts in the original documents. | Close |
+| 2 | Organize | Give the document its place, `META`, and links. Add it to the wiki index and update the related wiki summaries. | Close |
+| 3 | Query | Read the index and the relevant original sources. Answer with citations and state uncertainty. Add a wiki page if agents need a new view across sources. | Analysis, Design |
+| 4 | Audit | Check stale claims, conflicts, missing sources and index entries, broken links, and invalid `META`. Fix what the sources support, flag the rest for a person, and retire superseded documents. | On demand or on a schedule |
 
-### 2. Answer a question
-
-1. Read the index and the relevant original sources.
-2. Answer with citations and state uncertainty.
-3. Add a wiki page if the question shows that agents need a new view across sources.
-
-### 3. Review the wiki
-
-Check missing sources, conflicts, missing index entries, broken links, and invalid `META`. Fix what the sources support and flag the rest for a person.
+- People see the brain in the [knowledge explorer](../technology/explorer-development.md). Agents use the wiki.
+- Flag each conflict for a person. A person decides.
+- Organize holds the deterministic part of the loop. Scripts can do it.
 
 ## Sources
 
@@ -114,11 +114,11 @@ Do not use `[[...]]` links in pages. GitHub and other editors do not read them.
 
 These ideas wait for a real need.
 
-- A `log.md` of wiki operations. Git is the history.
+- A `log.md` of knowledge loop runs. Git is the history.
 - Automatic ingest when a change closes.
 
 ## Pending
 
 Proposals that wait for a decision.
 
-- **Ingest, processing, and query system.** The [operations](#operations) are prose only. Define what processing means, which steps scripts do, and which steps skills do. A brainstorm decides it before the M1 wiki skills.
+- **Scripts and skills of the knowledge loop.** The [knowledge loop](#knowledge-loop) defines its four steps. Decide which parts scripts do and which parts skills do, how Ingest treats documents that existed before AIDDbot, and when Audit runs. A brainstorm decides it before the M1 knowledge skills.

@@ -60,7 +60,7 @@ Done when: the original documents state the foundational knowledge with no contr
 
 The skills and templates support a complete change, from Analysis to Close. A real change in AIDDbot shows how the wiki captures what the closed spec teaches.
 
-Map the skills first. Then build them in the order of the skill map. Start with the [change flow](docs/process/documentation-catalog.md#change-flow): Analysis, Design, Implementation, Verification, and Close. Include the Foundation phase and the [wiki operations](docs/process/knowledge-wiki.md#operations): ingest, answer, and wiki review. Teams use them to keep the wiki of their own projects.
+Map the skills first. Then build them in the order of the skill map. Start with the [change flow](docs/process/documentation-catalog.md#change-flow): Analysis, Design, Implementation, Verification, and Close. Include the Foundation phase and the [knowledge loop](docs/process/knowledge-wiki.md#knowledge-loop): Ingest, Organize, Query, and Audit. Teams use them to keep the project brain and the wiki of their own projects current.
 
 - [ ] Map the lifecycle skills. For each phase in [lifecycle phases](docs/product/lifecycle.md#lifecycle-phases) and each step of the [change flow](docs/process/documentation-catalog.md#change-flow), state the skills, the documents that each skill produces, and the order in which we build them.
 - [ ] Check that the [documentation catalog](docs/process/documentation-catalog.md) defines every document in the map.
