@@ -4,7 +4,7 @@ type: wiki-page
 title: AIDDbot Wiki Index
 status: draft
 created: 2026-11-24
-updated: 2026-11-26
+updated: 2026-11-30
 links:
   sources: []
   related: []
@@ -29,7 +29,9 @@ Each kind has a folder under `docs/`. The roadmap and other standard documents k
 ## Product
 
 - [README](../../README.md) — project overview
-- [Intent](../product/intent.md) — purpose, lifecycle, and building blocks
+- [Intent](../product/intent.md) — purpose, engineering foundations, shared core, and inclusion criteria
+- [Lifecycle](../product/lifecycle.md) — phases and the two work loops
+- [Building blocks](../product/building-blocks.md) — roles, relations, and document templates
 - [Glossary](../product/glossary.md) — shared terms
 - [Roadmap](../../ROADMAP.md) — product milestones, outcomes, tasks, and future ideas
 - [Journal](../process/documentation-catalog.md#session-journal) — daily entries for past changes in `docs/product/journal/`
@@ -55,6 +57,7 @@ Each kind has a folder under `docs/`. The roadmap and other standard documents k
 - [s0007 spec](../product/specs/s0007-separate-brain-and-wiki/s0007.spec.md) — separate the project brain and the wiki
 - [s0008 spec](../product/specs/s0008-folders-by-kind/s0008.spec.md) — group every brain document in a kind folder
 - [s0009 spec](../product/specs/s0009-session-journal/s0009.spec.md) — keep a session journal
+- [s0010 spec](../product/specs/s0010-short-intent-and-adrs/s0010.spec.md) — split the intent and move decisions to ADRs
 
 ## Technology
 
@@ -62,3 +65,10 @@ Each kind has a folder under `docs/`. The roadmap and other standard documents k
 - [Scaffolding](../technology/scaffolding.md) — repository layout and distribution
 - [CLI development](../technology/cli-development.md) — runtime, packaging, and local tests
 - [Explorer development](../technology/explorer-development.md) — commands, tables, and site rules
+
+### Architecture decision records
+
+- [a0001](../technology/adr/a0001-use-two-work-loops.md) — use two work loops
+- [a0002](../technology/adr/a0002-separate-the-project-brain-and-wiki.md) — separate the project brain and wiki
+- [a0003](../technology/adr/a0003-keep-end-to-end-test-authorship-independent.md) — keep end-to-end test authorship independent
+- [a0004](../technology/adr/a0004-link-specs-to-milestones.md) — link specs to milestones

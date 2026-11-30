@@ -42,7 +42,7 @@ At least one M0 change uses a spec written by hand, to test the spec format. [Sp
 - [x] Build the first AIDDbot wiki with pages for the foundational documents and an index. Follow the [page rules](docs/process/knowledge-wiki.md#page-rules).
 - [x] Update `AGENTS.md` and the links in every document.
 - [x] Check how anchor links work in [Obsidian](docs/process/knowledge-wiki.md#obsidian). Decide if the pages keep them or link to whole pages.
-- [x] Define the [lifecycle phases](docs/product/intent.md#lifecycle-phases), their project loop and change loop, and the structure and business terms of the [glossary](docs/product/glossary.md).
+- [x] Define the [lifecycle phases](docs/product/lifecycle.md#lifecycle-phases), their project loop and change loop, and the structure and business terms of the [glossary](docs/product/glossary.md).
 - [x] Build the web knowledge explorer: a visual site for people that reads the AIDDbot documents. Spec [`s0002`](docs/product/specs/s0002-web-knowledge-explorer/s0002.spec.md). [Explorer development](docs/technology/explorer-development.md)
 - [x] Separate the project loop and the change loop, with the knowledge shelf between them. Spec [`s0003`](docs/product/specs/s0003-two-loop-lifecycle/s0003.spec.md)
 - [x] Apply the naming review: project brain, `agents`, no `impl-plan`, feature files in Analysis. Spec [`s0004`](docs/product/specs/s0004-naming-review/s0004.spec.md)
@@ -50,8 +50,8 @@ At least one M0 change uses a spec written by hand, to test the spec format. [Sp
 - [x] Move the original documents into process, product, and technology folders. Keep the wiki as the agent map. Spec [`s0007`](docs/product/specs/s0007-separate-brain-and-wiki/s0007.spec.md)
 - [x] Put specs and the notepad in their kind folders. Move milestone tasks to the roadmap and dogfooding rules to process. Spec [`s0008`](docs/product/specs/s0008-folders-by-kind/s0008.spec.md)
 - [x] Write one change with its [spec](docs/process/documentation-catalog.md#spec) in `docs/product/specs/s0001-<short-slug>/s0001.spec.md`, with [`META`](docs/process/documentation-catalog.md#document-ids-and-file-names). A person approves it, and the change closes with evidence.
-- [ ] Split the intent into intent, lifecycle, and building blocks. Move significant decisions to ADRs and remove the decisions tables. Spec [`s0010`](docs/product/specs/s0010-short-intent-and-adrs/s0010.spec.md)
-- [ ] Settle the [pending proposals](docs/product/intent.md#pending) of the intent, with the milestone completion rules, in their reference documents.
+- [x] Split the intent into intent, lifecycle, and building blocks. Move significant decisions to ADRs and remove the decisions tables. Spec [`s0010`](docs/product/specs/s0010-short-intent-and-adrs/s0010.spec.md)
+- [ ] Settle the [pending proposals](docs/process/documentation-catalog.md#pending) in the documentation catalog, with the milestone completion rules, in their reference documents.
 - [ ] Review the findings.
 
 Done when: the original documents state the foundational knowledge with no contradictions, the wiki indexes it, and one change has closed with a spec written by hand.
@@ -62,7 +62,7 @@ The skills and templates support a complete change, from Analysis to Close. A re
 
 Map the skills first. Then build them in the order of the skill map. Start with the [change flow](docs/process/documentation-catalog.md#change-flow): Analysis, Design, Implementation, Verification, and Close. Include the Foundation phase and the [wiki operations](docs/process/knowledge-wiki.md#operations): ingest, answer, and wiki review. Teams use them to keep the wiki of their own projects.
 
-- [ ] Map the lifecycle skills. For each phase in [lifecycle phases](docs/product/intent.md#lifecycle-phases) and each step of the [change flow](docs/process/documentation-catalog.md#change-flow), state the skills, the documents that each skill produces, and the order in which we build them.
+- [ ] Map the lifecycle skills. For each phase in [lifecycle phases](docs/product/lifecycle.md#lifecycle-phases) and each step of the [change flow](docs/process/documentation-catalog.md#change-flow), state the skills, the documents that each skill produces, and the order in which we build them.
 - [ ] Check that the [documentation catalog](docs/process/documentation-catalog.md) defines every document in the map.
 - [ ] Write the template of each document that a skill produces, in `templates/`. Start with the spec.
 - [ ] Write each skill in `skills/`, in the [Agent Skills](https://agentskills.io/specification) format.

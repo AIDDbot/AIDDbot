@@ -6,7 +6,7 @@ Feature: The wiki tables hold the two-loop model
 
   @s0003-US2R1
   Scenario: The lifecycle phases table has four phases
-    Given the first table under "intent.md#lifecycle-phases"
+    Given the first table under "lifecycle.md#lifecycle-phases"
     Then its columns are "#", "Phase", "Work", "Uses", "Produces"
     And its rows are "Foundation", "Development", "Release", "Maintenance" in this order
 

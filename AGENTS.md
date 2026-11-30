@@ -16,10 +16,12 @@ Each topic has one original reference document in the project brain. Read it bef
 
 | Topic | Reference document |
 | --- | --- |
-| Scope, lifecycle phases, building blocks, shared core, inclusion criteria | [intent](docs/product/intent.md) |
+| Purpose, engineering foundations, shared core, inclusion criteria | [intent](docs/product/intent.md) |
+| Lifecycle phases, project loop, change loop | [lifecycle](docs/product/lifecycle.md) |
+| Building blocks, document templates | [building blocks](docs/product/building-blocks.md) |
 | Product milestones, outcomes, tasks, and future ideas | [ROADMAP.md](ROADMAP.md) |
 | Dogfooding rules, how to use the roadmap, findings | [dogfooding](docs/process/dogfooding.md) |
-| Change flow, spec, session handoff, journal, document types, standards, metadata | [documentation catalog](docs/process/documentation-catalog.md) |
+| Change flow, spec, session handoff, journal, ADRs, document types, standards, metadata | [documentation catalog](docs/process/documentation-catalog.md) |
 | Terms | [glossary](docs/product/glossary.md) |
 | Wiki model, page rules, sources | [knowledge wiki](docs/process/knowledge-wiki.md) |
 | CLI command form, script contract, candidate commands | [AIDDbot CLI](docs/process/aiddbot-cli.md) |
@@ -33,9 +35,9 @@ When you change a rule:
 
 1. Change it in its reference document.
 2. Check the documents that the rule affects, and update them. Include the documents that apply the rule without a link to it.
-3. Record the reason in the decisions table of the reference document, if it has one.
+3. Write an [ADR](docs/process/documentation-catalog.md#adr) for a significant, hard-to-reverse decision. Use the four-digit ID `a<NNNN>` and file name `docs/technology/adr/a<NNNN>-<short-slug>.md`. Git and the [session journal](docs/process/documentation-catalog.md#session-journal) keep the reason for other changes.
 
-Git and `CHANGELOG.md` keep the history. Do not add change history sections to the documents.
+Keep decisions tables and change history sections out of documents.
 
 ## Way of working
 

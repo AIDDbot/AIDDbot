@@ -1,8 +1,8 @@
 LAST SESSION
-Reviewed the roles of the project brain. The brain holds all the documentation a project needs, so nobody reads it whole. The wiki is the agent road map. People change the brain through agents (small fixes by hand allowed) and understand it in the explorer. New milestone M4 makes the explorer generic for any project.
+Closed s0010. Split the intent, recorded the four approved ADRs, and updated the explorer. Link, type, test, and build checks passed.
 
 NEXT SESSION
-Spec s0010 (split intent, decisions to ADRs) is accepted. Implement it: step 3 needs a person to approve the ADR list. Then settle the rest of the M0 foundations: milestone completion rules and P1-P6 in docs/product/intent.md, then the findings review. The skill map moved to M1. M1 starts with the skill map, the spec template, and the Analysis skill (finding F8). Before the M1 wiki skills, brainstorm the ingest, processing, and query system (Pending in docs/process/knowledge-wiki.md).
+Settle the M0 milestone completion rules and P1 to P6 in docs/process/documentation-catalog.md, then review the findings. M1 starts with the skill map, spec template, and Analysis skill (F8). Brainstorm the wiki ingest, processing, and query system before the M1 wiki skills.
 
 BLOCKERS
 None.

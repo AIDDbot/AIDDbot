@@ -22,7 +22,7 @@ The knowledge wiki helps agents find their way through the project brain and the
 ## Model
 
 - **Project brain (W1).** The brain holds all original project documentation that people, agents, and skills create. It includes living documents, change documents, and sources such as specs, ADRs, and raw notes. The brain holds all the documentation that the project needs, so it grows past what one person or one agent session can read whole. The wiki and the explorer exist for this reason.
-- **Wiki (W2).** The wiki is a separate map of the brain and the code for agents: their road map. Its indexes and summaries link to original sources. It owns no facts. People can also read it as Markdown or as the Obsidian graph.
+- **Wiki (W2).** The wiki is a separate map of the brain and the code for agents: their road map. Its indexes and summaries link to original sources. It owns no facts. [Decision](../technology/adr/a0002-separate-the-project-brain-and-wiki.md) People can also read it as Markdown or as the Obsidian graph.
 - **Ownership (W3).** People own the brain. They change it through agents and skills, which apply the templates and update status fields. A person can fix a small error by hand, such as a typo. The wiki review checks it. Only agents write the wiki through ingest, answer, and review. They can rebuild it from its sources.
 - **Views (W4).** Wiki pages can connect information from many sources. Write a new fact in its original brain document first. Cite that document from the wiki.
 - **Code (W5).** Code and its tests are sources for the wiki. A code map can link to modules and explain their purpose, connections, and recurring patterns. Link to the relevant specs, ADRs, and tests. Leave code, signatures, and behavior details in their original files.
@@ -33,7 +33,7 @@ The knowledge wiki helps agents find their way through the project brain and the
 ## Repository layout
 
 - [Brain documents under `docs/`](documentation-catalog.md#kind) live in `docs/process/`, `docs/product/`, and `docs/technology/`, by kind.
-- Specs and their change documents live in `docs/product/specs/`. ADRs and raw sources also use folders by kind.
+- Specs and their change documents live in `docs/product/specs/`. ADRs live in `docs/technology/adr/`. Raw sources use folders by kind.
 - The agent map lives in [`docs/wiki/index.md`](../wiki/index.md). Add other wiki pages in `docs/wiki/` when needed.
 
 See the [repository layout](../technology/scaffolding.md#layout) for fixed paths.
@@ -75,7 +75,7 @@ Check missing sources, conflicts, missing index entries, broken links, and inval
 | Specs and their change documents | `docs/product/specs/` | Relative link. |
 | Living documents | Their original paths in the project brain. | Relative link. |
 | Code and tests | Their original paths in the repository. | Relative link. |
-| ADRs | `docs/<kind>/adr/` | Relative link. |
+| ADRs | `docs/technology/adr/` | Relative link. |
 | Issues and pull requests | The issue tracker or the Git host | URL. |
 | Incident reports and postmortems | The project documents or the incident tool | Relative link or URL. |
 | Transcripts, meeting notes, articles | `docs/<kind>/raw/` | Relative link. |

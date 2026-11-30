@@ -31,7 +31,6 @@ import {
   toHtml,
 } from "./markdown.ts";
 
-const INTENT = "docs/product/intent.md";
 const CATALOG = "docs/process/documentation-catalog.md";
 
 /** The brain contract: where each table lives and which columns it has. */
@@ -55,7 +54,7 @@ export const CONTRACT = {
     columns: ["Code", "Form", "Rule"],
   },
   phases: {
-    file: INTENT,
+    file: "docs/product/lifecycle.md",
     anchor: "lifecycle-phases",
     columns: ["#", "Phase", "Work", "Uses", "Produces"],
   },
@@ -70,7 +69,7 @@ export const CONTRACT = {
     columns: ["Impact", "When", "Flow", "Skips", "Adds"],
   },
   blocks: {
-    file: INTENT,
+    file: "docs/product/building-blocks.md",
     anchor: "building-blocks",
     columns: ["Block", "Role", "Relations"],
   },
@@ -506,9 +505,9 @@ export function readChapters(
     (row) => codeSpans(row[0] ?? "")[0] ?? "",
   );
   for (const element of typeElements) element.name = element.id;
-  const phases = elements("phase", t.phases, INTENT, 1, ctx);
+  const phases = elements("phase", t.phases, CONTRACT.phases.file, 1, ctx);
   const steps = elements("step", t.steps, CATALOG, 1, ctx);
-  const blocks = elements("block", t.blocks, INTENT, 0, ctx);
+  const blocks = elements("block", t.blocks, CONTRACT.blocks.file, 0, ctx);
 
   const statuses: StatusUse[] = t.statuses.rows.map((row) => {
     const status = codeSpans(row[0] ?? "")[0] ?? plainText(row[0] ?? "");
