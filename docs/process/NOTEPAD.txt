@@ -1,8 +1,8 @@
 LAST SESSION
-Closed s0012 (small). The catalog describes each type by Scope, Level, Kind, and Path. The document types page has no pending proposals.
+Closed s0012: the catalog describes each type by Scope, Level, Kind, and Path. Then routine changes: change documents take a project level (spec essential, feature-file and review-report standard), page became topic, the wiki path is docs/wiki/<view>.md, and the catalog dropped the Document and Standards columns. The explorer dims path folders and sorts document tables by column. Published.
 
 NEXT SESSION
-Review the open M0 proposals in change-flow.md and document-writing.md, and the milestone completion rules in ROADMAP.md. Blast radius stays for later. Templates, skills, and the doc commands of the CLI must follow s0012 when they come.
+Settle P7 in change-flow.md: how the impact level and the project level combine. Then review the other open M0 proposals in change-flow.md and document-writing.md, and the milestone completion rules in ROADMAP.md. Blast radius stays for later. Templates, skills, and the doc commands of the CLI must follow the new catalog when they come.
 
 BLOCKERS
 None.
