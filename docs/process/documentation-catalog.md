@@ -25,10 +25,11 @@ Status: **draft**. The catalog defines the documents that the lifecycle skills p
 ## Principles
 
 1. **Spec-first.** Create a spec only when a person requests one or approves your proposal to create one. If you think a spec is necessary, ask before you create the file or assign an ID.
-2. **Spec approval.** Use one spec for the change. For a `small` change, a person approves the problem, solution, and verification requirements in the pull request. For other changes, a person approves them before implementation. Add separate documents as the [impact level](#impact-levels) requires. After approval, only the spec checkboxes and its `status` and `updated` fields change. Freeze the spec when the change closes. This keeps the spec focused on its change. [Böckeler on SDD levels](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html)
+2. **Spec approval.** Use one spec for the change. For a `small` change, a person approves the problem, solution, and verification requirements together with the diff, before the commit. For other changes, a person approves them before implementation. Add separate documents as the [impact level](#impact-levels) requires. After approval, only the spec checkboxes and its `status` and `updated` fields change. Freeze the spec when the change closes. This keeps the spec focused on its change. [Böckeler on SDD levels](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html)
 3. **Harvest durable knowledge.** When a change closes, update the original documents that it affects, such as the glossary, process pages, and changelog. Agents then update the wiki from those sources.
 4. **Fewer documents, more sections.** If content always travels with another document, it is a section of that document.
 5. **Decision records.** Write an [ADR](#adr) for each significant, hard-to-reverse decision. Use Git and the [session journal](#session-journal) to record the reasons for other changes. Keep decisions tables out of documents.
+6. **Branches.** Implement a `medium` or `large` change in its own branch and merge it with a pull request. Do all other work directly on `main`: `small` changes, routine maintenance, and journal entries. This keeps the history short and the process light.
 
 ### Routine maintenance
 
@@ -206,7 +207,7 @@ Each change with a spec has one impact level. The [change type](#change-types) s
 
 | Impact | When | Flow | Skips | Adds |
 | --- | --- | --- | --- | --- |
-| `small` | All are true: one [package](../product/glossary.md#package), one work session, at most 3 requirements, and no change to data, public interfaces, security, or dependencies. | A short spec: Goal, one user story, a short Solution, and 1 to 3 requirements. No `feature-file` and no data model: unit tests check the requirements. The quality checks and the review gates still run. A person approves the spec and the result together, in the pull request. | `feature-file`, `e2e-test`, `test-report` | — |
+| `small` | All are true: one [package](../product/glossary.md#package), one work session, at most 3 requirements, and no change to data, public interfaces, security, or dependencies. | A short spec: Goal, one user story, a short Solution, and 1 to 3 requirements. No `feature-file` and no data model: unit tests check the requirements. The quality checks and the review gates still run. A person approves the spec and the diff together, before the commit to `main`. | `feature-file`, `e2e-test`, `test-report` | — |
 | `medium` | Not `small` and not `large`. | The full change flow. A person approves the spec at the end of Design. | — | — |
 | `large` | At least one is true: more than one work session, several agents or people on the code, or more than one package. The e2e package and its agent do not count. | The `medium` flow, plus a `review-report`. The Tasks of the spec track the progress across sessions and agents. | — | `review-report` |
 

@@ -6,6 +6,7 @@ This file tracks notable changes to AIDDbot. It follows [Keep a Changelog](https
 
 ### Changed
 
+- Only a `medium` or `large` change gets its own branch and pull request. Other work goes directly to `main`. A person approves a `small` spec with the diff, before the commit. [Principles](docs/process/documentation-catalog.md#principles)
 - AIDDbot has two [pillars](docs/product/intent.md#purpose) at the same level: knowledge management and work management. The [knowledge loop](docs/process/knowledge-wiki.md#knowledge-loop) (Ingest, Organize, Query, Audit) replaces the wiki operations and covers the whole project brain, inside and outside changes. [`a0005`](docs/technology/adr/a0005-manage-knowledge-as-a-pillar.md)
 
 - Split the intent into [purpose and foundations](docs/product/intent.md), [lifecycle](docs/product/lifecycle.md), and [building blocks](docs/product/building-blocks.md). The explorer reads the new pages and shows the first [ADRs](docs/technology/adr/). Moved the open proposals to the [documentation catalog](docs/process/documentation-catalog.md#pending). [`s0010`](docs/product/specs/s0010-short-intent-and-adrs/s0010.spec.md)

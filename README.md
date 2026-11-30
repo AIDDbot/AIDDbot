@@ -12,7 +12,7 @@ AIDDbot is a framework of reusable skills, document templates, and scripts for A
 
 ## How it works
 
-A person requests a spec or approves the agent's proposal to create one. Changes with a spec follow the change flow below. [Routine maintenance](docs/process/documentation-catalog.md#routine-maintenance) goes straight to verification. The change type (`chore`, `refactor`, `fix`, `feat`) guides the requirements. A `small` change has a short spec and gets its approval in the pull request. A `large` change adds a review report.
+A person requests a spec or approves the agent's proposal to create one. Changes with a spec follow the change flow below. [Routine maintenance](docs/process/documentation-catalog.md#routine-maintenance) goes straight to verification. The change type (`chore`, `refactor`, `fix`, `feat`) guides the requirements. A `small` change has a short spec. A person approves it with the diff, and it goes directly to `main`. A `medium` or `large` change has its own branch and pull request. A `large` change adds a review report.
 
 1. **Analysis.** Write the problem of the spec: the goal, what is out of scope, 1 to 3 user stories, and up to 9 requirements.
 2. **Design.** Write the solution, its tasks, and a data model when the change touches data. Write one Gherkin feature file for each user story, with the scenarios of its requirements. A person approves the spec and its scenarios before any code.
