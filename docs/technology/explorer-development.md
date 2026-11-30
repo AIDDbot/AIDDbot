@@ -89,7 +89,7 @@ The builder reads six tables. Each one is the first table under a fixed heading.
 | Change flow | [`change-flow.md#change-flow`](../process/change-flow.md#change-flow) | `#`, `Step`, `Work`, `Uses`, `Produces` |
 | Impact levels | [`change-flow.md#impact-levels`](../process/change-flow.md#impact-levels) | `Level`, `Spec`, `Record`, `Skips`, `Adds` |
 | Building blocks | [`building-blocks.md#building-blocks`](../product/building-blocks.md#building-blocks) | `Block`, `Role`, `Relations` |
-| Document catalog | [`document-types.md#document-catalog`](../process/document-types.md#document-catalog) | `ID`, `Document`, `Scope`, `Level`, `Kind`, `Path`, `Standards`, `Purpose` |
+| Document catalog | [`document-types.md#document-catalog`](../process/document-types.md#document-catalog) | `ID`, `Scope`, `Level`, `Kind`, `Path`, `Purpose` |
 | Status use | [`document-writing.md#status-use`](../process/document-writing.md#status-use) | `Status`, `Meaning`, `Set in`, `Used by` |
 
 Rules:
@@ -97,11 +97,11 @@ Rules:
 - **ID columns.** `Uses`, `Produces`, `Used by`, `Skips`, and `Adds` hold document IDs in backticks. Plain text can describe other outputs in `Uses` and `Produces`.
 - **Name columns.** `Relations` and `Set in` hold a comma list. Each item is a document ID in backticks, or the name of a phase, a step, or a block. Phase and step names are unique.
 - **Links between elements.** Every step links to the phase whose row links to the change flow: Development. No phase name is written in the code. Every reference links both elements.
-- **Project brain.** The brain map shows original types in catalog order, including change documents. Rows with the `LLMWIKI` standard belong to the wiki. The scope of a brain type determines whether a step can own it on the change map: a step can own a `CHANGE` type.
-- **Kinds.** The `Kind` column of the catalog names the brain map group of each type. Groups follow the order in which each kind first appears in the catalog. Every brain type has one kind. A kind with no brain type does not show.
+- **Project brain.** The brain map shows original types in catalog order, including change documents. Rows with no kind (`—`) belong to the wiki. The scope of a brain type determines whether a step can own it on the change map: a step can own a `CHANGE` type.
+- **Kinds.** The `Kind` column of the catalog names the brain map group of each type. Groups follow the order in which each kind first appears in the catalog. A kind with no brain type does not show.
 - **Impact levels.** `Skips` names the document types that the change loop map hides for the level. `Adds` names the document types that it marks as required. `Level` holds the level ID in backticks.
 - **Sections.** A relative link in a row cell adds the linked section to the page of the element. A link to a glossary anchor adds a glossary term. The page also shows the glossary term with the ID or name of the element.
-- **Errors.** A missing heading or table, a renamed or missing column, an unknown document ID or element name, or a brain type with no kind stops the build. The error names the file and the problem.
+- **Errors.** A missing heading or table, a renamed or missing column, or an unknown document ID or element name stops the build. The error names the file and the problem.
 - **Smaller problems.** A missing or invalid `META`, a broken relative link, or an unknown `links` value does not stop the build. The build lists each one with its file. The document shows a warning.
 
 A change to these headings or columns needs a change to the builder in the same commit. [Page rules](../process/knowledge-wiki.md#page-rules)

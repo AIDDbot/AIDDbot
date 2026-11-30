@@ -42,12 +42,10 @@ export const CONTRACT = {
     anchor: "document-catalog",
     columns: [
       "ID",
-      "Document",
       "Scope",
       "Level",
       "Kind",
       "Path",
-      "Standards",
       "Purpose",
     ],
   },
@@ -78,33 +76,28 @@ export const CONTRACT = {
   },
 } as const;
 
+/** The kind of a catalog row. A wiki row has no kind: `—`. */
+function kindOf(catalog: Table, row: string[]): string {
+  const label = tagOf(catalog, row, "Kind");
+  return label === "—" ? "" : label;
+}
+
 /**
  * The brain types grouped by the Kind column of the catalog. Groups follow the
  * order in which each kind first appears. Types keep the catalog order.
  */
-function brainGroups(
-  catalog: Table,
-  brain: string[],
-  errors: Problem[],
-): BrainGroup[] {
-  const { file, anchor } = CONTRACT.types;
-  const where = `table #${anchor}`;
+function brainGroups(catalog: Table): BrainGroup[] {
   const groups: BrainGroup[] = [];
   for (const row of catalog.rows) {
-    const id = tagOf(catalog, row, "ID");
-    if (!brain.includes(id)) continue;
-    const label = plainText(tagOf(catalog, row, "Kind"));
-    if (!label || label === "—") {
-      errors.push({ file, message: `brain type \`${id}\` has no kind in ${where}` });
-      continue;
-    }
+    const label = kindOf(catalog, row);
+    if (!label) continue;
     const slug = githubSlug(label);
     let group = groups.find((g) => g.id === slug);
     if (!group) {
       group = { id: slug, label, types: [] };
       groups.push(group);
     }
-    group.types.push(id);
+    group.types.push(tagOf(catalog, row, "ID"));
   }
   return groups;
 }
@@ -420,12 +413,10 @@ export function readChapters(
   const t = tables as Record<TableKey, Table>;
 
   const types = new Set(typeIds(t.types));
-  const standardsColumn = t.types.header.map(plainText).indexOf("Standards");
-  const brainRows = t.types.rows.filter(
-    (row) => !codeSpans(row[standardsColumn] ?? "").includes("LLMWIKI"),
-  );
+  // Rows with a kind are the brain. Wiki rows have no kind.
+  const brainRows = t.types.rows.filter((row) => kindOf(t.types, row) !== "");
   const brain = brainRows.map((row) => tagOf(t.types, row, "ID"));
-  const groups = brainGroups(t.types, brain, errors);
+  const groups = brainGroups(t.types);
   const livingBrain = new Set(
     brainRows
       .filter((row) => tagOf(t.types, row, "Scope") === "PROJECT")
@@ -453,7 +444,7 @@ export function readChapters(
     "type",
     t.types,
     CONTRACT.types.file,
-    1,
+    0,
     ctx,
     (row) => codeSpans(row[0] ?? "")[0] ?? "",
   );

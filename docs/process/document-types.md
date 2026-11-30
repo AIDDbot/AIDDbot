@@ -52,26 +52,26 @@ The kind is the subject of a document.
 - [Product](../product/glossary.md#product-documentation): what the team builds and why.
 - [Technology](../product/glossary.md#technology): how the team builds the product.
 
-Wiki pages have no kind, because the wiki is not part of the brain. A page goes in the folder of its subject; the catalog lists it under Process. Keep the spec and all its change documents under Product, including specs that change AIDDbot's own process. The [scaffolding layout](../technology/scaffolding.md#layout) shows the folders.
+Wiki pages have no kind (`—`), because the wiki is not part of the brain. A page goes in the folder of its subject; the catalog lists it under Process. Keep the spec and all its change documents under Product, including specs that change AIDDbot's own process. The [scaffolding layout](../technology/scaffolding.md#layout) shows the folders.
 
 ## Document catalog
 
-The `Path` column gives the file of each type. The [document IDs](document-writing.md#document-ids-and-file-names) explain the placeholders.
+The `Path` column gives the file of each type. The [document IDs](document-writing.md#document-ids-and-file-names) explain the placeholders. The [standards](document-writing.md#standards) table shows the standards that each type uses.
 
-| ID | Document | Scope | Level | Kind | Path | Standards | Purpose |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `agents` | Agent instructions | `PROJECT` | `essential` | Process | `AGENTS.md` | — | Project context, commands, conventions, and rules for agents. [AGENTS.md format](https://agents.md/) |
-| `readme` | README | `PROJECT` | `essential` | Product | `README.md` | — | Understand the project, set it up, and make a first change. |
-| `changelog` | Changelog | `PROJECT` | `essential` | Product | `CHANGELOG.md` | `KEEPACL`, `SEMVER`, `CONVCOMMIT` | Versioned history of notable changes. |
-| `glossary` | Glossary | `PROJECT` | `essential` | Product | `docs/product/glossary.md` | `META` | Shared terms for people, agents, documents, and code. |
-| `journal` | Journal | `PROJECT` | `essential` | Product | `docs/product/journal/<yyyy-mm>/<yyyy-mm-dd>.md` | `META` | The context of each change and a link to its commit. [Session journal](document-writing.md#session-journal) |
-| `notepad` | Notepad | `PROJECT` | `essential` | Process | `docs/process/NOTEPAD.txt` | — | Last session, next session, and blockers. [Session handoff](document-writing.md#session-handoff) |
-| `wiki-page` | Knowledge wiki page | `PROJECT` | `essential` | — | `docs/wiki/<topic>.md` | `LLMWIKI`, `META` | An index or summary that agents write from the project brain and code. The `essential` level has only the index. Add other pages when agents need them. [Knowledge wiki](knowledge-wiki.md) |
-| `roadmap` | Roadmap | `PROJECT` | `standard` | Product | `ROADMAP.md` | `META` | Milestones in build order with observable outcomes and tasks. A completed milestone can link to its release. |
-| `adr` | Architecture decision record | `PROJECT` | `standard` | Technology | `docs/technology/adr/a<NNNN>-<short-slug>.md` | `MADR`, `META` | Context, options, outcome, and consequences of one significant, hard-to-reverse decision. [ADR](document-writing.md#adr) |
-| `page` | Page | `PROJECT` | `standard` | Process | `docs/<kind>/<topic>.md` | `META` | One topic. People own it. Agents and skills can help write it. |
-| `domain-model` | Domain model | `PROJECT` | `complete` | Product | `docs/product/domain-model.md` | `DDD`, `MERMAID`, `META` | Bounded contexts, aggregates, entities, and relations. Use the glossary terms. If the project has business data. |
-| `design-system` | Design system | `PROJECT` | `complete` | Technology | `DESIGN.md` | — | Colors, fonts, and diagram rules, in the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/0.4.0/docs/spec.md). If the project has a user interface or visual outputs. |
-| `spec` | Change specification | `CHANGE` | `small` | Product | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>.spec.md` | `USERSTORY`, `EARS`, `MERMAID`, `META` | Problem, solution, and verification of one change. [Spec](document-writing.md#spec) |
-| `feature-file` | Feature file | `CHANGE` | `medium` | Product | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>-US<n>.feature` | `GHERKIN` | Scenarios of one user story. Implementation uses them to write end-to-end tests. If the change is a feature or a fix. |
-| `review-report` | Review report | `CHANGE` | `large` | Product | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>.review.md` | `META` | Failed requirements, findings, and decisions that need human approval. Also at a lower level when a requirement fails or the change has findings. |
+| ID | Scope | Level | Kind | Path | Purpose |
+| --- | --- | --- | --- | --- | --- |
+| `agents` | `PROJECT` | `essential` | Process | `AGENTS.md` | Project context, commands, conventions, and rules for agents. [AGENTS.md format](https://agents.md/) |
+| `readme` | `PROJECT` | `essential` | Product | `README.md` | Understand the project, set it up, and make a first change. |
+| `changelog` | `PROJECT` | `essential` | Product | `CHANGELOG.md` | Versioned history of notable changes. |
+| `glossary` | `PROJECT` | `essential` | Product | `docs/product/glossary.md` | Shared terms for people, agents, documents, and code. |
+| `journal` | `PROJECT` | `essential` | Product | `docs/product/journal/<yyyy-mm>/<yyyy-mm-dd>.md` | The context of each change and a link to its commit. [Session journal](document-writing.md#session-journal) |
+| `notepad` | `PROJECT` | `essential` | Process | `docs/process/NOTEPAD.txt` | Last session, next session, and blockers. [Session handoff](document-writing.md#session-handoff) |
+| `wiki-page` | `PROJECT` | `essential` | — | `docs/wiki/<topic>.md` | An index or summary that agents write from the project brain and code. The `essential` level has only the index. Add other pages when agents need them. [Knowledge wiki](knowledge-wiki.md) |
+| `roadmap` | `PROJECT` | `standard` | Product | `ROADMAP.md` | Milestones in build order with observable outcomes and tasks. A completed milestone can link to its release. |
+| `adr` | `PROJECT` | `standard` | Technology | `docs/technology/adr/a<NNNN>-<short-slug>.md` | Architecture decision record. Context, options, outcome, and consequences of one significant, hard-to-reverse decision. [ADR](document-writing.md#adr) |
+| `page` | `PROJECT` | `standard` | Process | `docs/<kind>/<topic>.md` | One topic. People own it. Agents and skills can help write it. |
+| `domain-model` | `PROJECT` | `complete` | Product | `docs/product/domain-model.md` | Bounded contexts, aggregates, entities, and relations. Use the glossary terms. If the project has business data. |
+| `design-system` | `PROJECT` | `complete` | Technology | `DESIGN.md` | Colors, fonts, and diagram rules, in the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/0.4.0/docs/spec.md). If the project has a user interface or visual outputs. |
+| `spec` | `CHANGE` | `small` | Product | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>.spec.md` | Problem, solution, and verification of one change. [Spec](document-writing.md#spec) |
+| `feature-file` | `CHANGE` | `medium` | Product | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>-US<n>.feature` | Scenarios of one user story. Implementation uses them to write end-to-end tests. If the change is a feature or a fix. |
+| `review-report` | `CHANGE` | `large` | Product | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>.review.md` | Failed requirements, findings, and decisions that need human approval. Also at a lower level when a requirement fails or the change has findings. |

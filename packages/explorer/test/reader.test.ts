@@ -303,19 +303,6 @@ describe("brain contract (US1R4)", () => {
     );
   });
 
-  test("a brain type with no kind stops the build", async () => {
-    const dir = copyRepo();
-    edit(
-      dir,
-      "docs/process/document-types.md",
-      "| `essential` | Process | `docs/process/NOTEPAD.txt` |",
-      "| `essential` | — | `docs/process/NOTEPAD.txt` |",
-    );
-    expect(await contractProblems(dir)).toContainEqual(
-      expect.stringContaining("brain type `notepad` has no kind"),
-    );
-  });
-
   test("a renamed column stops the build", async () => {
     const dir = copyRepo();
     edit(
@@ -428,10 +415,10 @@ describe("document catalog (s0011-US3R1)", () => {
     const file = "docs/process/document-types.md";
     const path = join(dir, file);
     const lines = readFileSync(path, "utf8").split("\n");
-    const start = lines.findIndex((l) => l.startsWith("| ID | Document |"));
+    const start = lines.findIndex((l) => l.startsWith("| ID | Scope |"));
     for (let i = start; lines[i]?.startsWith("|"); i++) {
       const cells = (lines[i] ?? "").split(" | ");
-      cells.splice(2, 1);
+      cells.splice(1, 1);
       lines[i] = cells.join(" | ");
     }
     writeFileSync(path, lines.join("\n"));
