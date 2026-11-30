@@ -50,6 +50,7 @@ At least one M0 change uses a spec written by hand, to test the spec format. [Sp
 - [x] Move the original documents into process, product, and technology folders. Keep the wiki as the agent map. Spec [`s0007`](docs/product/specs/s0007-separate-brain-and-wiki/s0007.spec.md)
 - [x] Put specs and the notepad in their kind folders. Move milestone tasks to the roadmap and dogfooding rules to process. Spec [`s0008`](docs/product/specs/s0008-folders-by-kind/s0008.spec.md)
 - [x] Write one change with its [spec](docs/process/documentation-catalog.md#spec) in `docs/product/specs/s0001-<short-slug>/s0001.spec.md`, with [`META`](docs/process/documentation-catalog.md#document-ids-and-file-names). A person approves it, and the change closes with evidence.
+- [ ] Split the intent into intent, lifecycle, and building blocks. Move significant decisions to ADRs and remove the decisions tables. Spec [`s0010`](docs/product/specs/s0010-short-intent-and-adrs/s0010.spec.md)
 - [ ] Settle the [pending proposals](docs/product/intent.md#pending) of the intent, with the milestone completion rules, in their reference documents.
 - [ ] Review the findings.
 
