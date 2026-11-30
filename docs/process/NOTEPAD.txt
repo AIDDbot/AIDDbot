@@ -1,8 +1,8 @@
 LAST SESSION
-Made knowledge management a pillar at the same level as work management (ADR a0005). The knowledge loop (Ingest, Organize, Query, Audit) replaces the wiki operations and covers the whole project brain, inside and outside changes. Audit, not Review, because the glossary keeps Review for the diff check.
+Drafted s0011 on branch refactor/s0011-split-catalog: split docs/process/documentation-catalog.md into three pages, one per question (how a change moves, which documents exist, how each is written), and the explorer adapts. Agreed the five principles of how a change moves. The rest of the Solution is a rough draft.
 
 NEXT SESSION
-Settle the M0 milestone completion rules and P1 to P6 in docs/process/documentation-catalog.md, then review the findings. M1 starts with the skill map, spec template, and Analysis skill (F8). Before the M1 knowledge skills, brainstorm the scripts and skills of the knowledge loop (Pending in docs/process/knowledge-wiki.md).
+Switch to the s0011 branch. Find the few principles of the other two questions, at the same high level, without detail. Then review the draft Solution and fix the Out of scope line: the change now adds rules (routine level, journal MUST). Blast radius as an impact axis stays for later.
 
 BLOCKERS
 None.
