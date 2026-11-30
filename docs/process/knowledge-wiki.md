@@ -4,7 +4,7 @@ type: page
 title: AIDDbot Knowledge Wiki
 status: draft
 created: 2026-11-24
-updated: 2026-11-26
+updated: 2026-11-30
 links:
   sources:
     - https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
@@ -21,14 +21,14 @@ The knowledge wiki helps agents find their way through the project brain and the
 
 ## Model
 
-- **Project brain (W1).** The brain holds all original project documentation that people, agents, and skills create. It includes living documents, change documents, and sources such as specs, ADRs, and raw notes.
-- **Wiki (W2).** The wiki is a separate map of the brain and the code for agents. Its indexes and summaries link to original sources. It owns no facts.
-- **Ownership (W3).** People own the brain and can use agents and skills to write it. Only agents write the wiki through ingest, answer, and review. They can rebuild it from its sources.
+- **Project brain (W1).** The brain holds all original project documentation that people, agents, and skills create. It includes living documents, change documents, and sources such as specs, ADRs, and raw notes. The brain holds all the documentation that the project needs, so it grows past what one person or one agent session can read whole. The wiki and the explorer exist for this reason.
+- **Wiki (W2).** The wiki is a separate map of the brain and the code for agents: their road map. Its indexes and summaries link to original sources. It owns no facts. People can also read it as Markdown or as the Obsidian graph.
+- **Ownership (W3).** People own the brain. They change it through agents and skills, which apply the templates and update status fields. A person can fix a small error by hand, such as a typo. The wiki review checks it. Only agents write the wiki through ingest, answer, and review. They can rebuild it from its sources.
 - **Views (W4).** Wiki pages can connect information from many sources. Write a new fact in its original brain document first. Cite that document from the wiki.
 - **Code (W5).** Code and its tests are sources for the wiki. A code map can link to modules and explain their purpose, connections, and recurring patterns. Link to the relevant specs, ADRs, and tests. Leave code, signatures, and behavior details in their original files.
 - **Size (W6).** Start with the index. Add a page when an ingest or a question shows that agents need it to navigate or answer.
 - **Kind (W7).** Every document has one [kind](documentation-catalog.md#kind). Process covers how the team works. Product and technology together describe what the team builds, why, and how. AIDDbot ships its versioned, read-only process through skills, templates, and the CLI. Teams install it separately and keep adaptations in their own process documents. [What ships](../technology/scaffolding.md#what-ships)
-- **Explorer (W8).** The [knowledge explorer](../technology/explorer-development.md) shows the AIDDbot process to people. It reads original brain documents and stays in this repository.
+- **Explorer (W8).** The [knowledge explorer](../technology/explorer-development.md) is the main tool for people to understand a project. It reads original brain documents. Today it shows the AIDDbot process and stays in this repository. [M4](../../ROADMAP.md#m4--knowledge-explorer-for-teams) makes it generic for any project.
 
 ## Repository layout
 
@@ -90,7 +90,7 @@ Ingest only sources with durable knowledge, such as the cause of a defect or a d
 ## Access
 
 - **Agents**: `agents` says: "For project knowledge, start at `docs/wiki/index.md`."
-- **People**: read the original documents in the [knowledge explorer](../technology/explorer-development.md), Obsidian, or GitHub.
+- **People**: understand the project in the [knowledge explorer](../technology/explorer-development.md). They can also read the original documents and the wiki in Obsidian or GitHub. They change the brain through agents. [Ownership (W3)](#model)
 
 ### Obsidian
 
@@ -116,4 +116,9 @@ These ideas wait for a real need.
 
 - A `log.md` of wiki operations. Git is the history.
 - Automatic ingest when a change closes.
-- An explorer for teams could show their process, wiki, product, and technology documents.
+
+## Pending
+
+Proposals that wait for a decision.
+
+- **Ingest, processing, and query system.** The [operations](#operations) are prose only. Define what processing means, which steps scripts do, and which steps skills do. A brainstorm decides it before the M1 wiki skills.

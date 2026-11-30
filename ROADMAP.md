@@ -4,7 +4,7 @@ type: roadmap
 title: AIDDbot Roadmap
 status: draft
 created: 2026-11-24
-updated: 2026-11-26
+updated: 2026-11-30
 links:
   sources:
     - s0008
@@ -30,6 +30,7 @@ AIDDbot starts from the original documents in its [project brain](docs/process/k
 | M1 · Lifecycle skills | Skills and templates that produce the documents of each lifecycle phase and keep the project wiki. | M0 |
 | M2 · Deterministic CLI | The `aiddbot` CLI. It takes every deterministic step out of the skills. | M1 |
 | M3 · Distribution and versions | A versioned release and an installer that installs and updates AIDDbot in a project. | M2 |
+| M4 · Knowledge explorer for teams | A generic knowledge explorer that helps people understand any AIDDbot project. | M1, M3 |
 
 ## M0 · Base documentation
 
@@ -101,6 +102,18 @@ A team can install a versioned AIDDbot release in its own repository and complet
 
 Done when: the M3 outcome above is met and the README states how to install, update, and load AIDDbot in each tool.
 
+## M4 · Knowledge explorer for teams
+
+People understand their own project in the knowledge explorer: its process, product, and technology. It reduces the cognitive debt of people who work with agents. [Explorer (W8)](docs/process/knowledge-wiki.md#model)
+
+- [ ] Decide which parts of the brain and the wiki the explorer reads in a team project.
+- [ ] Make the [brain contract](docs/technology/explorer-development.md#brain-contract) generic. It must not depend on AIDDbot documents.
+- [ ] Ship the explorer with the M3 installer.
+- [ ] Test it on this repository and on a team repository.
+- [ ] Review the findings.
+
+Done when: a team that installed AIDDbot builds its explorer from its own brain.
+
 When a release completes a milestone, the milestone can link to that version in the [changelog](CHANGELOG.md).
 
 ## Later
@@ -113,6 +126,5 @@ Names only. Design one when a real change needs it.
 - Customization for each project (`.aiddbot/`).
 - Wiki log and automatic ingest on change close.
 - List the specs of each milestone, in a script or in the knowledge explorer.
-- Knowledge explorer for teams: their process, their wiki, and their project (product and technology). It reduces the cognitive debt of people who work with agents.
 - Ontology, if a real consumer needs it.
 - Catalog documents and standards that are not used today.

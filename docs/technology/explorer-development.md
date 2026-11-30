@@ -4,7 +4,7 @@ type: page
 title: AIDDbot Explorer Development
 status: draft
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-11-30
 links:
   sources:
     - docs/product/specs/s0002-web-knowledge-explorer/s0002.spec.md
@@ -24,7 +24,7 @@ links:
 
 # AIDDbot Explorer Development
 
-How we build the [knowledge explorer](../product/glossary.md#knowledge-explorer), a static web site that presents the AIDDbot process to people. It reads original documents from the project brain. It stays in this repository. [`s0002`](../product/specs/s0002-web-knowledge-explorer/s0002.spec.md)
+How we build the [knowledge explorer](../product/glossary.md#knowledge-explorer), a static web site that presents the AIDDbot process to people. It reads original documents from the project brain. It stays in this repository until [M4](../../ROADMAP.md#m4--knowledge-explorer-for-teams) makes it generic for any project. [`s0002`](../product/specs/s0002-web-knowledge-explorer/s0002.spec.md)
 
 Status: **draft**.
 

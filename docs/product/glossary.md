@@ -4,7 +4,7 @@ type: page
 title: AIDDbot Glossary
 status: draft
 created: 2026-11-24
-updated: 2026-11-26
+updated: 2026-11-30
 links:
   sources:
     - AGENTS.md
@@ -57,7 +57,7 @@ The shared language of AIDDbot. People, agents, documents, and code use these te
 | <a id="change-flow"></a>Change flow | The five steps for a change with a spec: Analysis, Design, Implementation, Verification, and Close. It is the work of the Development phase. A step is change level. [Change flow](../process/documentation-catalog.md#change-flow) | — |
 | <a id="lifecycle-phase"></a>Lifecycle phase | One of the four phases of the project loop: Foundation, Development, Release, Maintenance. A phase is project level. **Avoid:** stage; phase, for a step of a change. [Lifecycle phases](intent.md#lifecycle-phases) | — |
 | <a id="development"></a>Development | The lifecycle phase that holds the changes. It includes the change flow and routine maintenance. [Change flow](../process/documentation-catalog.md#change-flow) | — |
-| <a id="project-brain"></a>Project brain | All the original project documentation that people, agents, and skills create. It includes living documents and sources such as specs, ADRs, and raw notes. The knowledge wiki maps it. [Wiki model](../process/knowledge-wiki.md#model) | — |
+| <a id="project-brain"></a>Project brain | All the original project documentation that people, agents, and skills create. It includes living documents and sources such as specs, ADRs, and raw notes. It grows past what one person or one agent session can read whole. The knowledge wiki maps it. [Wiki model](../process/knowledge-wiki.md#model) | — |
 | <a id="process"></a>Process | How the team works, including its method and project adaptations. [Kind](../process/documentation-catalog.md#kind) | `PROCESS` |
 | <a id="product-documentation"></a>Product documentation | What the team builds and why, including the domain, goals, and roadmap. [Kind](../process/documentation-catalog.md#kind) | `PRODUCT` |
 | <a id="technology"></a>Technology | How the team builds the product, including its architecture, stack, and technical conventions. [Kind](../process/documentation-catalog.md#kind) | `TECH` |
@@ -94,7 +94,7 @@ The shared language of AIDDbot. People, agents, documents, and code use these te
 | <a id="adr"></a>ADR | Architecture decision record. A living document for one significant, hard-to-reverse decision. A new ADR supersedes it; nobody edits it. | `adr` |
 | <a id="changelog"></a>Changelog | The versioned history of notable changes, in `CHANGELOG.md`. **Avoid:** log (alone). | `changelog` |
 | <a id="knowledge-wiki"></a>Knowledge wiki | The agent map of the project brain and the code. Only agents write its indexes and summaries. Each fact lives in its original source. [Wiki model](../process/knowledge-wiki.md#model) | `docs/wiki/` |
-| <a id="knowledge-explorer"></a>Knowledge explorer | A static web site that tells the story of AIDDbot to people: a map of the method, one page for each element, and the full documents. It reads the AIDDbot brain documents. It does not ship. [Explorer development](../technology/explorer-development.md) | `packages/explorer/` |
+| <a id="knowledge-explorer"></a>Knowledge explorer | A static web site that helps people understand a project: a map of the method, one page for each element, and the full documents. It reads the brain documents. Today it reads AIDDbot only and does not ship. [M4](../../ROADMAP.md#m4--knowledge-explorer-for-teams) makes it generic. [Explorer development](../technology/explorer-development.md) | `packages/explorer/` |
 | <a id="wiki-page"></a>Wiki page | A map or summary that agents write from original sources. [Page rules](../process/knowledge-wiki.md#page-rules) | `wiki-page` |
 | <a id="source"></a>Source | An original input that the wiki cites and never edits, such as a closed spec, a review report, an ADR, an issue, a pull request, or a raw file. [Sources](../process/knowledge-wiki.md#sources) | — |
 | <a id="harvest"></a>Harvest | Moving durable knowledge from a closed change to the original living documents that it affects. Agents then update the wiki from those documents. [Principles](../process/documentation-catalog.md#principles) | — |

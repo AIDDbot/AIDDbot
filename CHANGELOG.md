@@ -6,6 +6,7 @@ This file tracks notable changes to AIDDbot. It follows [Keep a Changelog](https
 
 ### Changed
 
+- People change the project brain through agents and skills. A person can fix a small error by hand. The new milestone [M4](ROADMAP.md#m4--knowledge-explorer-for-teams) makes the knowledge explorer the generic tool for people to understand any AIDDbot project.
 - `readme` has kind `PRODUCT`, `adr` has kind `TECH`, and `page` has kind `PROCESS`. Only `wiki-page` takes its kind from its subject. ADRs go in `docs/technology/adr/`.
 - The brain map of the explorer groups the brain document types by kind, with one frame for each kind. The explorer reads the Kind tables of the catalog, so the brain contract has nine tables.
 - Moved specs and their change documents to `docs/product/specs/` and the notepad to `docs/process/`. The roadmap now holds the milestone tasks and future ideas. The new [dogfooding page](docs/process/dogfooding.md) holds the rules and findings. The explorer reads the new paths ([`s0008`](docs/product/specs/s0008-folders-by-kind/s0008.spec.md)).

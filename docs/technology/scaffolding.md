@@ -4,7 +4,7 @@ type: page
 title: AIDDbot Scaffolding
 status: draft
 created: 2026-11-24
-updated: 2026-11-26
+updated: 2026-11-30
 links:
   sources:
     - https://agentskills.io/specification#directory-structure
@@ -58,7 +58,7 @@ AIDDbot ships its [process](../process/documentation-catalog.md#kind) through th
 | Document templates | `templates/` |
 | AIDDbot CLI | `packages/cli/` |
 
-Teams install this process separately from their own documents. The installed process is versioned and read-only. Teams keep adaptations in their own process documents. The original AIDDbot documents, including its product and technology documents, stay in this repository with the wiki and the [knowledge explorer](../product/glossary.md#knowledge-explorer).
+Teams install this process separately from their own documents. The installed process is versioned and read-only. Teams keep adaptations in their own process documents. The original AIDDbot documents, including its product and technology documents, stay in this repository with the wiki and the [knowledge explorer](../product/glossary.md#knowledge-explorer). The explorer ships from [M4](../../ROADMAP.md#m4--knowledge-explorer-for-teams).
 
 The [session journal rule](../process/documentation-catalog.md#session-journal) ships with the process. Each team keeps its own entries in its project brain.
 
