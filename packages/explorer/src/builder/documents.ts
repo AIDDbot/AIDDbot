@@ -46,7 +46,7 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 /** A document after the first read: enough to resolve links from other documents. */
 export interface SourceDoc {
   id: string;
-  type: string;
+  type: string | null;
   title: string;
   path: string;
   group: DocGroup;
@@ -64,6 +64,8 @@ export function contentFiles(
   for (const name of ROOT_FILES)
     if (existsSync(posix.join(root, name)))
       files.push({ path: name, group: "root" });
+  const index = "docs/wiki/index.md";
+  if (existsSync(posix.join(root, index))) files.push({ path: index, group: "wiki" });
   for (const [folder, group, pattern] of [
     ["docs/process", "process", "*.md"],
     ["docs/product", "product", "*.md"],
@@ -87,11 +89,13 @@ export function validateMeta(
   knownTypes: Set<string>,
 ): string[] {
   const problems: string[] = [];
-  for (const field of ["id", "type", "title", "status", "created", "updated"]) {
+  for (const field of ["id", "title", "status", "created", "updated"]) {
     if (typeof meta[field] !== "string" || !(meta[field] as string).trim())
       problems.push(`META field \`${field}\` is missing`);
   }
-  if (
+  if ("type" in meta && (typeof meta.type !== "string" || !meta.type.trim())) {
+    problems.push("META field `type` must be a non-empty string when present");
+  } else if (
     typeof meta.type === "string" &&
     knownTypes.size > 0 &&
     !knownTypes.has(meta.type)
@@ -166,7 +170,7 @@ export function readSource(
   const folderType =
     group === "journal" ? "journal" : group === "adrs" ? "adr" : undefined;
   const type =
-    folderType ?? declaredType ?? fixedType ?? (group === "specs" ? "spec" : "topic");
+    folderType ?? declaredType ?? fixedType ?? (group === "specs" ? "spec" : null);
   if (declaredType && declaredType !== type) {
     warnings.push(`META type \`${declaredType}\` must be \`${type}\` in ${group}`);
   }
@@ -344,7 +348,15 @@ export function renderDoc(
   typeIds: Set<string>,
   problems: Problem[],
 ): Doc {
-  const rendered = rewriteLinks(toHtml(source.body), source.path, resolver);
+  let html = toHtml(source.body);
+  if (source.path === "docs/process/document-types.md") {
+    html = html.replace(/<table>[\s\S]*?<\/table>/g, (table) =>
+      /<th[^>]*>When to use<\/th>\s*<\/tr>/.test(table)
+        ? table.replace(/(<t[dh]\b[^>]*>(?:(?!<\/t[dh]>)[\s\S])*<\/t[dh]>)\s*(?=<\/tr>)/g, "")
+        : table,
+    );
+  }
+  const rendered = rewriteLinks(html, source.path, resolver);
   const warnings = [
     ...source.warnings,
     ...rendered.broken.map((b) => `Broken link: ${b}`),

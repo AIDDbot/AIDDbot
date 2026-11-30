@@ -1,6 +1,5 @@
 ---
 id: building-blocks
-type: topic
 title: AIDDbot Building Blocks
 status: draft
 created: 2026-11-30
@@ -24,8 +23,8 @@ links:
 | --- | --- | --- |
 | **Skills** | Run development activities and handoffs, and generate documents. Each one defines: objective, needed context, standards, deliverables, and evidence of completion. The model chooses the approach. [Skill](glossary.md#skill) | Templates, Scripts, Wiki, Foundation, Analysis, Design, Implementation, Verification, Close |
 | **Templates** | Give consistent documents. Skills choose and fill them. [Document templates](#document-templates) | `spec`, `feature-file`, `review-report`, `adr` |
-| **Scripts** | Do deterministic tasks (Git chores, document IDs, metadata checks). Clear inputs, outputs, and error messages. They do not depend on the project stack or build tool. Skills do not repeat their logic in prose. [Script](glossary.md#script) | Verification, Close, `spec`, `wiki-page` |
-| **Wiki** | Maps the project brain and the code for agents. [Knowledge wiki](../process/knowledge-wiki.md#model) | Foundation, Close, `wiki-page`, `glossary` |
+| **Scripts** | Do deterministic tasks (Git chores, document IDs, metadata checks). Clear inputs, outputs, and error messages. They do not depend on the project stack or build tool. Skills do not repeat their logic in prose. [Script](glossary.md#script) | Verification, Close, `spec` |
+| **Wiki** | Maps the project brain and the code for agents. [Knowledge wiki](../process/knowledge-wiki.md#model) | Foundation, Close, `glossary` |
 | **Distribution** | One versioned release of the skills, templates, and CLI. The [installer](glossary.md#installer) installs and updates it in a project. Only these three parts ship. [What ships](../technology/scaffolding.md#what-ships) | Skills, Templates, Scripts, Foundation |
 | **Project context** | Gives repo conventions, commands, and constraints in `AGENTS.md`. Workflows use existing project tools and state their prerequisites. [Project context](glossary.md#project-context) | Foundation, `agents`, `readme` |
 

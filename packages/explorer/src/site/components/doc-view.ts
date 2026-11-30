@@ -56,8 +56,10 @@ export class DocView extends HTMLElement {
             return `<span class="badge ${cls}"><span class="badge-key">${k}</span> ${value}</span>`;
           })
           .join("")
-      : `<span class="badge"><span class="badge-key">type</span> <a href="#/type/${escapeHtml(doc.type)}">${escapeHtml(doc.type)}</a></span>
-         <span class="badge muted">no META by design</span>`;
+      : doc.type
+        ? `<span class="badge"><span class="badge-key">type</span> <a href="#/type/${escapeHtml(doc.type)}">${escapeHtml(doc.type)}</a></span>
+           <span class="badge muted">no META by design</span>`
+        : "";
     const warnings = doc.warnings.length
       ? `<div class="callout warning" role="note"><strong>Warning.</strong> The build found ${doc.warnings.length} problem(s) in this document:<ul>${doc.warnings
           .map((w) => `<li>${escapeHtml(w)}</li>`)

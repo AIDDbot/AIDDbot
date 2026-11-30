@@ -1,6 +1,5 @@
 ---
 id: cli-development
-type: topic
 title: AIDDbot CLI Development
 status: draft
 created: 2026-11-24

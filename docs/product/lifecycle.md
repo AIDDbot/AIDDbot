@@ -1,6 +1,5 @@
 ---
 id: lifecycle
-type: topic
 title: AIDDbot Lifecycle
 status: draft
 created: 2026-11-30
@@ -31,7 +30,7 @@ These two loops are the [work management](glossary.md#work-management) pillar. T
 
 | # | Phase | Work | Uses | Produces |
 | --- | --- | --- | --- | --- |
-| 0 | Foundation | Prepare the [project set](../process/document-types.md#project-set), its [quality checks](../process/change-flow.md#quality-checks) and [review gates](../process/change-flow.md#review-gates), and the [knowledge wiki](../process/knowledge-wiki.md#model). | — | `agents`, `readme`, `changelog`, `glossary`, `journal`, `notepad`, `wiki-page` |
+| 0 | Foundation | Prepare the [project set](../process/document-types.md#project-set), its [quality checks](../process/change-flow.md#quality-checks) and [review gates](../process/change-flow.md#review-gates), and the [knowledge wiki](../process/knowledge-wiki.md#model). | — | `agents`, `readme`, `changelog`, `glossary`, `journal`, `notepad` |
 | 1 | Development | Take changes with a spec through Analysis, Design, Implementation, Verification, and Close. [Change flow](../process/change-flow.md#change-flow) Check [routine changes](../process/change-flow.md#impact-levels) directly. | — | — |
 | 2 | Release | Group the closed changes into one version. Turn the `Unreleased` section of the `changelog` into the version, check readiness, and support deploy and rollback. | `changelog` | `changelog` |
 | 3 | Maintenance | Investigate incidents, update dependencies, and turn recurring issues into new changes. | — | — |

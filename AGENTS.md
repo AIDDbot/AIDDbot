@@ -4,7 +4,7 @@
 
 AIDDbot is in the design stage. The repository holds its wiki, its roadmap, and its specs. Do not create code, templates, or skills unless the task asks for them.
 
-For project knowledge, start at [`docs/wiki/index.md`](docs/wiki/index.md). The current milestone is in [ROADMAP.md](ROADMAP.md).
+People and agents find project sources in [`docs/wiki/index.md`](docs/wiki/index.md). The current milestone is in [ROADMAP.md](ROADMAP.md).
 
 Read [the notepad](docs/process/NOTEPAD.txt) at the start of each work session. Update it before the session ends. [Session handoff rules](docs/process/document-writing.md#session-handoff)
 

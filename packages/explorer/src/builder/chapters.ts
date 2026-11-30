@@ -44,10 +44,11 @@ export const CONTRACT = {
     columns: [
       "ID",
       "Scope",
-      "Level",
+      "Category",
       "Kind",
       "Path",
-      "Purpose",
+      "Description",
+      "When to use",
     ],
   },
   phases: {
@@ -414,7 +415,6 @@ export function readChapters(
   const t = tables as Record<TableKey, Table>;
 
   const types = new Set(typeIds(t.types));
-  // Rows with a kind are the brain. Wiki rows have no kind.
   const brainRows = t.types.rows.filter((row) => kindOf(t.types, row) !== "");
   const brain = brainRows.map((row) => tagOf(t.types, row, "ID"));
   const groups = brainGroups(t.types);

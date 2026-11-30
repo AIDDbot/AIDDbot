@@ -1,6 +1,5 @@
 ---
 id: knowledge-wiki
-type: topic
 title: AIDDbot Knowledge Wiki
 status: draft
 created: 2026-11-24
@@ -25,7 +24,7 @@ This page holds the [knowledge management](../product/glossary.md#knowledge-mana
 ## Model
 
 - **Project brain (W1).** The brain holds all original project documentation that people, agents, and skills create. It includes living documents, change documents, and sources such as specs, ADRs, and raw notes. The brain holds all the documentation that the project needs, so it grows past what one person or one agent session can read whole. The wiki and the explorer exist for this reason.
-- **Wiki (W2).** The wiki is a separate map of the brain and the code for agents: their road map. Its indexes and summaries link to original sources. It owns no facts. [Decision](../technology/adr/a0002-separate-the-project-brain-and-wiki.md) People can also read it as Markdown or as the Obsidian graph.
+- **Wiki (W2).** The wiki is a separate map of the brain and the code for agents: their road map. Its index is shared by people and agents in Markdown and in the explorer. Its summaries link to original sources. It owns no facts. [Decision](../technology/adr/a0002-separate-the-project-brain-and-wiki.md) People can also read it as Markdown or as the Obsidian graph.
 - **Ownership (W3).** People own the brain. They change it through agents and skills, which apply the templates and update status fields. A person can fix a small error by hand, such as a typo. Audit checks it. Only agents write the wiki, through the [knowledge loop](#knowledge-loop). They can rebuild it from its sources.
 - **Views (W4).** Wiki pages can connect information from many sources. Write a new fact in its original brain document first. Cite that document from the wiki.
 - **Code (W5).** Code and its tests are sources for the wiki. A code map can link to modules and explain their purpose, connections, and recurring patterns. Link to the relevant specs, ADRs, and tests. Leave code, signatures, and behavior details in their original files.
@@ -37,7 +36,7 @@ This page holds the [knowledge management](../product/glossary.md#knowledge-mana
 
 - [Brain documents under `docs/`](document-types.md#kind) live in `docs/process/`, `docs/product/`, and `docs/technology/`, by kind.
 - Specs and their change documents live in `docs/product/specs/`. ADRs live in `docs/technology/adr/`. Raw sources use folders by kind.
-- The agent map lives in [`docs/wiki/index.md`](../wiki/index.md). Add other wiki pages in `docs/wiki/` when needed.
+- The shared brain index lives in [`docs/wiki/index.md`](../wiki/index.md). Add other wiki pages in `docs/wiki/` when needed.
 
 See the [repository layout](../technology/scaffolding.md#layout) for fixed paths.
 
@@ -51,7 +50,7 @@ See the [repository layout](../technology/scaffolding.md#layout) for fixed paths
 
 ## index.md
 
-Group links to the brain documents by process, product, and technology. Use one entry for each document. Use one index entry for the [session journal](document-writing.md#session-journal) so agents can find past entries on demand. Add code or topic maps when agents need them. Agents read the index first, then open the relevant sources.
+Update index entries when sources are added, moved, or retired. Group links to the brain documents by process, product, and technology. Use one entry for each document. Use one index entry for the [session journal](document-writing.md#session-journal) so agents can find past entries on demand. Add code or topic maps when agents need them. People and agents can open the same sources from the index.
 
 ## Knowledge loop
 
@@ -64,7 +63,7 @@ The knowledge loop keeps the whole project brain current, with its wiki. It cove
 | 3 | Query | Read the index and the relevant original sources. Answer with citations and state uncertainty. Add a wiki page if agents need a new view across sources. | Analysis, Design |
 | 4 | Audit | Check stale claims, conflicts, missing sources and index entries, broken links, and invalid `META`. Fix what the sources support, flag the rest for a person, and retire superseded documents. | On demand or on a schedule |
 
-- People see the brain in the [knowledge explorer](../technology/explorer-development.md). Agents use the wiki.
+- People see the brain in the [knowledge explorer](../technology/explorer-development.md). Both use the shared index.
 - Flag each conflict for a person. A person decides.
 - Organize holds the deterministic part of the loop. Scripts can do it.
 

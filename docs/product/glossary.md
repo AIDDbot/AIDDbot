@@ -1,6 +1,5 @@
 ---
 id: glossary
-type: topic
 title: AIDDbot Glossary
 status: draft
 created: 2026-11-24
@@ -96,9 +95,9 @@ The shared language of AIDDbot. People, agents, documents, and code use these te
 | <a id="metadata"></a>Metadata | The YAML frontmatter at the start of every document: `id`, `type`, `title`, `status`, `created`, `updated`, and `links`. A spec also has `change`, its change type, and `impact`, its impact level. The `id` is unique. [Metadata](../process/document-writing.md#metadata-meta) | `META` |
 | <a id="adr"></a>ADR | Architecture decision record. A living document for one significant, hard-to-reverse decision. A new ADR supersedes it. See the [ADR rules](../process/document-writing.md#adr). | `adr` |
 | <a id="changelog"></a>Changelog | The versioned history of notable changes, in `CHANGELOG.md`. **Avoid:** log (alone). | `changelog` |
-| <a id="knowledge-wiki"></a>Knowledge wiki | The agent map of the project brain and the code. Only agents write its indexes and summaries, through the knowledge loop. Each fact lives in its original source. [Wiki model](../process/knowledge-wiki.md#model) | `docs/wiki/` |
+| <a id="knowledge-wiki"></a>Knowledge wiki | The shared index of the project brain and the agent-maintained views of its sources and code. Only agents write its indexes and summaries, through the knowledge loop. Each fact lives in its original source. [Wiki model](../process/knowledge-wiki.md#model) | `docs/wiki/` |
 | <a id="knowledge-explorer"></a>Knowledge explorer | A static web site that helps people understand a project: a map of the method, one page for each element, and the full documents. It reads the brain documents. Today it reads AIDDbot only and does not ship. [M4](../../ROADMAP.md#m4--knowledge-explorer-for-teams) makes it generic. [Explorer development](../technology/explorer-development.md) | `packages/explorer/` |
-| <a id="topic"></a>Topic | An original document about one subject of the project. People own it. A wiki page can map or summarize it. [Document catalog](../process/document-types.md#document-catalog) | `topic` |
-| <a id="wiki-page"></a>Wiki page | A map or summary that agents write from original sources. [Wiki page rules](../process/knowledge-wiki.md#wiki-page-rules) | `wiki-page` |
+| <a id="topic"></a>Topic | An original document about one subject of the project. People own it. A wiki page can map or summarize it. [Document catalog](../process/document-types.md#document-catalog) | — |
+| <a id="wiki-page"></a>Wiki page | A map or summary that agents write from original sources. [Wiki page rules](../process/knowledge-wiki.md#wiki-page-rules) | — |
 | <a id="source"></a>Source | An original input that the wiki cites and never edits, such as a closed spec, a review report, an ADR, an issue, a pull request, or a raw file. [Sources](../process/knowledge-wiki.md#sources) | — |
 | <a id="harvest"></a>Harvest | Moving durable knowledge from a closed change to the original living documents that it affects. Agents then update the wiki from those documents. [Principles](../process/change-flow.md#principles) | — |

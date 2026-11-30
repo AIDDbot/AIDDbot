@@ -1,7 +1,6 @@
 ---
 id: index
-type: wiki-page
-title: AIDDbot Wiki Index
+title: AIDDbot Brain Index
 status: draft
 created: 2026-11-24
 updated: 2026-11-30
@@ -11,9 +10,9 @@ links:
   supersedes: []
 ---
 
-# AIDDbot Wiki
+# AIDDbot Brain Index
 
-Agent map of the AIDDbot project brain. Open the original documents for project facts. [Wiki rules](../process/knowledge-wiki.md)
+Shared index of AIDDbot project sources for people and agents. [Wiki rules](../process/knowledge-wiki.md)
 
 Each kind has a folder under `docs/`. The roadmap and other standard documents keep their root paths. [Repository layout](../technology/scaffolding.md#layout)
 
@@ -62,7 +61,10 @@ Each kind has a folder under `docs/`. The roadmap and other standard documents k
 - [s0010 spec](../product/specs/s0010-short-intent-and-adrs/s0010.spec.md) — split the intent and move decisions to ADRs
 - [s0011 spec](../product/specs/s0011-split-the-catalog/s0011.spec.md) — split the documentation catalog
 - [s0012 spec](../product/specs/s0012-catalog-scope-level-path/s0012.spec.md) — describe each document type by scope, level, kind, and path
-- [s0013 spec](../product/specs/s0013-document-catalog/s0013.spec.md) — distinguish core and optional document types
+- [s0013 spec](../product/specs/s0013-document-catalog/s0013.spec.md) — simplify document types and share the brain index
+- [s0013 catalog scenarios](../product/specs/s0013-document-catalog/s0013-US1.feature)
+- [s0013 scope scenarios](../product/specs/s0013-document-catalog/s0013-US2.feature)
+- [s0013 index scenarios](../product/specs/s0013-document-catalog/s0013-US3.feature)
 
 ## Technology
 

@@ -535,7 +535,7 @@ export function brainLayout(data: ExplorerData): MapLayout {
 
   const typeY = 64 + PHASE.h + 96 + KIND.top;
   b.label(PAD + 4, typeY - KIND.top - 22, MAP_LABEL.brain);
-  // A long ID breaks into two lines at its first hyphen, such as `wiki-page`.
+  // A long ID breaks into two lines at its first hyphen, such as `design-system`.
   const bottom = kindGroups(b, data, typeY);
   b.splitTypes();
 

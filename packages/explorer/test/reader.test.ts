@@ -118,7 +118,6 @@ describe("readData on this repository", () => {
       "notepad",
       "roadmap",
       "adr",
-      "topic",
       "domain-model",
       "design-system",
       "spec",
@@ -134,8 +133,6 @@ describe("readData on this repository", () => {
     expect(ids("Uses")).toEqual([
       "roadmap",
       "glossary",
-      "topic",
-      "wiki-page",
       "domain-model",
       "adr",
       "agents",
@@ -149,13 +146,11 @@ describe("readData on this repository", () => {
       data.chapters.types.map((t) => [t.id, t.owner?.id]),
     );
     expect(owners).toMatchObject({
-      topic: undefined,
-      "wiki-page": "close",
       spec: "analysis",
       "feature-file": "analysis",
       "review-report": "verification",
     });
-    for (const id of ["code", "unit-test", "e2e-test", "check-report", "test-report"])
+    for (const id of ["code", "unit-test", "e2e-test", "check-report", "test-report", "topic", "wiki-page"])
       expect(Object.hasOwn(owners, id)).toBe(false);
   });
 
@@ -184,7 +179,7 @@ describe("readData on this repository", () => {
   });
 
   test("loads the original pages by kind and checks their relative links", () => {
-    const pages = data.docs.filter((doc) => doc.type === "topic");
+    const pages = data.docs.filter((doc) => doc.type === null && doc.group !== "wiki");
     expect(pages.map((doc) => doc.path)).toEqual(
       expect.arrayContaining([
         "docs/process/change-flow.md",
@@ -197,7 +192,7 @@ describe("readData on this repository", () => {
       expect(doc.path.startsWith(`docs/${doc.group}/`)).toBe(true);
     }
     expect(existsSync(join(REPO, "docs/process/documentation-catalog.md"))).toBe(false);
-    expect(data.docs.some((doc) => doc.path.startsWith("docs/wiki/"))).toBe(false);
+    expect(data.docs.find((doc) => doc.id === "index")?.html).toContain('href="#/doc/intent"');
     expect(
       data.problems.filter((problem) => problem.message.startsWith("Broken link:")),
     ).toEqual([]);
@@ -337,8 +332,8 @@ describe("brain contract (US1R4)", () => {
     edit(
       dir,
       "docs/product/building-blocks.md",
-      "| Foundation, Close, `wiki-page`, `glossary` |",
-      "| Foundation, Deploy, `wiki-page`, `glossary` |",
+      "| Foundation, Close, `glossary` |",
+      "| Foundation, Deploy, `glossary` |",
     );
     expect(await contractProblems(dir)).toContainEqual(
       expect.stringContaining('unknown element "Deploy"'),
@@ -431,6 +426,54 @@ describe("document catalog (s0011-US3R1)", () => {
   });
 });
 
+describe("s0013 catalog and index", () => {
+  test("keeps usage on type details and out of the catalog table", async () => {
+    const data = await readData(REPO);
+    const catalog = data.docs.find((doc) => doc.id === "document-types")?.html;
+    const adr = data.chapters.types.find((type) => type.id === "adr");
+    const guidance = "Choose between alternatives when reversing the decision would be costly.";
+
+    expect(catalog).toContain("<th>Category</th>");
+    expect(catalog).toContain("<th>Description</th>");
+    expect(catalog).not.toContain("<th>When to use</th>");
+    expect(catalog).not.toContain(guidance);
+    expect(adr?.fields.find((field) => field.column === "When to use")?.html).toContain(guidance);
+    expect(adr?.fields.find((field) => field.column === "Description")?.html).toContain(
+      'href="#/doc/document-writing/adr"',
+    );
+  });
+
+  test("resolves newly indexed sources and reports explicit mistyped IDs", async () => {
+    const dir = copyRepo();
+    const path = "docs/technology/index-example.md";
+    const source = readFileSync(join(dir, "docs/technology/scaffolding.md"), "utf8")
+      .replace("id: scaffolding", "id: index-example")
+      .split(/^---\r?$/m)[1];
+    if (!source) throw new Error("Missing META in the source fixture");
+    const file = join(dir, path);
+    writeFileSync(file, `---${source}---\n# Index example\n`);
+    const index = join(dir, "docs/wiki/index.md");
+    writeFileSync(index, readFileSync(index, "utf8") +
+      "\n- [Index example](../technology/index-example.md) — a new source\n");
+
+    const data = await readData(dir);
+    expect(data.docs.find((doc) => doc.id === "index")?.html).toContain(
+      'href="#/doc/index-example"',
+    );
+    expect(data.docs.find((doc) => doc.id === "index-example")).toMatchObject({
+      path,
+      type: null,
+      warnings: [],
+    });
+
+    writeFileSync(file, `---${source.replace("id: index-example", "id: index-example\ntype: adrr")}---\n# Index example\n`);
+    expect((await readData(dir)).problems).toContainEqual({
+      file: path,
+      message: "META type `adrr` is not in the document catalog",
+    });
+  });
+});
+
 describe("file paths in tables", () => {
   test("dims the folder of a path in a cell and leaves names, folders, and URLs", () => {
     const html =
@@ -444,7 +487,7 @@ describe("file paths in tables", () => {
 describe("smaller problems (US3R2)", () => {
   test("a missing META, an invalid META, and a broken link are listed with their file", async () => {
     const dir = copyRepo();
-    edit(dir, "docs/technology/scaffolding.md", /^---[\s\S]*?---\n/, "");
+    edit(dir, "docs/technology/scaffolding.md", /^---[\s\S]*?---\r?\n/, "");
     edit(dir, "docs/process/aiddbot-cli.md", /status: \w+/, "status: maybe");
     edit(dir, "docs/product/lifecycle.md", "(glossary.md#project)", "(glosary.md)");
     const data = await readData(dir);

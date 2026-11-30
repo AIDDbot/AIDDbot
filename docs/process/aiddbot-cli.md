@@ -1,6 +1,5 @@
 ---
 id: aiddbot-cli
-type: topic
 title: AIDDbot CLI
 status: draft
 created: 2026-11-24

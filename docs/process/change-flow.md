@@ -1,6 +1,5 @@
 ---
 id: change-flow
-type: topic
 title: AIDDbot Change Flow
 status: draft
 created: 2026-11-30
@@ -31,11 +30,11 @@ Development is the [lifecycle phase](../product/lifecycle.md#lifecycle-phases) t
 
 | # | Step | Work | Uses | Produces |
 | --- | --- | --- | --- | --- |
-| 1 | Analysis | Use the wiki to find original sources. Write the Problem and requirements of the [spec](document-writing.md#spec). For a medium or large feature or fix, write one feature file per user story with declarative [scenarios](../product/glossary.md#scenario). Resolve open questions with a person. Update the roadmap when a milestone or its order changes. | `roadmap`, `glossary`, `topic`, `wiki-page`, `domain-model`, `adr`, `agents` | `spec`, `feature-file`, `roadmap` |
-| 2 | Design | Write the Solution. Add a data model when the change touches data. Write an [ADR](document-writing.md#adr) for a significant, hard-to-reverse decision. A person approves the spec and its scenarios. Analysis and Design can share a session. | `spec`, `feature-file`, `topic`, `wiki-page`, `domain-model`, `design-system` | `spec`, `adr` |
+| 1 | Analysis | Use the wiki to find original sources. Write the Problem and requirements of the [spec](document-writing.md#spec). For a medium or large feature or fix, write one feature file per user story with declarative [scenarios](../product/glossary.md#scenario). Resolve open questions with a person. Update the roadmap when a milestone or its order changes. | `roadmap`, `glossary`, `domain-model`, `adr`, `agents` | `spec`, `feature-file`, `roadmap` |
+| 2 | Design | Write the Solution. Add a data model when the change touches data. Write an [ADR](document-writing.md#adr) for a significant, hard-to-reverse decision. A person approves the spec and its scenarios. Analysis and Design can share a session. | `spec`, `feature-file`, `domain-model`, `design-system` | `spec`, `adr` |
 | 3 | Implementation | Implement the change, unit tests, and docs. A separate agent writes end-to-end tests from the feature files. Run the [quality checks](#quality-checks) and repeat until they pass. | `spec`, `feature-file`, `agents` | Updated docs |
 | 4 | Verification | Run the end-to-end tests when they apply. Record pass or fail by scenario and requirement. Review the check results and the diff against the [review gates](#review-gates). Tick each requirement that passes. Write a review report for failures or findings and return to Implementation when changes are needed. | `spec`, `agents` | `spec`, `review-report` |
-| 5 | Close | Freeze the spec and harvest the knowledge. [Close a change](#close-a-change) | `spec`, `review-report` | `glossary`, `domain-model`, `topic`, `wiki-page`, `changelog` |
+| 5 | Close | Freeze the spec and harvest the knowledge. [Close a change](#close-a-change) | `spec`, `review-report` | `glossary`, `domain-model`, `changelog` |
 
 ## Impact levels
 
@@ -55,6 +54,8 @@ Each change has one impact level. Each level adds to the level below it.
 - Start a spec from a request. Today a person requests it or approves a proposal to create it. A skill can propose a level from the criteria. A person confirms it. Record the level in the spec's `impact` field.
 - If a small change grows, stop implementation. Write the missing spec sections and get approval for the medium change.
 - Write a review report when a requirement fails or the change has findings. Report failures, lessons, and decisions that need human approval.
+
+P7 is settled in [s0013](../product/specs/s0013-document-catalog/s0013.spec.md). Impact and change type determine the required change documents. Teams can adopt optional catalog types individually.
 
 ## Change types
 
@@ -117,4 +118,3 @@ AIDDbot ships three default gates.
 - **P2.** Let code and its tests hold the truth about behavior. Link each requirement to its tests through the scenario tag.
 - **P5.** Tag the scenario of a deprecated requirement with `@deprecated`. The end-to-end test agent removes the test. New scenarios cover the replacement behavior.
 - **P6.** Treat a failed test of a current requirement as a regression and fix the code.
-- **P7.** Settle how the impact level and the [project level](document-types.md#level) combine. The project level says which change documents a project uses: `spec` is `essential`, and `feature-file` and `review-report` are `standard`. The impact level says which of them one change writes. Open: whether an `essential` project writes feature files or a review report in a `large` change, and how the impact levels table shows the project level.
