@@ -43,8 +43,10 @@ export const CONTRACT = {
     columns: [
       "ID",
       "Document",
-      "Life",
-      "Relevance",
+      "Scope",
+      "Level",
+      "Kind",
+      "Path",
       "Standards",
       "Purpose",
     ],
@@ -74,48 +76,36 @@ export const CONTRACT = {
     anchor: "status-use",
     columns: ["Status", "Meaning", "Set in", "Used by"],
   },
-  folders: {
-    file: DOCUMENT_TYPES,
-    anchor: "document-folders",
-    columns: ["Kind", "Folder", "Document types"],
-  },
 } as const;
 
 /**
- * The brain types grouped by kind, in the order of the document folders table.
- * Types keep the catalog order inside each group.
+ * The brain types grouped by the Kind column of the catalog. Groups follow the
+ * order in which each kind first appears. Types keep the catalog order.
  */
 function brainGroups(
-  folders: Table,
+  catalog: Table,
   brain: string[],
-  types: Set<string>,
   errors: Problem[],
 ): BrainGroup[] {
-  const { file, anchor } = CONTRACT.folders;
+  const { file, anchor } = CONTRACT.types;
   const where = `table #${anchor}`;
   const groups: BrainGroup[] = [];
-  const placed = new Set<string>();
-  for (const row of folders.rows) {
-    const label = plainText(row[0] ?? "");
-    const ids = new Set(codeSpans(row[2] ?? ""));
-    for (const id of ids) {
-      if (!types.has(id))
-        errors.push({ file, message: `unknown document ID \`${id}\` in ${where}` });
-      if (placed.has(id))
-        errors.push({ file, message: `brain type \`${id}\` has more than one kind in ${where}` });
-    }
-    const members = brain.filter((id) => ids.has(id));
-    for (const id of members) placed.add(id);
-    if (members.length === 0) continue;
-    groups.push({
-      id: githubSlug(label),
-      label,
-      types: members,
-    });
-  }
-  for (const id of brain)
-    if (!placed.has(id))
+  for (const row of catalog.rows) {
+    const id = tagOf(catalog, row, "ID");
+    if (!brain.includes(id)) continue;
+    const label = plainText(tagOf(catalog, row, "Kind"));
+    if (!label || label === "—") {
       errors.push({ file, message: `brain type \`${id}\` has no kind in ${where}` });
+      continue;
+    }
+    const slug = githubSlug(label);
+    let group = groups.find((g) => g.id === slug);
+    if (!group) {
+      group = { id: slug, label, types: [] };
+      groups.push(group);
+    }
+    group.types.push(id);
+  }
   return groups;
 }
 
@@ -190,7 +180,7 @@ function fieldOf(element: Element, column: string): Field | undefined {
   return element.fields.find((f) => f.column === column);
 }
 
-/** The code of a catalog column, such as `LIVE`. */
+/** The code of a catalog column, such as `PROJECT`. */
 function tagOf(table: Table, row: string[], column: string): string {
   const cell = row[table.header.map(plainText).indexOf(column)] ?? "";
   return codeSpans(cell)[0] ?? plainText(cell);
@@ -435,10 +425,10 @@ export function readChapters(
     (row) => !codeSpans(row[standardsColumn] ?? "").includes("LLMWIKI"),
   );
   const brain = brainRows.map((row) => tagOf(t.types, row, "ID"));
-  const groups = brainGroups(t.folders, brain, types, errors);
+  const groups = brainGroups(t.types, brain, errors);
   const livingBrain = new Set(
     brainRows
-      .filter((row) => tagOf(t.types, row, "Life") === "LIVE")
+      .filter((row) => tagOf(t.types, row, "Scope") === "PROJECT")
       .map((row) => tagOf(t.types, row, "ID")),
   );
   const names = (table: Table, column: number) =>

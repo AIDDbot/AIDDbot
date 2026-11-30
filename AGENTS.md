@@ -22,7 +22,7 @@ Each topic has one original reference document in the project brain. Read it bef
 | Product milestones, outcomes, tasks, and future ideas | [ROADMAP.md](ROADMAP.md) |
 | Dogfooding rules, how to use the roadmap, findings | [dogfooding](docs/process/dogfooding.md) |
 | Change flow, approvals, impact levels, checks, review gates | [change flow](docs/process/change-flow.md) |
-| Project set, document types, lives, relevance, folders | [document types](docs/process/document-types.md) |
+| Project set, document types, scope, level, kind, paths | [document types](docs/process/document-types.md) |
 | Writing style, spec, ADRs, metadata, handoff, journal, standards | [document writing](docs/process/document-writing.md) |
 | Terms | [glossary](docs/product/glossary.md) |
 | Knowledge management pillar, knowledge loop, wiki model, page rules, sources | [knowledge wiki](docs/process/knowledge-wiki.md) |

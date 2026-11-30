@@ -81,7 +81,7 @@ packages/explorer/
 
 ## Brain contract
 
-The builder reads seven tables. Each one is the first table under a fixed heading. The column names are fixed.
+The builder reads six tables. Each one is the first table under a fixed heading. The column names are fixed.
 
 | Table | Heading anchor | Columns |
 | --- | --- | --- |
@@ -89,20 +89,19 @@ The builder reads seven tables. Each one is the first table under a fixed headin
 | Change flow | [`change-flow.md#change-flow`](../process/change-flow.md#change-flow) | `#`, `Step`, `Work`, `Uses`, `Produces` |
 | Impact levels | [`change-flow.md#impact-levels`](../process/change-flow.md#impact-levels) | `Level`, `Spec`, `Record`, `Skips`, `Adds` |
 | Building blocks | [`building-blocks.md#building-blocks`](../product/building-blocks.md#building-blocks) | `Block`, `Role`, `Relations` |
-| Document catalog | [`document-types.md#document-catalog`](../process/document-types.md#document-catalog) | `ID`, `Document`, `Life`, `Relevance`, `Standards`, `Purpose` |
+| Document catalog | [`document-types.md#document-catalog`](../process/document-types.md#document-catalog) | `ID`, `Document`, `Scope`, `Level`, `Kind`, `Path`, `Standards`, `Purpose` |
 | Status use | [`document-writing.md#status-use`](../process/document-writing.md#status-use) | `Status`, `Meaning`, `Set in`, `Used by` |
-| Document folders | [`document-types.md#document-folders`](../process/document-types.md#document-folders) | `Kind`, `Folder`, `Document types` |
 
 Rules:
 
-- **ID columns.** `Uses`, `Produces`, `Used by`, `Skips`, `Adds`, and `Document types` hold document IDs in backticks. Plain text can describe other outputs in `Uses` and `Produces`.
+- **ID columns.** `Uses`, `Produces`, `Used by`, `Skips`, and `Adds` hold document IDs in backticks. Plain text can describe other outputs in `Uses` and `Produces`.
 - **Name columns.** `Relations` and `Set in` hold a comma list. Each item is a document ID in backticks, or the name of a phase, a step, or a block. Phase and step names are unique.
 - **Links between elements.** Every step links to the phase whose row links to the change flow: Development. No phase name is written in the code. Every reference links both elements.
-- **Project brain.** The brain map shows original types in catalog order, including change documents. Rows with the `LLMWIKI` standard belong to the wiki. The life of a brain type determines whether a step can own it on the change map.
-- **Kinds.** Each row of the document folders table gives the name and document IDs of a brain map group, in table order. Every brain type belongs to one group. A group with no brain type does not show.
+- **Project brain.** The brain map shows original types in catalog order, including change documents. Rows with the `LLMWIKI` standard belong to the wiki. The scope of a brain type determines whether a step can own it on the change map: a step can own a `CHANGE` type.
+- **Kinds.** The `Kind` column of the catalog names the brain map group of each type. Groups follow the order in which each kind first appears in the catalog. Every brain type has one kind. A kind with no brain type does not show.
 - **Impact levels.** `Skips` names the document types that the change loop map hides for the level. `Adds` names the document types that it marks as required. `Level` holds the level ID in backticks.
 - **Sections.** A relative link in a row cell adds the linked section to the page of the element. A link to a glossary anchor adds a glossary term. The page also shows the glossary term with the ID or name of the element.
-- **Errors.** A missing heading or table, a renamed or missing column, an unknown document ID or element name, or a brain type with a missing or repeated kind assignment stops the build. The error names the file and the problem.
+- **Errors.** A missing heading or table, a renamed or missing column, an unknown document ID or element name, or a brain type with no kind stops the build. The error names the file and the problem.
 - **Smaller problems.** A missing or invalid `META`, a broken relative link, or an unknown `links` value does not stop the build. The build lists each one with its file. The document shows a warning.
 
 A change to these headings or columns needs a change to the builder in the same commit. [Page rules](../process/knowledge-wiki.md#page-rules)
@@ -119,7 +118,7 @@ A change to these headings or columns needs a change to the builder in the same 
 | Journal | `docs/product/journal/**/*.md` |
 | ADRs | `docs/technology/adr/*.md` |
 
-- The brain map groups each type as shown in the [document folders](../process/document-types.md#document-folders) table. The `page` type is in Process. The folder of a page shows the kind of its subject. Specs, their change documents, and journal entries are in Product.
+- The brain map groups each type by its [kind](../process/document-types.md#kind). The `page` type is in Process. The folder of a page shows the kind of its subject. Specs, their change documents, and journal entries are in Product.
 - The [session journal](../process/document-writing.md#session-journal) appears as the `journal` document type with one document per entry.
 - [Architecture decision records](../process/document-writing.md#adr) appear as documents of type `adr`.
 - The explorer does not read `docs/wiki/`. The wiki is the agent map of the brain, and the explorer is the map for people. A link to `docs/wiki/index.md` shows as outside the explorer.
@@ -164,7 +163,7 @@ BRAIN      Foundation  Development  Release  Maintenance
 - **Clicks on the overview.** A phase opens its page. The brain box opens the brain map. The change loop frame or a step opens the change loop map.
 - **Change loop map.** The brain document types with no owning step form the top row in catalog order. The steps form the next row. Change documents and wiki pages hang under the first step that produces them, or else under the first step that uses them. Living brain document types have no owning step. The map always draws the links from the last step to the top row. Other links to that row show when a person points at a step.
 - **Impact filter.** The change loop map has a selector with the levels of the [impact levels](../process/change-flow.md#impact-levels) table. The default is `medium`. A level hides the document types in its `Skips` cell and marks the document types in its `Adds` cell as required.
-- **Brain map.** The phases form the top row, the brain document types the middle band, and the steps the bottom row. Each row has a heading: Project loop, Project brain, and Change loop. The middle band has one frame for each [kind](../process/document-types.md#document-folders), side by side, with the name of the kind. Each frame holds its types in catalog order, in up to two rows. The text equivalent has one list for each kind. An ID with a hyphen shows in two lines, such as `feature-file`. A person who points at an element sees only its active links: who writes and who reads each brain document type. The arrow heads of these links are larger than the heads of the main arrows.
+- **Brain map.** The phases form the top row, the brain document types the middle band, and the steps the bottom row. Each row has a heading: Project loop, Project brain, and Change loop. The middle band has one frame for each [kind](../process/document-types.md#kind), side by side, with the name of the kind. Each frame holds its types in catalog order, in up to two rows. The text equivalent has one list for each kind. An ID with a hyphen shows in two lines, such as `feature-file`. A person who points at an element sees only its active links: who writes and who reads each brain document type. The arrow heads of these links are larger than the heads of the main arrows.
 - **Read and write links.** An element that reads and writes the same brain document type gets one line with two heads, on every map.
 - **Blocks view.** It lists every building block in table order, with its role and a link to its page. The header links to it.
 - **Parent map.** Each element has one parent map. A phase has the overview. A step has the change loop map. A brain document type has the brain map. Any other document type has the change loop map. A block has the blocks view. The builder sets it from these rules, with no element ID in the code.

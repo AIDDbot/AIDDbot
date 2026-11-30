@@ -65,5 +65,5 @@ Add a command for each deterministic step that a skill marks.
 | --- | --- |
 | `doc new <type>` | Create a document from its template. Assign an ID according to its document type. |
 | `doc validate [path]` | Check `META` frontmatter: required fields, status values, ID format, links. Warn when `updated` is older than the last commit of the file. |
-| `doc close <id>` | Set a `CHG` document to `done`; list the `LIVE` documents to review. |
+| `doc close <id>` | Set a `CHANGE` document to `done`; list the `PROJECT` documents to review. |
 | `commit check` | Validate a commit message against Conventional Commits. |

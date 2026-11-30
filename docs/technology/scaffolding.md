@@ -47,11 +47,11 @@ aidd-bot/
     └── explorer/                   # The knowledge explorer (does not ship)
 ```
 
-Each brain document under `docs/` lives in the folder for its [kind](../process/document-types.md#document-folders). Specs and the documents in their folders are product documents, including specs about process changes.
+Each brain document under `docs/` lives in the folder for its [kind](../process/document-types.md#kind). The [document catalog](../process/document-types.md#document-catalog) gives the path of each type. Specs and the documents in their folders are product documents, including specs about process changes.
 
 ## What ships
 
-AIDDbot ships its [process](../process/document-types.md#document-folders) through these parts.
+AIDDbot ships its [process](../process/document-types.md#kind) through these parts.
 
 | Ships | Source |
 | --- | --- |

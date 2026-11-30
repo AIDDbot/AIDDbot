@@ -110,20 +110,20 @@ describe("readData on this repository", () => {
 
   test("puts original document types in the brain, in catalog order", () => {
     expect(data.brain).toEqual([
-      "readme",
-      "glossary",
-      "page",
       "agents",
-      "roadmap",
-      "notepad",
+      "readme",
+      "changelog",
+      "glossary",
       "journal",
-      "spec",
-      "feature-file",
+      "notepad",
+      "roadmap",
       "adr",
+      "page",
       "domain-model",
       "design-system",
+      "spec",
+      "feature-file",
       "review-report",
-      "changelog",
     ]);
   });
 
@@ -308,24 +308,11 @@ describe("brain contract (US1R4)", () => {
     edit(
       dir,
       "docs/process/document-types.md",
-      "| `agents`, `notepad`, `page` |",
-      "| `agents`, `page` |",
+      "| `essential` | Process | `docs/process/NOTEPAD.txt` |",
+      "| `essential` | — | `docs/process/NOTEPAD.txt` |",
     );
     expect(await contractProblems(dir)).toContainEqual(
       expect.stringContaining("brain type `notepad` has no kind"),
-    );
-  });
-
-  test("assigning a brain type to two kinds stops the build", async () => {
-    const dir = copyRepo();
-    edit(
-      dir,
-      "docs/process/document-types.md",
-      "| `design-system`, `adr` |",
-      "| `design-system`, `adr`, `notepad` |",
-    );
-    expect(await contractProblems(dir)).toContainEqual(
-      expect.stringContaining("brain type `notepad` has more than one kind"),
     );
   });
 
@@ -436,7 +423,7 @@ describe("impact levels (s0005)", () => {
 });
 
 describe("document catalog (s0011-US3R1)", () => {
-  test("a missing Life column stops the build and names the file and the column", async () => {
+  test("a missing Scope column stops the build and names the file and the column", async () => {
     const dir = copyRepo();
     const file = "docs/process/document-types.md";
     const path = join(dir, file);
@@ -451,7 +438,7 @@ describe("document catalog (s0011-US3R1)", () => {
     const problems = await contractProblems(dir);
     expect(problems).toContainEqual(
       expect.stringMatching(
-        /^docs\/process\/document-types\.md: table #document-catalog .*\(missing: Life\)/,
+        /^docs\/process\/document-types\.md: table #document-catalog .*\(missing: Scope\)/,
       ),
     );
   });

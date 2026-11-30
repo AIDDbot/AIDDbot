@@ -61,19 +61,21 @@ links:
 
 ## Document IDs and file names
 
-| Document | `id` | File |
-| --- | --- | --- |
-| `spec` | `s<NNNN>`, one four-digit sequence for all change types. | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>.spec.md` |
-| `review-report` | `s<NNNN>-review`. | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>.review.md` |
-| `feature-file` | Its `Feature` tag, such as `@s0001-US1`. | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>-US<n>.feature` |
-| `adr` | `a<NNNN>`, one four-digit sequence. | `docs/technology/adr/a<NNNN>-<short-slug>.md` |
-| `page` | The file name without `.md`. | `docs/process/<topic>.md`, `docs/product/<topic>.md`, or `docs/technology/<topic>.md` |
-| `wiki-page` | The file name without `.md`. | `docs/wiki/<topic>.md` |
-| `roadmap` | `roadmap`. One current roadmap per project. | `ROADMAP.md` |
-| `notepad` | No ID. One per project. | `docs/process/NOTEPAD.txt` |
-| `journal` | `journal-<yyyy-mm-dd>`. One per day with work. | `docs/product/journal/<yyyy-mm>/<yyyy-mm-dd>.md` |
-| `design-system` | `design-system`. One per project. | `DESIGN.md` |
-| `domain-model` | `domain-model`. | `docs/product/domain-model.md` |
+The [document catalog](document-types.md#document-catalog) gives the path of each type. Its placeholders use these IDs.
+
+| Document | `id` |
+| --- | --- |
+| `spec` | `s<NNNN>`, one four-digit sequence for all change types. |
+| `review-report` | `s<NNNN>-review`. |
+| `feature-file` | Its `Feature` tag, such as `@s0001-US1`. |
+| `adr` | `a<NNNN>`, one four-digit sequence. |
+| `page` | The file name without `.md`. |
+| `wiki-page` | The file name without `.md`. |
+| `roadmap` | `roadmap`. One current roadmap per project. |
+| `notepad` | No ID. One per project. |
+| `journal` | `journal-<yyyy-mm-dd>`. One per day with work. |
+| `design-system` | `design-system`. One per project. |
+| `domain-model` | `domain-model`. |
 
 Join the lowercase words of a slug with hyphens. Keep all change documents in the spec folder. Start their file names with the spec ID. The spec template in M1 confirms or changes the provisional spec ID rule.
 

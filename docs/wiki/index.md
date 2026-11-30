@@ -21,7 +21,7 @@ Each kind has a folder under `docs/`. The roadmap and other standard documents k
 
 - [Agent instructions](../../AGENTS.md) — repository rules and commands
 - [Change flow](../process/change-flow.md) — approvals, impact levels, checks, and review gates
-- [Document types](../process/document-types.md) — project set, catalog, and folders
+- [Document types](../process/document-types.md) — project set, scope, level, kind, and the catalog with paths
 - [Document writing](../process/document-writing.md) — writing style, metadata, and standards
 - [Knowledge wiki](../process/knowledge-wiki.md) — knowledge management pillar: wiki model, rules, and knowledge loop
 - [AIDDbot CLI](../process/aiddbot-cli.md) — shared command and script contract
@@ -61,6 +61,7 @@ Each kind has a folder under `docs/`. The roadmap and other standard documents k
 - [s0009 spec](../product/specs/s0009-session-journal/s0009.spec.md) — keep a session journal
 - [s0010 spec](../product/specs/s0010-short-intent-and-adrs/s0010.spec.md) — split the intent and move decisions to ADRs
 - [s0011 spec](../product/specs/s0011-split-the-catalog/s0011.spec.md) — split the documentation catalog
+- [s0012 spec](../product/specs/s0012-catalog-scope-level-path/s0012.spec.md) — describe each document type by scope, level, kind, and path
 
 ## Technology
 
