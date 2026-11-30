@@ -1,8 +1,8 @@
 LAST SESSION
-Closed s0008 and s0009. Without a spec, grouped the brain map of the explorer by kind and gave readme, adr, and page a fixed kind. Pushed main and published the explorer from 5b63853. Made explorer:publish push a clean main and reuse the installed dependencies. The journal records each change.
+Reviewed the roles of the project brain. The brain holds all the documentation a project needs, so nobody reads it whole. The wiki is the agent road map. People change the brain through agents (small fixes by hand allowed) and understand it in the explorer. New milestone M4 makes the explorer generic for any project.
 
 NEXT SESSION
-Resume M0: milestone completion rules and P1-P6 in docs/product/intent.md.
+Brainstorm the wiki ingest, processing, and query system (Pending in docs/process/knowledge-wiki.md). Then resume M0: milestone completion rules and P1-P6 in docs/product/intent.md.
 
 BLOCKERS
 None.
