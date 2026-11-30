@@ -1,5 +1,5 @@
 LAST SESSION
-Opened draft s0013 with US1 for core and optional document types.
+Draft s0013 now describes core and optional types and replaces Purpose with Description and When to use.
 
 NEXT SESSION
 Continue the document decisions in s0013. Revisit P7 against the proposed categories, then the remaining M0 proposals and milestone completion rules.
