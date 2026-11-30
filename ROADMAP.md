@@ -26,15 +26,15 @@ AIDDbot starts from the original documents in its [project brain](docs/process/k
 
 | Milestone | Builds | Depends on |
 | --- | --- | --- |
-| M0 · Base documentation | The foundational documents, the wiki index, and the map of the lifecycle skills. | The current foundational documents. |
-| M1 · Lifecycle skills | Skills and templates that produce the documents of each lifecycle phase and keep the project wiki. | M0 |
+| M0 · Base documentation | The foundational documents and the wiki index. | The current foundational documents. |
+| M1 · Lifecycle skills | The map of the lifecycle skills, and skills and templates that produce the documents of each lifecycle phase and keep the project wiki. | M0 |
 | M2 · Deterministic CLI | The `aiddbot` CLI. It takes every deterministic step out of the skills. | M1 |
 | M3 · Distribution and versions | A versioned release and an installer that installs and updates AIDDbot in a project. | M2 |
 | M4 · Knowledge explorer for teams | A generic knowledge explorer that helps people understand any AIDDbot project. | M1, M3 |
 
 ## M0 · Base documentation
 
-Teams can learn the AIDDbot method, see where each skill fits in the lifecycle, and inspect a completed change.
+Teams can learn the AIDDbot method, find its foundational knowledge, and inspect a completed change.
 
 At least one M0 change uses a spec written by hand, to test the spec format. [Spec-first](AGENTS.md#way-of-working)
 
@@ -49,19 +49,20 @@ At least one M0 change uses a spec written by hand, to test the spec format. [Sp
 - [x] Give the explorer maps in layers: an overview, a change loop map with an impact filter, a brain map, and a blocks view. Spec [`s0005`](docs/product/specs/s0005-layered-maps/s0005.spec.md)
 - [x] Move the original documents into process, product, and technology folders. Keep the wiki as the agent map. Spec [`s0007`](docs/product/specs/s0007-separate-brain-and-wiki/s0007.spec.md)
 - [x] Put specs and the notepad in their kind folders. Move milestone tasks to the roadmap and dogfooding rules to process. Spec [`s0008`](docs/product/specs/s0008-folders-by-kind/s0008.spec.md)
-- [ ] Map the lifecycle skills. For each phase in [lifecycle phases](docs/product/intent.md#lifecycle-phases) and each step of the [change flow](docs/process/documentation-catalog.md#change-flow), state the skills, the documents that each skill produces, and the order in which we build them.
-- [ ] Check that the [documentation catalog](docs/process/documentation-catalog.md) defines every document in the map.
 - [x] Write one change with its [spec](docs/process/documentation-catalog.md#spec) in `docs/product/specs/s0001-<short-slug>/s0001.spec.md`, with [`META`](docs/process/documentation-catalog.md#document-ids-and-file-names). A person approves it, and the change closes with evidence.
+- [ ] Settle the [pending proposals](docs/product/intent.md#pending) of the intent, with the milestone completion rules, in their reference documents.
 - [ ] Review the findings.
 
-Done when: the original documents state the foundational knowledge with no contradictions, the wiki indexes it, the skill map exists, and one change has closed with a spec written by hand.
+Done when: the original documents state the foundational knowledge with no contradictions, the wiki indexes it, and one change has closed with a spec written by hand.
 
 ## M1 · Lifecycle skills
 
 The skills and templates support a complete change, from Analysis to Close. A real change in AIDDbot shows how the wiki captures what the closed spec teaches.
 
-Build the skills in the order of the skill map. Start with the [change flow](docs/process/documentation-catalog.md#change-flow): Analysis, Design, Implementation, Verification, and Close. Include the Foundation phase and the [wiki operations](docs/process/knowledge-wiki.md#operations): ingest, answer, and wiki review. Teams use them to keep the wiki of their own projects.
+Map the skills first. Then build them in the order of the skill map. Start with the [change flow](docs/process/documentation-catalog.md#change-flow): Analysis, Design, Implementation, Verification, and Close. Include the Foundation phase and the [wiki operations](docs/process/knowledge-wiki.md#operations): ingest, answer, and wiki review. Teams use them to keep the wiki of their own projects.
 
+- [ ] Map the lifecycle skills. For each phase in [lifecycle phases](docs/product/intent.md#lifecycle-phases) and each step of the [change flow](docs/process/documentation-catalog.md#change-flow), state the skills, the documents that each skill produces, and the order in which we build them.
+- [ ] Check that the [documentation catalog](docs/process/documentation-catalog.md) defines every document in the map.
 - [ ] Write the template of each document that a skill produces, in `templates/`. Start with the spec.
 - [ ] Write each skill in `skills/`, in the [Agent Skills](https://agentskills.io/specification) format.
 - [ ] Use each new skill in the next change of this repository.
