@@ -1,5 +1,5 @@
 LAST SESSION
-Draft s0013 now describes core and optional types and replaces Purpose with Description and When to use.
+Draft s0013 places When to use only on the document type detail page in the web explorer. The Markdown catalog keeps the field.
 
 NEXT SESSION
 Continue the document decisions in s0013. Revisit P7 against the proposed categories, then the remaining M0 proposals and milestone completion rules.
