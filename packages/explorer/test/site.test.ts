@@ -17,8 +17,28 @@ import {
   overviewLayout,
 } from "../src/site/layout.ts";
 import { parseRoute } from "../src/site/router.ts";
+import { nextDir, sortedIndexes } from "../src/site/sort.ts";
 
 const REPO = resolve(import.meta.dir, "..", "..", "..");
+
+describe("sortable tables", () => {
+  test("a click cycles ascending, descending, and the document order", () => {
+    expect(nextDir("none")).toBe("ascending");
+    expect(nextDir("ascending")).toBe("descending");
+    expect(nextDir("descending")).toBe("none");
+  });
+
+  test("repeated values group in order of first appearance, keeping the document order", () => {
+    const levels = ["essential", "essential", "standard", "complete", "essential", "standard"];
+    expect(sortedIndexes(levels, "ascending")).toEqual([0, 1, 4, 2, 5, 3]);
+    expect(sortedIndexes(levels, "descending")).toEqual([3, 2, 5, 0, 1, 4]);
+    expect(sortedIndexes(levels, "none")).toEqual([0, 1, 2, 3, 4, 5]);
+  });
+
+  test("unique values sort by text, with numbers in numeric order", () => {
+    expect(sortedIndexes(["s10", "adr", "s2", "Readme"], "ascending")).toEqual([1, 3, 2, 0]);
+  });
+});
 
 describe("router", () => {
   test("parses the hash addresses", () => {

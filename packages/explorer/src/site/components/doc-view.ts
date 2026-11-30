@@ -2,6 +2,7 @@
 import type { Doc, LinkItem } from "../../shared/types.ts";
 import { escapeHtml, findDoc, loadData } from "../data.ts";
 import { renderMermaid } from "../mermaid.ts";
+import { makeSortable } from "../sort.ts";
 
 const BADGE_CLASS: Record<string, string> = {
   done: "verified",
@@ -31,6 +32,8 @@ export class DocView extends HTMLElement {
       return;
     }
     this.render(doc);
+    const body = this.querySelector<HTMLElement>(".doc-body");
+    if (body) makeSortable(body);
     await renderMermaid(this);
     this.scrollToAnchor();
   }

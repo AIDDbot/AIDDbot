@@ -179,6 +179,7 @@ BRAIN      Foundation  Development  Release  Maintenance
 - **Fonts.** The `@fontsource` packages give the Latin subsets of Audiowide, Roboto, and Fira Code. The bundler puts them in `styles.css`.
 - **Motion.** Diagrams and the map zoom use the Web Animations API. With reduced motion, every diagram shows its final state and a click opens the page with no zoom.
 - **Mermaid.** The site loads `mermaid` only when a full document has a Mermaid block.
+- **Tables.** In a full document, a click on a column header sorts the table: ascending, descending, then the document order. A column with repeated values groups rows in the order in which each value first appears, so levels and kinds keep their own order. Other columns sort by text. The folder of a file path in a cell uses the muted color.
 
 ## Open points
 

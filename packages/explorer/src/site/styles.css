@@ -34,6 +34,32 @@ a {
   outline-offset: 2px;
 }
 
+/* A sortable column header. A click cycles ascending, descending, and the document order. */
+button.sort {
+  all: unset;
+  cursor: pointer;
+}
+
+button.sort:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+button.sort::after {
+  content: " ↕";
+  color: var(--muted);
+}
+
+th[aria-sort="ascending"] button.sort::after {
+  content: " ▲";
+  color: var(--primary);
+}
+
+th[aria-sort="descending"] button.sort::after {
+  content: " ▼";
+  color: var(--primary);
+}
+
 /* The folder of a file path in a table. The file name stands out. */
 .path-dir {
   color: var(--muted);
