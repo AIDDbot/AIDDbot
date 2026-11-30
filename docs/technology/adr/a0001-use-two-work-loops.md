@@ -10,7 +10,7 @@ links:
     - s0003
   related:
     - lifecycle
-    - documentation-catalog
+    - change-flow
   supersedes: []
 ---
 
@@ -27,7 +27,7 @@ Intent decisions 3 and 8 separated work on a whole project from work on one chan
 
 ## Decision Outcome
 
-Use the [project loop](../../product/lifecycle.md#lifecycle-phases) for Foundation, Development, Release, and Maintenance. Use the [change loop](../../process/documentation-catalog.md#change-flow) inside Development for Analysis, Design, Implementation, Verification, and Close. Each level has its own names and document outputs.
+Use the [project loop](../../product/lifecycle.md#lifecycle-phases) for Foundation, Development, Release, and Maintenance. Use the [change loop](https://github.com/AIDDbot/AIDDbot/blob/7e4e528b8bc8de1bed586a4ef5feb693e2ec010e/docs/process/documentation-catalog.md#change-flow) inside Development for Analysis, Design, Implementation, Verification, and Close. Each level has its own names and document outputs.
 
 ### Consequences
 

@@ -35,7 +35,7 @@ links:
 
 ### Document templates
 
-Templates give consistent documents. The first one is the spec. Each template applies the rules of the original process pages. We test it on a real change in this repository. [Dogfooding rules](../process/dogfooding.md#dogfooding-rules) [Documentation catalog](../process/documentation-catalog.md)
+Templates give consistent documents. The first one is the spec. Each template applies the rules of the original process pages. We test it on a real change in this repository. [Dogfooding rules](../process/dogfooding.md#dogfooding-rules) [Documentation catalog](../process/document-types.md)
 
 Each template states:
 

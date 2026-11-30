@@ -38,7 +38,7 @@ Use the [roadmap](../../ROADMAP.md) to track work.
 
 | # | Finding | Status |
 | --- | --- | --- |
-| F1 | The repository had only 2 of the 5 documents of the old project set. | Closed. The [project set](documentation-catalog.md#project-set) is now `AGENTS.md`, `README.md`, `CHANGELOG.md`, and [glossary](../product/glossary.md). The repository has all four. |
+| F1 | The repository had only 2 of the 5 documents of the old project set. | Closed. The repository has every document in the [project set](document-types.md#project-set). |
 | F2 | `AGENTS.md` already contains the conventions. A separate `conventions` document is redundant in small projects. | Closed. Conventions are a section of `AGENTS.md`. |
 | F3 | The catalog did not fix the folders for source documents. | Closed. The [scaffolding](../technology/scaffolding.md) page states each folder and the milestone that creates it. |
 | F4 | Without templates, the original spec-first rule blocked changes to the foundational documents. | Closed. A person requests or approves each spec under the [spec-first rule](../../AGENTS.md#way-of-working). |

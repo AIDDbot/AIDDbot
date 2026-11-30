@@ -122,8 +122,6 @@ describe("readData on this repository", () => {
       "adr",
       "domain-model",
       "design-system",
-      "check-report",
-      "test-report",
       "review-report",
       "changelog",
     ]);
@@ -146,7 +144,7 @@ describe("readData on this repository", () => {
     expect(data.chapters.types.map((t) => t.id)).not.toContain("impl-plan");
   });
 
-  test("places change documents and other outputs under their step on the change map", () => {
+  test("places change documents under their step and leaves code and check outputs out of the catalog", () => {
     const owners = Object.fromEntries(
       data.chapters.types.map((t) => [t.id, t.owner?.id]),
     );
@@ -155,13 +153,10 @@ describe("readData on this repository", () => {
       "wiki-page": "close",
       spec: "analysis",
       "feature-file": "analysis",
-      code: "implementation",
-      "unit-test": "implementation",
-      "e2e-test": "implementation",
-      "check-report": "implementation",
-      "test-report": "verification",
       "review-report": "verification",
     });
+    for (const id of ["code", "unit-test", "e2e-test", "check-report", "test-report"])
+      expect(Object.hasOwn(owners, id)).toBe(false);
   });
 
   test("README, AGENTS, and CHANGELOG get their type from the file name, with no warning", () => {
@@ -190,19 +185,18 @@ describe("readData on this repository", () => {
 
   test("loads the original pages by kind and checks their relative links", () => {
     const pages = data.docs.filter((doc) => doc.type === "page");
-    expect(pages.map((doc) => doc.group)).toEqual([
-      "process",
-      "process",
-      "process",
-      "process",
-      "product",
-      "product",
-      "product",
-      "product",
-      "technology",
-      "technology",
-      "technology",
-    ]);
+    expect(pages.map((doc) => doc.path)).toEqual(
+      expect.arrayContaining([
+        "docs/process/change-flow.md",
+        "docs/process/document-types.md",
+        "docs/process/document-writing.md",
+      ]),
+    );
+    for (const doc of pages) {
+      expect(["process", "product", "technology"]).toContain(doc.group);
+      expect(doc.path.startsWith(`docs/${doc.group}/`)).toBe(true);
+    }
+    expect(existsSync(join(REPO, "docs/process/documentation-catalog.md"))).toBe(false);
     expect(data.docs.some((doc) => doc.path.startsWith("docs/wiki/"))).toBe(false);
     expect(
       data.problems.filter((problem) => problem.message.startsWith("Broken link:")),
@@ -313,25 +307,25 @@ describe("brain contract (US1R4)", () => {
     const dir = copyRepo();
     edit(
       dir,
-      "docs/process/documentation-catalog.md",
-      "| `PROCESS` | `agents`, `notepad`, `page` |",
-      "| `PROCESS` | `agents`, `page` |",
+      "docs/process/document-types.md",
+      "| `agents`, `notepad`, `page` |",
+      "| `agents`, `page` |",
     );
     expect(await contractProblems(dir)).toContainEqual(
       expect.stringContaining("brain type `notepad` has no kind"),
     );
   });
 
-  test("an unknown kind code in the kind table stops the build", async () => {
+  test("assigning a brain type to two kinds stops the build", async () => {
     const dir = copyRepo();
     edit(
       dir,
-      "docs/process/documentation-catalog.md",
-      "| `PROCESS` | `agents`, `notepad`, `page` |",
-      "| `PEOPLE` | `agents`, `notepad`, `page` |",
+      "docs/process/document-types.md",
+      "| `design-system`, `adr` |",
+      "| `design-system`, `adr`, `notepad` |",
     );
     expect(await contractProblems(dir)).toContainEqual(
-      expect.stringContaining("unknown Kind `PEOPLE`"),
+      expect.stringContaining("brain type `notepad` has more than one kind"),
     );
   });
 
@@ -339,14 +333,14 @@ describe("brain contract (US1R4)", () => {
     const dir = copyRepo();
     edit(
       dir,
-      "docs/process/documentation-catalog.md",
+      "docs/process/change-flow.md",
       "| # | Step | Work | Uses | Produces |",
       "| # | Step | Work | Inputs | Produces |",
     );
     const problems = await contractProblems(dir);
     expect(problems).toContainEqual(
       expect.stringContaining(
-        "docs/process/documentation-catalog.md: table #change-flow has columns",
+        "docs/process/change-flow.md: table #change-flow has columns",
       ),
     );
   });
@@ -355,7 +349,7 @@ describe("brain contract (US1R4)", () => {
     const dir = copyRepo();
     edit(
       dir,
-      "docs/process/documentation-catalog.md",
+      "docs/process/change-flow.md",
       "`design-system` | `spec`, `adr` |",
       "`design-system` | `spec`, `adrs` |",
     );
@@ -383,8 +377,13 @@ describe("impact levels (s0005)", () => {
     const data = await readData(REPO);
     expect(data.impacts).toEqual([
       {
+        id: "routine",
+        skips: ["spec", "feature-file", "review-report"],
+        adds: [],
+      },
+      {
         id: "small",
-        skips: ["feature-file", "e2e-test", "test-report"],
+        skips: ["feature-file"],
         adds: [],
       },
       { id: "medium", skips: [], adds: [] },
@@ -409,13 +408,13 @@ describe("impact levels (s0005)", () => {
     const dir = copyRepo();
     edit(
       dir,
-      "docs/process/documentation-catalog.md",
-      "| `feature-file`, `e2e-test`, `test-report` | — |",
+      "docs/process/change-flow.md",
+      "| `feature-file` | — |",
       "| `no-such-doc` | — |",
     );
     expect(await contractProblems(dir)).toContainEqual(
       expect.stringMatching(
-        /^docs\/process\/documentation-catalog\.md: unknown document ID `no-such-doc` in column "Skips"/,
+        /^docs\/process\/change-flow\.md: unknown document ID `no-such-doc` in column "Skips"/,
       ),
     );
   });
@@ -424,50 +423,35 @@ describe("impact levels (s0005)", () => {
     const dir = copyRepo();
     edit(
       dir,
-      "docs/process/documentation-catalog.md",
-      "### Impact levels",
-      "### Levels",
+      "docs/process/change-flow.md",
+      "## Impact levels",
+      "## Levels",
     );
     expect(await contractProblems(dir)).toContainEqual(
       expect.stringContaining(
-        "docs/process/documentation-catalog.md: anchor #impact-levels",
+        "docs/process/change-flow.md: anchor #impact-levels",
       ),
     );
   });
 });
 
-describe("Form column (s0003-US2R3)", () => {
-  test("a missing Form column stops the build and names the file and the column", async () => {
+describe("document catalog (s0011-US3R1)", () => {
+  test("a missing Life column stops the build and names the file and the column", async () => {
     const dir = copyRepo();
-    const file = "docs/process/documentation-catalog.md";
+    const file = "docs/process/document-types.md";
     const path = join(dir, file);
     const lines = readFileSync(path, "utf8").split("\n");
     const start = lines.findIndex((l) => l.startsWith("| ID | Document |"));
     for (let i = start; lines[i]?.startsWith("|"); i++) {
       const cells = (lines[i] ?? "").split(" | ");
-      cells.splice(3, 1);
+      cells.splice(2, 1);
       lines[i] = cells.join(" | ");
     }
     writeFileSync(path, lines.join("\n"));
     const problems = await contractProblems(dir);
     expect(problems).toContainEqual(
       expect.stringMatching(
-        /^docs\/process\/documentation-catalog\.md: table #document-catalog .*\(missing: Form\)/,
-      ),
-    );
-  });
-
-  test("an unknown Form value stops the build and names the file and the value", async () => {
-    const dir = copyRepo();
-    edit(
-      dir,
-      "docs/process/documentation-catalog.md",
-      "| `spec` | Change specification | `CHG` | `DOC` |",
-      "| `spec` | Change specification | `CHG` | `TEXT` |",
-    );
-    expect(await contractProblems(dir)).toContainEqual(
-      expect.stringContaining(
-        "docs/process/documentation-catalog.md: unknown Form value `TEXT` in row `spec`",
+        /^docs\/process\/document-types\.md: table #document-catalog .*\(missing: Life\)/,
       ),
     );
   });

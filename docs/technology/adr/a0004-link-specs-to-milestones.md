@@ -9,7 +9,7 @@ links:
   sources:
     - https://github.com/AIDDbot/AIDDbot/blob/8394828b0692f5c266c8f5ecc6d52b5074b0b585/docs/process/documentation-catalog.md#decisions
   related:
-    - documentation-catalog
+    - document-writing
     - roadmap
   supersedes: []
 ---
@@ -28,7 +28,7 @@ Catalog decision 61 linked specs to the roadmap milestones they advance. A spec 
 
 ## Decision Outcome
 
-Use the [spec's milestone field](../../process/documentation-catalog.md#spec) to record the association. Set it when the spec is created. A `feat` or `fix` spec requires a milestone. A `chore` or `refactor` spec can omit it. A later change to the field is an exception.
+Use the [spec's milestone field](https://github.com/AIDDbot/AIDDbot/blob/7e4e528b8bc8de1bed586a4ef5feb693e2ec010e/docs/process/documentation-catalog.md#spec) to record the association. Set it when the spec is created. A `feat` or `fix` spec requires a milestone. A `chore` or `refactor` spec can omit it. A later change to the field is an exception.
 
 ### Consequences
 

@@ -6,10 +6,11 @@ This file tracks notable changes to AIDDbot. It follows [Keep a Changelog](https
 
 ### Changed
 
-- Only a `medium` or `large` change gets its own branch and pull request. Other work goes directly to `main`. A person approves a `small` spec with the diff, before the commit. [Principles](docs/process/documentation-catalog.md#principles)
+- Split the documentation catalog into [change flow](docs/process/change-flow.md), [document types](docs/process/document-types.md), and [document writing](docs/process/document-writing.md). The explorer reads the new pages. The `routine` impact level records a commit and a journal entry. Every project keeps a journal. [`s0011`](docs/product/specs/s0011-split-the-catalog/s0011.spec.md)
+- Only a `medium` or `large` change gets its own branch and pull request. Other work goes directly to `main`. A person approves a `small` spec with the diff, before the commit. [Principles](docs/process/change-flow.md#principles)
 - AIDDbot has two [pillars](docs/product/intent.md#purpose) at the same level: knowledge management and work management. The [knowledge loop](docs/process/knowledge-wiki.md#knowledge-loop) (Ingest, Organize, Query, Audit) replaces the wiki operations and covers the whole project brain, inside and outside changes. [`a0005`](docs/technology/adr/a0005-manage-knowledge-as-a-pillar.md)
 
-- Split the intent into [purpose and foundations](docs/product/intent.md), [lifecycle](docs/product/lifecycle.md), and [building blocks](docs/product/building-blocks.md). The explorer reads the new pages and shows the first [ADRs](docs/technology/adr/). Moved the open proposals to the [documentation catalog](docs/process/documentation-catalog.md#pending). [`s0010`](docs/product/specs/s0010-short-intent-and-adrs/s0010.spec.md)
+- Split the intent into [purpose and foundations](docs/product/intent.md), [lifecycle](docs/product/lifecycle.md), and [building blocks](docs/product/building-blocks.md). The explorer reads the new pages and shows the first [ADRs](docs/technology/adr/). Moved the open proposals to the [documentation catalog](https://github.com/AIDDbot/AIDDbot/blob/7e4e528b8bc8de1bed586a4ef5feb693e2ec010e/docs/process/documentation-catalog.md#pending). [`s0010`](docs/product/specs/s0010-short-intent-and-adrs/s0010.spec.md)
 
 - People change the project brain through agents and skills. A person can fix a small error by hand. The new milestone [M4](ROADMAP.md#m4--knowledge-explorer-for-teams) makes the knowledge explorer the generic tool for people to understand any AIDDbot project.
 - `readme` has kind `PRODUCT`, `adr` has kind `TECH`, and `page` has kind `PROCESS`. Only `wiki-page` takes its kind from its subject. ADRs go in `docs/technology/adr/`.
@@ -46,7 +47,7 @@ This file tracks notable changes to AIDDbot. It follows [Keep a Changelog](https
 
 ### Added
 
-- Daily [session journal](docs/process/documentation-catalog.md#session-journal) with commit links, available in the knowledge explorer ([`s0009`](docs/product/specs/s0009-session-journal/s0009.spec.md)).
+- Daily [session journal](docs/process/document-writing.md#session-journal) with commit links, available in the knowledge explorer ([`s0009`](docs/product/specs/s0009-session-journal/s0009.spec.md)).
 - Shared [notepad](docs/process/NOTEPAD.txt) for session handoffs between people and agents.
 - Public knowledge explorer on GitHub Pages (`s0006`).
 - Fifth spec, `s0005`: give the explorer maps in layers.
