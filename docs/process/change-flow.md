@@ -117,3 +117,4 @@ AIDDbot ships three default gates.
 - **P2.** Let code and its tests hold the truth about behavior. Link each requirement to its tests through the scenario tag.
 - **P5.** Tag the scenario of a deprecated requirement with `@deprecated`. The end-to-end test agent removes the test. New scenarios cover the replacement behavior.
 - **P6.** Treat a failed test of a current requirement as a regression and fix the code.
+- **P7.** Settle how the impact level and the [project level](document-types.md#level) combine. The project level says which change documents a project uses: `spec` is `essential`, and `feature-file` and `review-report` are `standard`. The impact level says which of them one change writes. Open: whether an `essential` project writes feature files or a review report in a `large` change, and how the impact levels table shows the project level.

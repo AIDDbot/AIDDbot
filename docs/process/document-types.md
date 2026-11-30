@@ -26,7 +26,7 @@ links:
 
 ## Project set
 
-Foundation prepares the `essential` documents: `agents`, `readme`, `changelog`, `glossary`, `journal`, `notepad`, and `wiki-page`. Keep project commands and conventions in `agents`. Record the project [level](#level) there. A project can also set its [review gates](change-flow.md#review-gates) there.
+Foundation prepares the `essential` project documents: `agents`, `readme`, `changelog`, `glossary`, `journal`, `notepad`, and `wiki-page`. Keep project commands and conventions in `agents`. Record the project [level](#level) there. A project can also set its [review gates](change-flow.md#review-gates) there.
 
 ## Scope
 
@@ -37,11 +37,13 @@ Foundation prepares the `essential` documents: `agents`, `readme`, `changelog`, 
 
 The level of a type is the lowest level at which the document appears. Each level adds to the level below it. The level sets the minimum: every document at or below it is required, and a document above it is optional. A skill blocks completion when a required document is missing.
 
-- A `CHANGE` document takes the [impact level](change-flow.md#impact-levels) of its change: `small`, `medium`, or `large`.
-- A `PROJECT` document takes the project level:
-  - `essential`: the documents that every project needs to make a safe, traceable change.
-  - `standard`: plans, significant decisions, and topics that need their own document.
-  - `complete`: the domain model and the design system.
+Every type takes a project level:
+
+- `essential`: the documents that every project needs to make a safe, traceable change.
+- `standard`: plans, significant decisions, topics that need their own document, and the detailed change documents.
+- `complete`: the domain model and the design system.
+
+The project level says which change documents a project uses. The [impact level](change-flow.md#impact-levels) of each change says which of them that change writes.
 - A document that depends on the kind of project says "if it applies" in its purpose. It applies at its level only when its condition is true.
 
 ## Kind
@@ -72,6 +74,6 @@ The `Path` column gives the file of each type. The [document IDs](document-writi
 | `page` | `PROJECT` | `standard` | Process | `docs/<kind>/<topic>.md` | One topic. People own it. Agents and skills can help write it. |
 | `domain-model` | `PROJECT` | `complete` | Product | `docs/product/domain-model.md` | Bounded contexts, aggregates, entities, and relations. Use the glossary terms. If the project has business data. |
 | `design-system` | `PROJECT` | `complete` | Technology | `DESIGN.md` | Colors, fonts, and diagram rules, in the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/0.4.0/docs/spec.md). If the project has a user interface or visual outputs. |
-| `spec` | `CHANGE` | `small` | Product | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>.spec.md` | Problem, solution, and verification of one change. [Spec](document-writing.md#spec) |
-| `feature-file` | `CHANGE` | `medium` | Product | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>-US<n>.feature` | Scenarios of one user story. Implementation uses them to write end-to-end tests. If the change is a feature or a fix. |
-| `review-report` | `CHANGE` | `large` | Product | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>.review.md` | Failed requirements, findings, and decisions that need human approval. Also at a lower level when a requirement fails or the change has findings. |
+| `spec` | `CHANGE` | `essential` | Product | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>.spec.md` | Problem, solution, and verification of one change. [Spec](document-writing.md#spec) |
+| `feature-file` | `CHANGE` | `standard` | Product | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>-US<n>.feature` | Scenarios of one user story. Implementation uses them to write end-to-end tests. If the change is a feature or a fix. |
+| `review-report` | `CHANGE` | `standard` | Product | `docs/product/specs/s<NNNN>-<short-slug>/s<NNNN>.review.md` | Failed requirements, findings, and decisions that need human approval. Also at a lower level when a requirement fails or the change has findings. |
