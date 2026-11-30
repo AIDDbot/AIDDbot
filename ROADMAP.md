@@ -106,8 +106,11 @@ Done when: the M3 outcome above is met and the README states how to install, upd
 
 People understand their own project in the knowledge explorer: its process, product, and technology. It reduces the cognitive debt of people who work with agents. [Explorer (W8)](docs/process/knowledge-wiki.md#model)
 
+Until M4, the explorer gets fixes only. [Finding F8](docs/process/dogfooding.md#findings)
+
 - [ ] Decide which parts of the brain and the wiki the explorer reads in a team project.
 - [ ] Make the [brain contract](docs/technology/explorer-development.md#brain-contract) generic. It must not depend on AIDDbot documents.
+- [ ] Decide if the explorer becomes a separate package with its own version. It can when it depends only on the installed catalog and not on AIDDbot documents.
 - [ ] Ship the explorer with the M3 installer.
 - [ ] Test it on this repository and on a team repository.
 - [ ] Review the findings.

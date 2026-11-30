@@ -4,7 +4,7 @@ type: page
 title: AIDDbot Dogfooding
 status: draft
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 links:
   sources: []
   related:
@@ -45,3 +45,4 @@ Use the [roadmap](../../ROADMAP.md) to track work.
 | F5 | The old plan built a template, skill, or script only after we repeated a task three times. It ignored the design in the foundational documents and delayed the lifecycle skills. | Closed. The plan now starts from the foundational documents and builds in four milestones. |
 | F6 | The test install of the CLI used `bun add -d`. Many projects have no `package.json`. | Open. M3 defines an install that does not depend on the project stack. |
 | F7 | The old plan deferred the wiki. AIDDbot needs one for its own documents, and teams need one for their projects. | Closed. M0 builds the AIDDbot wiki. M1 adds the wiki skills. |
+| F8 | Most M0 changes went to the knowledge explorer, which does not ship. No skill or template exists yet, so rule 2 has not applied once. | Open. The explorer gets fixes only until [M4](../../ROADMAP.md#m4--knowledge-explorer-for-teams). Close M0 and start M1 with the spec template and the Analysis skill. |
