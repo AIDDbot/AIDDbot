@@ -34,6 +34,11 @@ a {
   outline-offset: 2px;
 }
 
+/* The folder of a file path in a table. The file name stands out. */
+.path-dir {
+  color: var(--muted);
+}
+
 code,
 pre,
 kbd {

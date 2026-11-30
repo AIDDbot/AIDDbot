@@ -15,6 +15,7 @@ import type {
 import {
   type LinkResolver,
   linkTypeCodes,
+  markPaths,
   rewriteLinks,
   type SourceDoc,
 } from "./documents.ts";
@@ -254,7 +255,7 @@ function field(
   const refs = cellRefs(column, markdown, file, ctx);
   return {
     column,
-    html: linkTypeCodes(html, ctx.types),
+    html: markPaths(linkTypeCodes(html, ctx.types), false),
     refs,
     items: cellItems(column, markdown, refs),
   };

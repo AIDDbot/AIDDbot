@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { build } from "../src/builder/build.ts";
 import { ContractError } from "../src/builder/chapters.ts";
-import { ROOT_FILES, validateMeta } from "../src/builder/documents.ts";
+import { markPaths, ROOT_FILES, validateMeta } from "../src/builder/documents.ts";
 import { readData } from "../src/builder/read.ts";
 import type { ExplorerData } from "../src/shared/types.ts";
 
@@ -427,6 +427,16 @@ describe("document catalog (s0011-US3R1)", () => {
       expect.stringMatching(
         /^docs\/process\/document-types\.md: table #document-catalog .*\(missing: Scope\)/,
       ),
+    );
+  });
+});
+
+describe("file paths in tables", () => {
+  test("dims the folder of a path in a cell and leaves names, folders, and URLs", () => {
+    const html =
+      "<p><code>docs/a.md</code></p><table><tr><td><code>docs/wiki/&lt;topic&gt;.md</code> <code>README.md</code> <code>docs/process/</code> <code>https://x.org/a</code></td></tr></table>";
+    expect(markPaths(html, true)).toBe(
+      '<p><code>docs/a.md</code></p><table><tr><td><code><span class="path-dir">docs/wiki/</span>&lt;topic&gt;.md</code> <code>README.md</code> <code>docs/process/</code> <code>https://x.org/a</code></td></tr></table>',
     );
   });
 });

@@ -275,6 +275,23 @@ export function rewriteLinks(
   return { html: out, broken };
 }
 
+/**
+ * Dims the folder of a file path in inline code, such as
+ * `<code>docs/wiki/index.md</code>`, so the file name stands out. With
+ * `cellsOnly`, it changes only table cells. Skips URLs and folder paths.
+ */
+export function markPaths(html: string, cellsOnly: boolean): string {
+  const mark = (part: string) =>
+    part.replace(
+      /<code>([^<\s]*\/)([^<\s/]+)<\/code>/g,
+      (m, dir: string, file: string) =>
+        dir.includes("://")
+          ? m
+          : `<code><span class="path-dir">${dir}</span>${file}</code>`,
+    );
+  return cellsOnly ? html.replace(/<td\b[^>]*>[\s\S]*?<\/td>/g, mark) : mark(html);
+}
+
 /** Links inline code that names a document type, such as `<code>spec</code>`, to its page. Skips links and code blocks. */
 export function linkTypeCodes(html: string, typeIds: Set<string>): string {
   return html
@@ -364,7 +381,7 @@ export function renderDoc(
     path: source.path,
     group: source.group,
     meta,
-    html: linkTypeCodes(rendered.html, typeIds),
+    html: markPaths(linkTypeCodes(rendered.html, typeIds), true),
     toc,
     related,
     sources,
