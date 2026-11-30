@@ -73,4 +73,25 @@ Keep the spec and all its change documents under Product, including specs that c
 
 ## Pending
 
-- **P1.** Make the roadmap required for every project from Foundation, even with one milestone.
+- **P2.** Rename the `Life` column to `Scope`, with the values `PROJECT` and `CHANGE` instead of `LIVE` and `CHG`. The real axis is what the document belongs to: the project or one change. The new names match the project loop and the change loop of the [lifecycle](../product/lifecycle.md), and they fit the ADR and the journal, which are not edited but belong to the project. Rejected: `LIVING` / `FROZEN` and `EVERGREEN` / `SNAPSHOT`, because they describe how a document ages, and the ADR and the journal do not fit. Impact: the [explorer brain contract](../technology/explorer-development.md#brain-contract) and the explorer code, the glossary, the `doc close` command in the [AIDDbot CLI](aiddbot-cli.md), the wiki, and principle 4 of this page.
+- **P3.** Replace the `Relevance` column with a `Level` column: the lowest level at which the document appears. Each level adds to the level below it. The level sets the minimum: every document at or below it is required, and a document above it is optional. `MUST`, `SHOULD`, and `COULD` go away.
+  - A `CHANGE` document takes an [impact level](change-flow.md#impact-levels): `spec` from `small`, `feature-file` from `medium`, `review-report` from `large`.
+  - A `PROJECT` document takes a new project level: `essential`, `standard`, or `complete`. The project records its level in `agents`.
+
+    | Level | Adds |
+    | --- | --- |
+    | `essential` | `agents`, `readme`, `changelog`, `glossary`, `journal`, `wiki-page`, `notepad` |
+    | `standard` | `roadmap`, `adr`, `page` |
+    | `complete` | `domain-model` and `design-system`, if they apply |
+
+  - `wiki-page` is `essential` because the wiki index is the entry point for agents and part of the [knowledge management](knowledge-wiki.md) pillar. At that level only the index exists. Rule W6 adds other wiki pages when agents need them, at any level.
+  - `notepad` is `essential` because most work with agents crosses sessions, and the notepad costs little.
+  - `roadmap` is `standard`. An `essential` project gets its work from requests or an issue tracker, and each spec starts from a request. A roadmap with one milestone repeats that list. This rejects the earlier proposal P1, which made the roadmap required from Foundation.
+  - `adr` is `standard`. In an `essential` project the journal keeps the reasons for decisions. From `standard`, each significant, hard-to-reverse decision gets an ADR.
+  - `page` is `standard`. In an `essential` project, topics fit in the README and `agents`.
+  - `domain-model` is `complete`, if the project has business data. In lower levels the glossary gives the terms. The model adds entities and relations.
+  - `design-system` is `complete`, if the project has a user interface or visual outputs.
+  - A document that depends on the kind of project gets a short "if it applies" note in its purpose. It gets no field of its own.
+  - Why: a free condition per document makes the field hard to read and to check. Two ladders with closed values show that a README and a domain model, or a spec and a review report, belong to different levels of detail. A project can then choose a lighter or a more detailed document system.
+  - Rejected: relevance as frequency, because `MUST`, `SHOULD`, and `COULD` are words of obligation; a separate `When` column, because its values have no closed domain; one ladder for both scopes, because it repeats the impact levels with other words; a binary core and optional split, because it does not grade the detail; an exact level, because a project like AIDDbot keeps a design system without a domain model.
+  - Impact: the explorer brain contract and code, the [change flow](change-flow.md) (impact levels and phase documents), Foundation in the [lifecycle](../product/lifecycle.md) (adds `notepad`), the project set and principle 5 of this page (add `wiki-page` and `notepad`), the `agents` template, and the glossary.
