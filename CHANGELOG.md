@@ -6,7 +6,7 @@ This file tracks notable changes to AIDDbot. It follows [Keep a Changelog](https
 
 ### Changed
 
-- The document catalog distinguishes core and optional types. The explorer shows usage guidance on each type page and opens the shared [brain index](docs/wiki/index.md) from the overview. [`s0013`](docs/product/specs/s0013-document-catalog/s0013.spec.md)
+- The document catalog replaces cumulative project levels with core and optional types that teams can adopt individually. Scope describes membership. The explorer shows usage guidance on each type page and opens the shared [brain index](docs/wiki/index.md) from the overview. Ordinary sources keep their existing IDs and paths and can omit the type in their metadata. [`s0013`](docs/product/specs/s0013-document-catalog/s0013.spec.md)
 
 - The [document catalog](docs/process/document-types.md#document-catalog) describes each type by `Scope` (`PROJECT`, `CHANGE`), `Level`, `Kind`, and `Path`. A project chooses the level `essential`, `standard`, or `complete`; a change document takes its impact level. Every project keeps a notepad. The document folders table and `MUST`, `SHOULD`, and `COULD` go away. The explorer groups the brain map by the `Kind` column. [`s0012`](docs/product/specs/s0012-catalog-scope-level-path/s0012.spec.md)
 - Split the documentation catalog into [change flow](docs/process/change-flow.md), [document types](docs/process/document-types.md), and [document writing](docs/process/document-writing.md). The explorer reads the new pages. The `routine` impact level records a commit and a journal entry. Every project keeps a journal. [`s0011`](docs/product/specs/s0011-split-the-catalog/s0011.spec.md)

@@ -1,8 +1,8 @@
 LAST SESSION
-Implemented and verified s0013 on feat/s0013-document-catalog. Type checking, 71 tests, and the explorer build passed.
+Closed s0013 and recorded the catalog and shared brain index changes in Unreleased.
 
 NEXT SESSION
-Review and close s0013 through its pull request. Then revisit the remaining M0 proposals and milestone completion rules.
+Revisit the remaining M0 proposals and milestone completion rules.
 
 BLOCKERS
 None.

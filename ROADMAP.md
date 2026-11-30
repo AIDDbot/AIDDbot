@@ -52,6 +52,7 @@ At least one M0 change uses a spec written by hand, to test the spec format. [Sp
 - [x] Write one change with its [spec](docs/process/document-writing.md#spec) in `docs/product/specs/s0001-<short-slug>/s0001.spec.md`, with [`META`](docs/process/document-writing.md#document-ids-and-file-names). A person approves it, and the change closes with evidence.
 - [x] Split the intent into intent, lifecycle, and building blocks. Move significant decisions to ADRs and remove the decisions tables. Spec [`s0010`](docs/product/specs/s0010-short-intent-and-adrs/s0010.spec.md)
 - [x] Split the documentation catalog into three sources and align the explorer with them. Spec [`s0011`](docs/product/specs/s0011-split-the-catalog/s0011.spec.md)
+- [x] Simplify the document catalog and share the brain index between Markdown and the explorer. Spec [`s0013`](docs/product/specs/s0013-document-catalog/s0013.spec.md)
 - [ ] Settle the pending proposals in [change flow](docs/process/change-flow.md#pending) and [document writing](docs/process/document-writing.md#pending), with the milestone completion rules. The document types proposals are settled in [`s0012`](docs/product/specs/s0012-catalog-scope-level-path/s0012.spec.md).
 - [ ] Review the findings.
 
