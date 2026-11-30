@@ -1,8 +1,8 @@
 LAST SESSION
-Draft s0013 distinguishes scope from type-specific update rules and links those rules from the catalog.
+Prepared accepted medium spec s0013 and three feature files for the catalog and shared brain index.
 
 NEXT SESSION
-Continue the document decisions in s0013. Revisit P7 against the proposed categories, then the remaining M0 proposals and milestone completion rules.
+Implement s0013 on feat/s0013-document-catalog. Use the three feature files and verify the explorer contract, type checks, tests, and build. Then revisit the remaining M0 proposals and milestone completion rules.
 
 BLOCKERS
 None.
